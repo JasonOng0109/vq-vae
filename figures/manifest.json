@@ -273,6 +273,20 @@
    "results/supp_planted_seed0.json"
   ]
  },
+ "supp_paths_planted_seed1.png": {
+  "git": "644e7c86da5cec9c68ed9ceeb4f60d7cb6291df4",
+  "script": "scripts/make_figures.py",
+  "sources": [
+   "results/supp_planted_seed1.json"
+  ]
+ },
+ "supp_paths_planted_seed2.png": {
+  "git": "644e7c86da5cec9c68ed9ceeb4f60d7cb6291df4",
+  "script": "scripts/make_figures.py",
+  "sources": [
+   "results/supp_planted_seed2.json"
+  ]
+ },
  "supp_paths_pneumonia_seed0.png": {
   "git": "37771ac1eaf6607960a3a99133fe93f640345334",
   "script": "scripts/make_figures.py",
@@ -281,14 +295,14 @@
   ]
  },
  "supp_paths_pneumonia_seed1.png": {
-  "git": "deb6eb389dbf2f2fc4f49ef31b3f5ee2c6720c90",
+  "git": "644e7c86da5cec9c68ed9ceeb4f60d7cb6291df4",
   "script": "scripts/make_figures.py",
   "sources": [
    "results/supp_pneumonia_seed1.json"
   ]
  },
  "supp_paths_pneumonia_seed2.png": {
-  "git": "deb6eb389dbf2f2fc4f49ef31b3f5ee2c6720c90",
+  "git": "644e7c86da5cec9c68ed9ceeb4f60d7cb6291df4",
   "script": "scripts/make_figures.py",
   "sources": [
    "results/supp_pneumonia_seed2.json"
