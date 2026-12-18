@@ -8,7 +8,7 @@ from pathlib import Path
 import torch
 from sklearn.metrics import roc_auc_score
 
-from vqx import models
+from vqx import models, nudge
 from vqx.data import image_hashes, load_split
 from vqx.train import TRAIN_SPLITS, git_hash
 
@@ -16,11 +16,6 @@ ROOT = Path(__file__).resolve().parents[1]
 TRAIN_CODE = ["src/vqx/train.py", "scripts/train_classifier.py", "scripts/train_autoencoder.py"]
 G1_AUC, G2_AGREE, G2_AUC_GAP, G3_FRAC, N_CODES = 0.90, 0.90, 0.03, 0.25, 256
 NAMES = {"pneumonia": ("f", "vqvae", "ae"), "planted": ("f_syn", "vqvae_syn", "ae_syn")}
-
-
-@torch.no_grad()
-def batched(fn, x, bs=256):
-    return torch.cat([fn(x[i:i + bs]) for i in range(0, len(x), bs)])
 
 
 def perplexity(idx: torch.Tensor, k: int = N_CODES) -> float:
@@ -34,15 +29,15 @@ def fidelity(f, ae, x, y, p_orig, quantize: bool) -> dict:
         z = ae.encode(b)
         return ae.decode(ae.quantize(z)[0] if quantize else z)
 
-    x_hat = batched(recon, x)
-    p_rec = batched(f.prob, x_hat)
+    x_hat = nudge.batched(recon, x, 256)
+    p_rec = nudge.batched(f.prob, x_hat, 256)
     agree = ((p_orig >= 0.5) == (p_rec >= 0.5)).float().mean().item()
     auc_o, auc_r = roc_auc_score(y, p_orig), roc_auc_score(y, p_rec)
     out = {"agreement": agree, "auc_orig": auc_o, "auc_recon": auc_r, "auc_gap": auc_r - auc_o,
            "recon_mse": torch.mean((x_hat - x) ** 2).item()}
     out["pass"] = bool(agree >= G2_AGREE and abs(auc_r - auc_o) <= G2_AUC_GAP)
     if quantize:
-        idx = batched(lambda b: ae.quantize(ae.encode(b))[1], x)
+        idx = nudge.batched(lambda b: ae.quantize(ae.encode(b))[1], x, 256)
         ppl = perplexity(idx)
         out["g3"] = {"perplexity": ppl, "fraction": ppl / N_CODES, "pass": bool(ppl > G3_FRAC * N_CODES)}
     return out
@@ -70,7 +65,7 @@ def evaluate(dataset: str, seed: int) -> dict:
     fn, vn, an = NAMES[dataset]
     f, vq, ae = (models.load(n, seed) for n in (fn, vn, an))
     x, y = load_split(dataset, "test")
-    p = batched(f.prob, x)
+    p = nudge.batched(f.prob, x, 256)
     auc = roc_auc_score(y, p)
     metas = {n: models.load_meta(n, seed) for n in (fn, vn, an)}
     return {
