@@ -129,6 +129,12 @@ def main():
                      [[h, x["verdict"], x["basis"]] for h, x in vj["headline_V3-post_d_grad_pneumonia"].items()]),
                "Predictions made before the run:\n",
                table(["prediction", "result"], [[k, x["result"]] for k, x in vj["predictions"].items()]),
+               "Main metrics per seed and the mean over seeds (the mean is descriptive; verdicts are per seed):\n",
+               table(["data", "variant", "direction", "metric", "seed 0", "seed 1", "seed 2", "mean"],
+                     [[r["dataset"], r["variant"], r["direction"], r["metric"]]
+                      + [f3(r["per_seed"].get(str(k))) for k in (0, 1, 2)] + [f3(r["mean"])]
+                      for r in sorted(vj.get("across_seeds", []), key=lambda r: (r["metric"], r["dataset"],
+                                      VARIANTS.index(r["variant"]), DIRECTIONS.index(r["direction"])))]),
                "All verdicts, one column per seed (the basis of each verdict is in `results/verdicts.json`):\n",
                pivot(vj["verdicts"])]
     md.append("## Experiments (`results/exp_<data>_seed<k>.json`)\n")
