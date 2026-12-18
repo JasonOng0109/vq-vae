@@ -170,8 +170,8 @@ The p values of planted seed 0 `V1-requant` and of planted seeds 1 and 2 were no
 
 ### Supplementary analysis (not pre-registered, descriptive, no verdict)
 
-<!-- supp:if-present -->
-This section is not pre-registered. It is descriptive and gives no verdict. The orchestrator added it after the review (`docs/review.md`). Its numbers come from `results/supp_*.json`. The text gives planted seed 0. Not all supplementary runs finished in the time box. "(not run)" marks a value of a run that did not finish. The tables at the end of this section list each finished and each missing run.
+<!-- if:supp -->
+This section is not pre-registered. It is descriptive and gives no verdict. The orchestrator added it after the review (`docs/review.md`). Its numbers come from `results/supp_*.json`. The text gives planted seed 0. Not all supplementary runs finished in the time box. "not finished" marks a value of a run that did not finish. The tables at the end of this section list each finished and each missing run.
 
 **Flip rate per true class, planted data, seed 0, `d_grad`.** Label 1 has the patch and label 0 has no patch.
 
@@ -184,22 +184,27 @@ This section is not pre-registered. It is descriptive and gives no verdict. The 
 
 For the AE, `d_rand` flips {{supp.planted.0.variants.AE.flip_rate_by_class.d_rand.0}} of the patch-absent images. This is the source of the high `d_rand` flip rate of the AE in H1 on planted seed 0.
 
-**V1 snap-back on a fine grid.** The fine grid has 201 equal steps from 0 to the step for L2 = 0.4. With `d_grad`, the fraction of identical consecutive `V1-requant` decodes is {{supp.planted.0.variants.V1-requant.V1_fine_grid.d_grad.to_L2_0.4.fraction_consecutive_identical}}. With `d_rand` it is {{supp.planted.0.variants.V1-requant.V1_fine_grid.d_rand.to_L2_0.4.fraction_consecutive_identical}}. From 0 to L2 = 6.4, with `d_grad`, it is {{supp.planted.0.variants.V1-requant.V1_fine_grid.d_grad.to_L2_6.4.fraction_consecutive_identical}}. A high fraction means that `V1-requant` snaps back at small nudges. The 21-step rule cannot see this.
+**V1 snap-back on a fine grid.**
+<!-- if2:supp.planted.0.variants.V1-requant.V1_fine_grid -->
+The fine grid has 201 equal steps from 0 to the step for L2 = 0.4. With `d_grad`, the fraction of identical consecutive `V1-requant` decodes is {{supp.planted.0.variants.V1-requant.V1_fine_grid.d_grad.to_L2_0.4.fraction_consecutive_identical}}. With `d_rand` it is {{supp.planted.0.variants.V1-requant.V1_fine_grid.d_rand.to_L2_0.4.fraction_consecutive_identical}}. From 0 to L2 = 6.4, with `d_grad`, it is {{supp.planted.0.variants.V1-requant.V1_fine_grid.d_grad.to_L2_6.4.fraction_consecutive_identical}}. A high fraction means that `V1-requant` snaps back at small nudges. The 21-step rule cannot see this.
+<!-- else2 -->
+Not finished. The full supplementary run for `V1-requant` did not finish in the time box, so this section has no fine-grid values. The pre-registered rule recorded the prediction "`V1-requant` gives piecewise-constant paths" as wrong. The review checked a subset of planted seed 0 images on a fine grid (`docs/review.md`). That check indicates that `V1-requant` snaps back at small nudges.
+<!-- end2 -->
 
-**H3 split by sign agreement, `d_centroid`.** The never-trained `f` gives the same decision for all images. Thus the sign of `d_centroid` differs from that of the trained `f` only for some images. For `V3-post`, the median rho is {{supp.planted.0.variants.V3-post.H3_split.d_centroid.same_sign}} with the same sign. It is {{supp.planted.0.variants.V3-post.H3_split.d_centroid.different_sign}} with a different sign. For `V1-requant` the values are {{supp.planted.0.variants.V1-requant.H3_split.d_centroid.same_sign}} and {{supp.planted.0.variants.V1-requant.H3_split.d_centroid.different_sign}}.
+**H3 split by sign agreement, `d_centroid`.** The never-trained `f` gives the same decision for all images. Thus the sign of `d_centroid` differs from that of the trained `f` only for some images. For `V3-post`, the median rho is {{supp.planted.0.variants.V3-post.H3_split.d_centroid.same_sign}} with the same sign. It is {{supp.planted.0.variants.V3-post.H3_split.d_centroid.different_sign}} with a different sign.<!-- if2:supp.planted.0.variants.V1-requant.H3_split --> For `V1-requant` the values are {{supp.planted.0.variants.V1-requant.H3_split.d_centroid.same_sign}} and {{supp.planted.0.variants.V1-requant.H3_split.d_centroid.different_sign}}.<!-- else2 --> The `V1-requant` values are not finished.<!-- end2 -->
 
 **Overshoot.** This part uses the target side only. For flipped patch-present images, the median `f` at L2 = 6.4 is {{supp.planted.0.variants.V3-post.H4_target_side.d_grad.f_at_6.4_flipped_median_by_class.1}} for `V3-post`. Each of these images flipped before L2 = 6.4. A median above 0.5 means that most of them turned back. On the target side alone, the fraction of monotone `d_grad` paths is {{supp.planted.0.variants.V3-post.H4_target_side.d_grad.fraction_monotone}} for `V3-post`.
 
 {{include:tables:Supplementary analysis}}
-<!-- supp:else -->
+<!-- else -->
 Not finished. The supplementary runs (`results/supp_*.json`) were not on `origin/overnight` when this report was made. This section gives no numbers. The findings that the supplementary analysis was to measure are listed in `docs/review.md`.
-<!-- supp:end -->
+<!-- end -->
 
 ## Sanity checks
 
 **H3 for `d_centroid` and `d_rand` holds by construction.** These two directions do not use `f`. Only the sign of `d_centroid` uses the decision of `f`. The never-trained `f` gives about the same probability for every image, so its decision is always the same. Thus both models use the same direction for `d_rand`, and for `d_centroid` on images that both models call negative. A high rho for these directions is an identity, not a measurement. Thus the prediction "`d_centroid` fails H3" held because of the design. The recorded result is: {{verdicts.predictions.d_centroid_fails_H3.result}}.
 
-**The `V1-requant` prediction and the 21-step rule.** The pre-registered rule was: the prediction holds if the median number of distinct images on a 21-step H4 path is below 21. The median was {{verdicts.predictions.V1_piecewise_constant.paths.0.distinct_images_median}} for each seed and direction. Thus the recorded result is "{{verdicts.predictions.V1_piecewise_constant.result}}". The review used a fine grid and found that `V1-requant` does snap back at small nudges (`docs/review.md`). The 21 steps over the full range are larger than the snap-back. The recorded result stays. The rule was too coarse.
+**The `V1-requant` prediction and the 21-step rule.** The pre-registered rule was: the prediction holds if the median number of distinct images on a 21-step H4 path is below 21. The median was {{verdicts.predictions.V1_piecewise_constant.paths.0.distinct_images_median}} for each seed and direction. Thus the recorded result is "{{verdicts.predictions.V1_piecewise_constant.result}}". The review checked a subset of planted seed 0 images on a fine grid (`docs/review.md`). That check indicates that `V1-requant` snaps back at small nudges. The 21 steps over the full range are larger than the snap-back. The recorded result stays. The rule was too coarse.
 
 **Invariants.** `docs/invariants.md` lists the checked invariants. Examples: `lambda` = 0 returns `x_0` exactly, the quantizer always gives a codebook row, and the difference maps use `x_0`. Also, no test image is in a training set, and `f` does not change during an explanation. A full rerun of real-data seed 0 gave the same results.
 
