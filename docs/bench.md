@@ -49,3 +49,19 @@ non-numeric or structural mismatches: 0
 ```
 
 The MPS decoder differs from the CPU decoder by about 1e-6 per pixel; bisection decisions then change and results move by more than 1e-5. The full MPS run took more than 15 minutes while the CPU was loaded, and it was stopped. CPU stays the default.
+
+## scripts/reproduce.sh (fast path, JOBS=4): partial
+
+Started 03:11, stopped at 03:43 at the end of the time box (load average 16 to 21 from other agents). Two of six jobs finished:
+
+```
+AE 789.2 s
+wrote results/exp_pneumonia_seed0.json 789.4 s
+V1-requant 835.2 s
+V2-bypass 824.5 s
+V3-post 821.8 s
+AE 826.1 s
+wrote results/exp_planted_seed0.json 864.6 s
+```
+
+Both files are equal to the committed files (max difference 0; only git hash and seconds change). Under this load, the planted job took as long as the baseline did under its own load: the factor depends strongly on the other load on the CPU. The real-data job has one variant, so --jobs gives no gain there.
