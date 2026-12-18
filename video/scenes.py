@@ -271,6 +271,7 @@ class ToyScene(NarratedScene):
         self.until(3)
         g = Arrow(TOY_START, TOY_START + L * TOY_W, buff=0, color=GREEN, stroke_width=6)
         names["g"] = label("gradient", 26, GREEN).next_to(g.get_end(), LEFT, buff=0.15)
+        names["g"].add_background_rectangle(color=BG, opacity=0.9).set_z_index(2)
         mid = (TOY_A + TOY_B) / 2
         perp = np.array([-TOY_W[1], TOY_W[0], 0])
         boundary = DashedLine(mid - 2.6 * perp, mid + 2.6 * perp, color=DIM)
@@ -346,6 +347,7 @@ class SnapScene(NarratedScene):
         ring = always_redraw(lambda: Circle(radius=0.2, color=GREEN, stroke_width=4)
                              .move_to(pts[nearest(pts, zdot.get_center())]))
         z_lbl = label("z_e", 24).next_to(zdot, UP + RIGHT, buff=0.05)
+        z_lbl.add_updater(lambda m: m.next_to(zdot, UP + RIGHT, buff=0.05))
         self.play(FadeIn(zdot), FadeIn(z_lbl), Create(ring), run_time=0.6)
 
         # staircase of a toy score along the nudge path (illustration)
@@ -365,8 +367,8 @@ class SnapScene(NarratedScene):
         self.until(1)
         cap = self.caption(None, "small nudge -> same code -> same image", y=-2.35)
         small = 0.3
-        self.play(zdot.animate.move_to(z + small * u), z_lbl.animate.shift(small * u), run_time=1.2)
-        self.play(zdot.animate.move_to(z), z_lbl.animate.shift(-small * u), run_time=0.6)
+        self.play(zdot.animate.move_to(z + small * u), run_time=1.2)
+        self.play(zdot.animate.move_to(z), run_time=0.6)
         self.until(3)
         cap = self.caption(cap, "large nudge -> new code -> the image changes in steps", y=-2.35)
         self.play(FadeIn(axes), FadeIn(ax_lbl), run_time=0.5)
