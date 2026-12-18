@@ -6,6 +6,20 @@
    "results/exp_planted_seed0.json"
   ]
  },
+ "flip_curves_planted_seed1.png": {
+  "git": "8198cef08c66e5cb87be92a84d292718b164dd41",
+  "script": "scripts/make_figures.py",
+  "sources": [
+   "results/exp_planted_seed1.json"
+  ]
+ },
+ "flip_curves_planted_seed2.png": {
+  "git": "8198cef08c66e5cb87be92a84d292718b164dd41",
+  "script": "scripts/make_figures.py",
+  "sources": [
+   "results/exp_planted_seed2.json"
+  ]
+ },
  "flip_curves_pneumonia_seed0.png": {
   "git": "263d46b8fd4a56b20e8dae74b494222b0f9d4479",
   "script": "scripts/make_figures.py",
@@ -13,8 +27,36 @@
    "results/exp_pneumonia_seed0.json"
   ]
  },
+ "flip_curves_pneumonia_seed1.png": {
+  "git": "a2b7a04185b02fc4c02046b7c61fa9525a43ed54",
+  "script": "scripts/make_figures.py",
+  "sources": [
+   "results/exp_pneumonia_seed1.json"
+  ]
+ },
+ "flip_curves_pneumonia_seed2.png": {
+  "git": "8198cef08c66e5cb87be92a84d292718b164dd41",
+  "script": "scripts/make_figures.py",
+  "sources": [
+   "results/exp_pneumonia_seed2.json"
+  ]
+ },
  "h3_planted_seed0.png": {
   "git": "263d46b8fd4a56b20e8dae74b494222b0f9d4479",
+  "script": "scripts/make_figures.py",
+  "sources": [
+   "checkpoints"
+  ]
+ },
+ "h3_planted_seed1.png": {
+  "git": "8198cef08c66e5cb87be92a84d292718b164dd41",
+  "script": "scripts/make_figures.py",
+  "sources": [
+   "checkpoints"
+  ]
+ },
+ "h3_planted_seed2.png": {
+  "git": "8198cef08c66e5cb87be92a84d292718b164dd41",
   "script": "scripts/make_figures.py",
   "sources": [
    "checkpoints"
@@ -27,8 +69,36 @@
    "checkpoints"
   ]
  },
+ "h3_pneumonia_seed1.png": {
+  "git": "8198cef08c66e5cb87be92a84d292718b164dd41",
+  "script": "scripts/make_figures.py",
+  "sources": [
+   "checkpoints"
+  ]
+ },
+ "h3_pneumonia_seed2.png": {
+  "git": "8198cef08c66e5cb87be92a84d292718b164dd41",
+  "script": "scripts/make_figures.py",
+  "sources": [
+   "checkpoints"
+  ]
+ },
  "paths_planted_seed0.png": {
   "git": "263d46b8fd4a56b20e8dae74b494222b0f9d4479",
+  "script": "scripts/make_figures.py",
+  "sources": [
+   "checkpoints"
+  ]
+ },
+ "paths_planted_seed1.png": {
+  "git": "8198cef08c66e5cb87be92a84d292718b164dd41",
+  "script": "scripts/make_figures.py",
+  "sources": [
+   "checkpoints"
+  ]
+ },
+ "paths_planted_seed2.png": {
+  "git": "8198cef08c66e5cb87be92a84d292718b164dd41",
   "script": "scripts/make_figures.py",
   "sources": [
    "checkpoints"
@@ -41,8 +111,36 @@
    "checkpoints"
   ]
  },
+ "paths_pneumonia_seed1.png": {
+  "git": "a2b7a04185b02fc4c02046b7c61fa9525a43ed54",
+  "script": "scripts/make_figures.py",
+  "sources": [
+   "checkpoints"
+  ]
+ },
+ "paths_pneumonia_seed2.png": {
+  "git": "8198cef08c66e5cb87be92a84d292718b164dd41",
+  "script": "scripts/make_figures.py",
+  "sources": [
+   "checkpoints"
+  ]
+ },
  "planted_maps_seed0.png": {
   "git": "263d46b8fd4a56b20e8dae74b494222b0f9d4479",
+  "script": "scripts/make_figures.py",
+  "sources": [
+   "checkpoints"
+  ]
+ },
+ "planted_maps_seed1.png": {
+  "git": "8198cef08c66e5cb87be92a84d292718b164dd41",
+  "script": "scripts/make_figures.py",
+  "sources": [
+   "checkpoints"
+  ]
+ },
+ "planted_maps_seed2.png": {
+  "git": "8198cef08c66e5cb87be92a84d292718b164dd41",
   "script": "scripts/make_figures.py",
   "sources": [
    "checkpoints"
@@ -80,12 +178,92 @@
    "results/exp_planted_seed0.json"
   ]
  },
+ "strip_planted_seed1_AE.png": {
+  "git": "8198cef08c66e5cb87be92a84d292718b164dd41",
+  "script": "scripts/make_figures.py",
+  "sources": [
+   "checkpoints",
+   "results/exp_planted_seed1.json"
+  ]
+ },
+ "strip_planted_seed1_V1-requant.png": {
+  "git": "8198cef08c66e5cb87be92a84d292718b164dd41",
+  "script": "scripts/make_figures.py",
+  "sources": [
+   "checkpoints",
+   "results/exp_planted_seed1.json"
+  ]
+ },
+ "strip_planted_seed1_V2-bypass.png": {
+  "git": "8198cef08c66e5cb87be92a84d292718b164dd41",
+  "script": "scripts/make_figures.py",
+  "sources": [
+   "checkpoints",
+   "results/exp_planted_seed1.json"
+  ]
+ },
+ "strip_planted_seed1_V3-post.png": {
+  "git": "8198cef08c66e5cb87be92a84d292718b164dd41",
+  "script": "scripts/make_figures.py",
+  "sources": [
+   "checkpoints",
+   "results/exp_planted_seed1.json"
+  ]
+ },
+ "strip_planted_seed2_AE.png": {
+  "git": "8198cef08c66e5cb87be92a84d292718b164dd41",
+  "script": "scripts/make_figures.py",
+  "sources": [
+   "checkpoints",
+   "results/exp_planted_seed2.json"
+  ]
+ },
+ "strip_planted_seed2_V1-requant.png": {
+  "git": "8198cef08c66e5cb87be92a84d292718b164dd41",
+  "script": "scripts/make_figures.py",
+  "sources": [
+   "checkpoints",
+   "results/exp_planted_seed2.json"
+  ]
+ },
+ "strip_planted_seed2_V2-bypass.png": {
+  "git": "8198cef08c66e5cb87be92a84d292718b164dd41",
+  "script": "scripts/make_figures.py",
+  "sources": [
+   "checkpoints",
+   "results/exp_planted_seed2.json"
+  ]
+ },
+ "strip_planted_seed2_V3-post.png": {
+  "git": "8198cef08c66e5cb87be92a84d292718b164dd41",
+  "script": "scripts/make_figures.py",
+  "sources": [
+   "checkpoints",
+   "results/exp_planted_seed2.json"
+  ]
+ },
  "strip_pneumonia_seed0_AE.png": {
   "git": "263d46b8fd4a56b20e8dae74b494222b0f9d4479",
   "script": "scripts/make_figures.py",
   "sources": [
    "checkpoints",
    "results/exp_pneumonia_seed0.json"
+  ]
+ },
+ "strip_pneumonia_seed1_AE.png": {
+  "git": "a2b7a04185b02fc4c02046b7c61fa9525a43ed54",
+  "script": "scripts/make_figures.py",
+  "sources": [
+   "checkpoints",
+   "results/exp_pneumonia_seed1.json"
+  ]
+ },
+ "strip_pneumonia_seed2_AE.png": {
+  "git": "8198cef08c66e5cb87be92a84d292718b164dd41",
+  "script": "scripts/make_figures.py",
+  "sources": [
+   "checkpoints",
+   "results/exp_pneumonia_seed2.json"
   ]
  }
 }
