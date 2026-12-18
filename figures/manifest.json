@@ -1,0 +1,91 @@
+{
+ "flip_curves_planted_seed0.png": {
+  "git": "263d46b8fd4a56b20e8dae74b494222b0f9d4479",
+  "script": "scripts/make_figures.py",
+  "sources": [
+   "results/exp_planted_seed0.json"
+  ]
+ },
+ "flip_curves_pneumonia_seed0.png": {
+  "git": "263d46b8fd4a56b20e8dae74b494222b0f9d4479",
+  "script": "scripts/make_figures.py",
+  "sources": [
+   "results/exp_pneumonia_seed0.json"
+  ]
+ },
+ "h3_planted_seed0.png": {
+  "git": "263d46b8fd4a56b20e8dae74b494222b0f9d4479",
+  "script": "scripts/make_figures.py",
+  "sources": [
+   "checkpoints"
+  ]
+ },
+ "h3_pneumonia_seed0.png": {
+  "git": "263d46b8fd4a56b20e8dae74b494222b0f9d4479",
+  "script": "scripts/make_figures.py",
+  "sources": [
+   "checkpoints"
+  ]
+ },
+ "paths_planted_seed0.png": {
+  "git": "263d46b8fd4a56b20e8dae74b494222b0f9d4479",
+  "script": "scripts/make_figures.py",
+  "sources": [
+   "checkpoints"
+  ]
+ },
+ "paths_pneumonia_seed0.png": {
+  "git": "263d46b8fd4a56b20e8dae74b494222b0f9d4479",
+  "script": "scripts/make_figures.py",
+  "sources": [
+   "checkpoints"
+  ]
+ },
+ "planted_maps_seed0.png": {
+  "git": "263d46b8fd4a56b20e8dae74b494222b0f9d4479",
+  "script": "scripts/make_figures.py",
+  "sources": [
+   "checkpoints"
+  ]
+ },
+ "strip_planted_seed0_AE.png": {
+  "git": "263d46b8fd4a56b20e8dae74b494222b0f9d4479",
+  "script": "scripts/make_figures.py",
+  "sources": [
+   "checkpoints",
+   "results/exp_planted_seed0.json"
+  ]
+ },
+ "strip_planted_seed0_V1-requant.png": {
+  "git": "263d46b8fd4a56b20e8dae74b494222b0f9d4479",
+  "script": "scripts/make_figures.py",
+  "sources": [
+   "checkpoints",
+   "results/exp_planted_seed0.json"
+  ]
+ },
+ "strip_planted_seed0_V2-bypass.png": {
+  "git": "263d46b8fd4a56b20e8dae74b494222b0f9d4479",
+  "script": "scripts/make_figures.py",
+  "sources": [
+   "checkpoints",
+   "results/exp_planted_seed0.json"
+  ]
+ },
+ "strip_planted_seed0_V3-post.png": {
+  "git": "263d46b8fd4a56b20e8dae74b494222b0f9d4479",
+  "script": "scripts/make_figures.py",
+  "sources": [
+   "checkpoints",
+   "results/exp_planted_seed0.json"
+  ]
+ },
+ "strip_pneumonia_seed0_AE.png": {
+  "git": "263d46b8fd4a56b20e8dae74b494222b0f9d4479",
+  "script": "scripts/make_figures.py",
+  "sources": [
+   "checkpoints",
+   "results/exp_pneumonia_seed0.json"
+  ]
+ }
+}
