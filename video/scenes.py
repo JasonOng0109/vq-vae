@@ -382,11 +382,11 @@ class SnapScene(NarratedScene):
         verdict = label("prediction 'V1 is a staircase': recorded as wrong", 32, RED).next_to(rule, DOWN, buff=0.3)
         self.play(FadeIn(rule), FadeIn(verdict), run_time=0.6)
         self.until(3)
-        tag2 = label("not pre-registered", 26, YELLOW).to_corner(UP + RIGHT, buff=0.4)
+        tag2 = label(f"not pre-registered, {v.get('S.seeds', '')}", 26, YELLOW).to_corner(UP + RIGHT, buff=0.4)
         if "S.v1_identical" in v:
             fine = [label("finer grid: 201 steps from 0 to L2 0.4, planted data, V1, d_grad", 26, DIM),
                     label(f"identical consecutive decodes: {v['S.v1_identical']}", 32),
-                    label(f"first change at step {v['S.v1_first_change']} of 200", 32)]
+                    label(f"median first change: step {v['S.v1_first_change']} of 200", 32)]
         else:
             fine = [label("a finer grid is needed to decide", 32, YELLOW)]
         VGroup(*fine).arrange(DOWN, buff=0.3).move_to([0, -0.7, 0])

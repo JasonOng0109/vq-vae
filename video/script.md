@@ -53,9 +53,9 @@ Visual: label "illustration". Codebook points in a plane with cells. A nudged ve
 - A small nudge, quantized again, snaps back to the same code.
 - A large nudge jumps to a new code. The image changes in steps.
 - Our pre-registered 21-step test recorded this prediction as wrong.
-- But 21 steps may be too coarse to see a snap-back.
-- A finer grid is needed to decide.
-- Its results were not ready for this video.
+- Not pre-registered, {{S.seeds}}, 201 steps: {{S.v1_identical}} of consecutive decodes are identical.
+- Median first change: step {{S.v1_first_change}} of 200.
+- So variant one snaps back. 21 steps were too coarse.
 - We test four variants.
 - One: nudge, then quantize again.
 - Two: nudge, then decode, no quantizer.
@@ -134,6 +134,9 @@ A value over 3 seeds is written "a to b" (or one value if all seeds agree). A ve
 
 Spoken:
 
+- `{{S.seeds}}`: the planted seeds with a V1 fine grid, as "seed 0" or "seeds 0 and 1".
+- `{{S.v1_identical}}`: fraction of identical consecutive `V1-requant` decodes, 201 steps from 0 to L2 0.4, planted, `d_grad`. NOT pre-registered (`results/supp_planted_seed<k>.json`).
+- `{{S.v1_first_change}}`: median first step (of 200) where the `V1-requant` decode changes, same grid. NOT pre-registered.
 - `{{G2.threshold}}`: G2 agreement pass mark, percent (`thresholds.G2_agreement`).
 - `{{G2.ae_agreement}}`: G2 agreement, AE, real X-rays, percent.
 - `{{G2.vqvae_agreement}}`: G2 agreement, VQ-VAE, real X-rays, percent.

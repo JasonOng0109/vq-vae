@@ -136,17 +136,18 @@ def exp_values(exps: dict) -> dict:
 
 def supp_values(results: Path) -> dict:
     """V1 fine grid (NOT pre-registered) from results/supp_planted_seed<k>.json, the seeds that exist."""
-    recs = []
+    recs, seeds = [], []
     for s in SEEDS:
         path = results / f"supp_planted_seed{s}.json"
         v1 = json.loads(path.read_text())["variants"].get("V1-requant", {}) if path.exists() else {}
         if "V1_fine_grid" in v1:  # the merged supplement (37771ac) has no V1 run for planted seed 0
             recs.append(v1["V1_fine_grid"]["d_grad"]["to_L2_0.4"])
+            seeds.append(str(s))
     if not recs:
         return {}
     return {"S.v1_identical": span([r["fraction_consecutive_identical"]["value"] for r in recs], num),
             "S.v1_first_change": span([r["first_change_step_median"] for r in recs], lambda x: f"{x:g}"),
-            "S.seeds": str(len(recs))}
+            "S.seeds": ("seed " if len(seeds) == 1 else "seeds ") + " and ".join(seeds)}
 
 
 def load_exps(results: Path) -> dict:
