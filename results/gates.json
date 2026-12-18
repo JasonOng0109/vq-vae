@@ -1,0 +1,170 @@
+{
+  "git": "cb116a2b2d3b4d1f38b603a1c5c5b5f65480dc08",
+  "thresholds": {
+    "G1_auc": 0.9,
+    "G2_agreement": 0.9,
+    "G2_auc_gap": 0.03,
+    "G3_fraction": 0.25
+  },
+  "seeds": {
+    "0": {
+      "seed": 0,
+      "pneumonia": {
+        "G1": {
+          "model": "f",
+          "test_auc": 0.9559993425378042,
+          "test_acc": 0.7868589758872986,
+          "pass": true
+        },
+        "G2": {
+          "vqvae": {
+            "agreement": 0.8862179517745972,
+            "auc_orig": 0.9559993425378042,
+            "auc_recon": 0.9210278325662943,
+            "auc_gap": -0.034971509971509884,
+            "recon_mse": 0.0005261888727545738,
+            "pass": false
+          },
+          "ae": {
+            "agreement": 0.9214743375778198,
+            "auc_orig": 0.9559993425378042,
+            "auc_recon": 0.9406202060048215,
+            "auc_gap": -0.015379136532982618,
+            "recon_mse": 0.0001779294980224222,
+            "pass": true
+          }
+        },
+        "G3": {
+          "perplexity": 234.40279154457875,
+          "fraction": 0.9156359044710107,
+          "pass": true
+        },
+        "ckpt_splits": {
+          "f": [
+            "train",
+            "val"
+          ],
+          "vqvae": [
+            "train",
+            "val"
+          ],
+          "ae": [
+            "train",
+            "val"
+          ]
+        },
+        "ckpt_git": {
+          "f": "f44431e5455b54846ed18d3261389e7c4fb5ab33",
+          "vqvae": "f44431e5455b54846ed18d3261389e7c4fb5ab33",
+          "ae": "f44431e5455b54846ed18d3261389e7c4fb5ab33"
+        },
+        "train_seconds": {
+          "f": 31.9,
+          "vqvae": 191.2,
+          "ae": 166.1
+        },
+        "n_test": 624,
+        "G4": {
+          "hash_overlap": {
+            "test_train": 0,
+            "test_val": 0,
+            "train_val_info_only": 8,
+            "pass": true
+          },
+          "static_check": {
+            "test_literals": {
+              "src/vqx/train.py": 0,
+              "scripts/train_classifier.py": 0,
+              "scripts/train_autoencoder.py": 0
+            },
+            "train_splits_constant": [
+              "train",
+              "val"
+            ],
+            "pass": true
+          },
+          "ckpt_splits_ok": true,
+          "pass": true
+        }
+      },
+      "planted": {
+        "G1": {
+          "model": "f_syn",
+          "test_auc": 1.0,
+          "test_acc": 1.0,
+          "pass": true
+        },
+        "G2": {
+          "vqvae_syn": {
+            "agreement": 1.0,
+            "auc_orig": 1.0,
+            "auc_recon": 1.0,
+            "auc_gap": 0.0,
+            "recon_mse": 0.00070075539406389,
+            "pass": true
+          },
+          "ae_syn": {
+            "agreement": 1.0,
+            "auc_orig": 1.0,
+            "auc_recon": 1.0,
+            "auc_gap": 0.0,
+            "recon_mse": 0.00021737843053415418,
+            "pass": true
+          }
+        },
+        "G3": {
+          "perplexity": 228.71455371768076,
+          "fraction": 0.8934162254596905,
+          "pass": true
+        },
+        "ckpt_splits": {
+          "f_syn": [
+            "train",
+            "val"
+          ],
+          "vqvae_syn": [
+            "train",
+            "val"
+          ],
+          "ae_syn": [
+            "train",
+            "val"
+          ]
+        },
+        "ckpt_git": {
+          "f_syn": "cb116a2b2d3b4d1f38b603a1c5c5b5f65480dc08",
+          "vqvae_syn": "f44431e5455b54846ed18d3261389e7c4fb5ab33",
+          "ae_syn": "f44431e5455b54846ed18d3261389e7c4fb5ab33"
+        },
+        "train_seconds": {
+          "f_syn": 15.2,
+          "vqvae_syn": 203.2,
+          "ae_syn": 160.0
+        },
+        "n_test": 234,
+        "G4": {
+          "hash_overlap": {
+            "test_train": 0,
+            "test_val": 0,
+            "train_val_info_only": 0,
+            "pass": true
+          },
+          "static_check": {
+            "test_literals": {
+              "src/vqx/train.py": 0,
+              "scripts/train_classifier.py": 0,
+              "scripts/train_autoencoder.py": 0
+            },
+            "train_splits_constant": [
+              "train",
+              "val"
+            ],
+            "pass": true
+          },
+          "ckpt_splits_ok": true,
+          "pass": true
+        }
+      }
+    }
+  }
+}
