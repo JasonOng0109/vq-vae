@@ -17,7 +17,7 @@
 | H4 quantizer | No pass mark. Describe | Not measured: G2 failed | Planted data only. Fraction of monotone paths, V3-post, `d_grad`: {{exp.planted.*.variants.V3-post.H4.d_grad.fraction_monotone}} |
 | H5 plausibility | Ratio <= 2 at the flip point | **{{verdicts.headline_V3-post_d_grad_pneumonia.H5.verdict}}**. V3-post did not run: G2 failed | AE, real data, `d_grad`: {{verdict.H5.pneumonia.AE.d_grad.*}}, ratio {{exp.pneumonia.*.variants.AE.H5.d_grad.ratio.value}}. V3-post, planted: {{verdict.H5.planted.V3-post.d_grad.*}} |
 
-**Failed gate.** G2 failed for the VQ-VAE on real data in all three seeds. Thus `V1-requant`, `V2-bypass` and `V3-post` did not run on real chest X-rays. By the rule in `docs/decisions.md`, the headline verdicts of H1, H3 and H5 are INCONCLUSIVE. The VQ-VAE was not retrained or changed to pass G2.
+**Failed gate.** G2 failed for the VQ-VAE on real data in all three seeds. Thus `V1-requant`, `V2-bypass` and `V3-post` did not run on real chest X-rays. By the rule in `docs/decisions.md`, the headline verdicts of H1, H3 and H5 are INCONCLUSIVE. Nobody retrained or changed the VQ-VAE to pass G2.
 
 **NOT SUPPORTED verdicts.** H2 is NOT SUPPORTED for every variant, direction and seed. The highest mass is below 0.5 in each row. On real data, H1 for the AE with `d_grad` is {{verdict.H1.pneumonia.AE.d_grad.*}}. The `d_grad` flip rate is above 50% in each seed. But the `d_rand` control flips more than 10% of the images, so the pass rule fails. On planted data, H1 is NOT SUPPORTED in some seeds for `V2-bypass`, `V3-post` and the AE (table in Results). H3 is NOT SUPPORTED for `d_centroid` in each measured row except `V1-requant`, where it is INCONCLUSIVE. H5 is NOT SUPPORTED for the AE with `d_rand` on planted data in two seeds.
 
@@ -41,7 +41,7 @@ The opened sources also do not test a planted feature with a known mask as groun
 
 ## Method
 
-**Models.** `f` is a small convolutional network with one output, P(pneumonia). It was trained once and then frozen. The VQ-VAE has a 16x16 latent grid of 64-d vectors and a codebook of 256 rows with EMA (exponential moving average) updates. The `AE` baseline has the same encoder and decoder with no quantizer. The autoencoders were trained on images only. No label was used.
+**Models.** `f` is a small convolutional network with one output, P(pneumonia). This project trained it once and then froze it. The VQ-VAE has a 16x16 latent grid of 64-d vectors and a codebook of 256 rows with EMA (exponential moving average) updates. The `AE` baseline has the same encoder and decoder with no quantizer. The autoencoders learned from images only. Their training used no label.
 
 **Directions.** Each direction has unit length. The step size along it is then set by the pixel change.
 
@@ -60,37 +60,37 @@ For `V1-requant`, `d_grad` passes through the quantizer with the straight-throug
 
 `V4-swap` was a stretch goal. It did not run.
 
-**Matched pixel change.** For each image and direction, a search finds `lambda` so that the L2 norm of `x_lambda - x_0` reaches each level of a grid. The grid is 0.4, 0.8, ..., 6.4. The level 6.4 is an RMS (root mean square) pixel change of 0.10. A geometric grid brackets each level, and {{exp.planted.0.meta.bisection_iters}} bisection steps follow. Thus all directions are compared at the same pixel change. `V1-requant` cannot reach an arbitrary level. It uses the steps of `V2-bypass`, and its real L2 is reported. A nudge goes toward the opposite decision. For `d_rand`, both signs were tested, and a flip with one or the other sign counts.
+**Matched pixel change.** For each image and direction, a search finds `lambda` so that the L2 norm of `x_lambda - x_0` reaches each level of a grid. The grid is 0.4, 0.8, ..., 6.4. The level 6.4 is an RMS (root mean square) pixel change of 0.10. A geometric grid brackets each level, and {{exp.planted.0.meta.bisection_iters}} bisection steps follow. Thus the comparison of directions uses the same pixel change. `V1-requant` cannot reach an arbitrary level. It uses the steps of `V2-bypass`, and this report gives its real L2. A nudge goes toward the opposite decision. For `d_rand`, the search tested both signs, and a flip with one or the other sign counts.
 
-This rule differs from Cohen et al. (2021). Their code chooses `lambda` by the change in the prediction of `f`. This project chooses `lambda` by the change in pixels. The difference is deliberate, because it lets the directions be compared at equal image change.
+This rule differs from Cohen et al. (2021). Their code chooses `lambda` by the change in the prediction of `f`. This project chooses `lambda` by the change in pixels. This project made this choice so that it can compare the directions at equal image change.
 
 **Metrics.** Each metric has a bootstrap 95% interval over test images, with {{exp.planted.0.meta.n_boot}} resamples. Spearman rho is the rank correlation of two maps. The paired Wilcoxon test compares the change of `f` for `d_grad` and `d_rand` at L2 = 6.4. Perplexity is the exponential of the entropy of code use. AUC is the area under the ROC (receiver operating characteristic) curve.
 
 ## Data
 
-PneumoniaMNIST is a binary set of paediatric chest X-rays from MedMNIST (Yang et al., 2023). This project used the 64x64 version from MedMNIST+. MedMNIST takes the images from Kermany et al. (2018), whose abstract describes paediatric pneumonia on chest X-rays. Label 1 is pneumonia and label 0 is normal. The official train, val and test splits were used. Training used train, model selection used val, and `d_centroid` used train.
+PneumoniaMNIST is a binary set of paediatric chest X-rays from MedMNIST (Yang et al., 2023). This project used the 64x64 version from MedMNIST+. MedMNIST takes the images from Kermany et al. (2018), whose abstract describes paediatric pneumonia on chest X-rays. Label 1 is pneumonia and label 0 is normal. This project used the official train, val and test splits. Training used train, model selection used val, and `d_centroid` used train.
 
 {{include:tables:Class balance}}
 
-**Planted-feature data for H2.** Only normal images were used. A 6x6 patch of +0.5 intensity was added to half of them at one fixed position, and these were labelled positive. The patch is then the only class signal, and its mask is the ground truth. A separate `f_syn`, VQ-VAE and AE were trained on these data.
+**Planted-feature data for H2.** This data set uses only normal images. A 6x6 patch of +0.5 intensity at one fixed position goes into half of them, and these get the positive label. The patch is then the only class signal, and its mask is the ground truth. This project trained a separate `f_syn`, VQ-VAE and AE on these data.
 
 **Images for H1, H3 and H5.** These are the test images for which the decision of `f` on `x_0` equals the label. For the AE on real data, the counts are {{exp.pneumonia.*.variants.AE.n_images}} of {{exp.pneumonia.0.meta.n_test}} test images. The accuracy of `f` at the decision point 0.5 is {{gates.seeds.*.pneumonia.G1.test_acc}}. This is lower than the AUC suggests, and it makes the image set smaller.
 
 ## Pre-registered criteria
 
-This section is a copy of `docs/prereg.md`, sections 1 to 7. The thresholds were committed before any evaluation code existed. They did not change.
+This section is a copy of `docs/prereg.md`, sections 1 to 7. The commit of these thresholds came before any evaluation code existed. They did not change.
 
 {{include:prereg}}
 
 ## Results
 
-All runs used CPU. Three seeds were run for each model. A seed is one full training of all models of one data set. The full numbers for each seed are in `docs/tables.md`.
+All runs used CPU. Each model has three seeds. A seed is one full training of all models of one data set. The full numbers for each seed are in `docs/tables.md`.
 
 ### Gates
 
 {{include:tables:Gates}}
 
-G2 failed for the VQ-VAE on real data in all three seeds. Both parts of G2 failed in each seed. The AE on real data and all planted-data models passed G2. Thus H1, H3 and H5 on real data were measured for the AE only. H2 and H4 were measured on planted data for all variants.
+G2 failed for the VQ-VAE on real data in all three seeds. Both parts of G2 failed in each seed. The AE on real data and all planted-data models passed G2. Thus H1, H3 and H5 on real data have values for the AE only. H2 and H4 have values on planted data for all variants.
 
 ### Verdicts and main values
 
@@ -136,7 +136,7 @@ The two pixel methods on `f_syn` give these masses. The vanilla gradient gives {
 
 ### H4 quantizer (planted data only)
 
-H4 has no pass mark. It was measured on planted data only, because G2 failed on real data. The H4 path has 21 equal steps between the two values of `lambda` that give L2 = 6.4 on each side.
+H4 has no pass mark. It has values on planted data only, because G2 failed on real data. The H4 path has 21 equal steps between the two values of `lambda` that give L2 = 6.4 on each side.
 
 For `d_grad`, the fraction of fully monotone paths is {{exp.planted.*.variants.V1-requant.H4.d_grad.fraction_monotone}} for `V1-requant`. It is {{exp.planted.*.variants.V2-bypass.H4.d_grad.fraction_monotone}} for `V2-bypass`, {{exp.planted.*.variants.V3-post.H4.d_grad.fraction_monotone}} for `V3-post`, and {{exp.planted.*.variants.AE.H4.d_grad.fraction_monotone}} for the AE. The mean absolute Spearman correlation of `f` with `lambda` is {{exp.planted.*.variants.V1-requant.H4.d_grad.mean_abs_spearman}} for `V1-requant`. It is {{exp.planted.*.variants.V3-post.H4.d_grad.mean_abs_spearman}} for `V3-post` and {{exp.planted.*.variants.AE.H4.d_grad.mean_abs_spearman}} for the AE.
 
@@ -162,12 +162,12 @@ H5 compares the re-encoding error of nudged images at the flip point with that o
 
 ### Wilcoxon p values
 
-The committed p values of the Wilcoxon test are wrong for small p. The test ran in float32, and p underflowed to 0. A fix is on the branch `fix/audit`. This report does not quote a p value until that fix is merged. The H1 verdicts do not depend on this error, because each failing H1 row fails on a flip rate.
+The committed p values of the Wilcoxon test are wrong for small p. The test ran in float32, and p underflowed to 0. A fix is on the branch `fix/audit`. This report does not quote a p value before that fix is on `overnight`. The review found that this error does not change a verdict (`docs/review.md`).
 
 ### Supplementary analysis (not pre-registered, descriptive, no verdict)
 
 <!-- supp:if-present -->
-This section is not pre-registered. It is descriptive and gives no verdict. It was added after the review (`docs/review.md`). Its numbers come from `results/supp_*.json`.
+This section is not pre-registered. It is descriptive and gives no verdict. The orchestrator added it after the review (`docs/review.md`). Its numbers come from `results/supp_*.json`.
 
 **Flip rate per true class, planted data, `d_grad`.** Class 1 has the patch and class 0 has no patch.
 
@@ -199,15 +199,15 @@ Not finished. The supplementary runs (`results/supp_*.json`) were not on `origin
 
 **Disclosures.**
 
-- The 10% limit for `d_rand` counts a flip with either sign. This makes the control stronger, and the results put this limit in question. The limit is kept.
-- The mass limit 0.5 is hard to reach for a mask of about 1% of the image. No direction or pixel method reached it. The limit is kept.
-- The 21-step rule for the `V1-requant` prediction was too coarse (above). The rule is kept.
-- One model, `f_syn` seed 0, was retrained after a test value was seen. The fix changed the epoch tie rule to use val loss only (`docs/buglog.md`).
+- The 10% limit for `d_rand` counts a flip with either sign. This makes the control stronger, and the results put this limit in question. This report keeps the limit.
+- The mass limit 0.5 is hard to reach for a mask of about 1% of the image. No direction or pixel method reached it. This report keeps the limit.
+- The 21-step rule for the `V1-requant` prediction was too coarse (above). This report keeps the rule.
+- The builder retrained one model, `f_syn` seed 0, after it saw a test value. The fix changed the epoch tie rule to use val loss only (`docs/buglog.md`).
 - `d_grad` is the gradient of the probability. When `f` saturates, this gradient is 0. This happened for {{exp.pneumonia.1.variants.AE.d_grad_norm_zero}} image (real data, seed 1). Its `d_rand` was then also 0.
 - The quantizer is not idempotent in general. A counterexample needs an adversarial codebook. The property holds on all trained codebooks (`docs/invariants.md`).
 - All runs used CPU, with three seeds.
 - The first commits of two subagents landed on the integration branch by accident. This was a process error. It had no effect on the results (`docs/decisions.md`).
-- `lambda` is chosen by matched pixel change. This differs from Cohen et al. (2021).
+- This project chooses `lambda` by matched pixel change. This differs from Cohen et al. (2021).
 - The accuracy of `f` at 0.5 is lower than its AUC suggests. This makes the image set for H1, H3 and H5 smaller (Data).
 
 ## Limits
