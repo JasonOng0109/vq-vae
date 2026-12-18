@@ -1,9 +1,9 @@
 """Build the video: voice, timings, Manim scenes, burned-in subtitles, one MP4.
 
 Scaffold preview (scenes 1-4, no results needed):
-  uv run --with manim python video/build.py --voice kokoro --quality low
-Full video, after the results task writes video/build/values.json and inputs.json:
-  uv run --with manim python video/build.py --all --voice kokoro --quality high
+  uv run --group video python video/build.py --voice kokoro --quality low
+Full video, after video/fill.py (values.json) and video/export_frames.py (inputs.json):
+  uv run --group video python video/build.py --all --voice kokoro --quality high
 
 --voice: kokoro (Kokoro-82M, local), say (macOS), none (2.5 words per second).
 The ffmpeg on this machine has no libass and no drawtext, so each subtitle line
@@ -74,13 +74,32 @@ def subtitle_png(text: str, out: Path) -> None:
     img.save(out)
 
 
+def trim(a: np.ndarray, rate: int, level: int = 300, lead: float = 0.05, tail: float = 0.12) -> np.ndarray:
+    """Cut silence: keep `lead` s before the first and `tail` s after the last sample above `level`. Idempotent."""
+    loud = np.nonzero(np.abs(a.astype(np.int32)) > level)[0]
+    if len(loud) == 0:
+        return a
+    return a[max(0, loud[0] - int(lead * rate)):loud[-1] + 1 + int(tail * rate)]
+
+
+def trim_wav(path: Path) -> None:
+    with wave.open(str(path)) as w:
+        params, a = w.getparams(), np.frombuffer(w.readframes(w.getnframes()), np.int16)
+    b = trim(a, params.framerate)
+    if len(b) < len(a):
+        with wave.open(str(path), "wb") as w:
+            w.setparams(params)
+            w.writeframes(b.tobytes())
+
+
 def voice(lines: list[str], backend: str) -> tuple[list[float], list[Path] | None]:
     """Synthesize missing lines (cached by text). Return each line's duration and WAV path."""
     if backend == "none":
         return [nr.line_seconds(x) for x in lines], None
     audio_dir = BUILD / "audio"
     audio_dir.mkdir(parents=True, exist_ok=True)
-    paths = [audio_dir / f"{backend}_{hashlib.sha1(x.encode()).hexdigest()[:12]}.wav" for x in lines]
+    tag = f"@{tts.KOKORO_SPEED}" if backend == "kokoro" else ""
+    paths = [audio_dir / f"{backend}_{hashlib.sha1((x + tag).encode()).hexdigest()[:12]}.wav" for x in lines]
     todo = [[x, str(p)] for x, p in zip(lines, paths) if not p.exists()]
     if todo and backend == "kokoro":
         jobs = BUILD / "tts_jobs.json"
@@ -89,6 +108,8 @@ def voice(lines: list[str], backend: str) -> tuple[list[float], list[Path] | Non
     elif todo:
         for x, p in todo:
             tts.synthesize(backend, x, Path(p))
+    for p in paths:  # Kokoro adds about 0.24 s of silence before and 0.48 s after each line
+        trim_wav(p)
     return [tts.audio_seconds(p) for p in paths], paths
 
 

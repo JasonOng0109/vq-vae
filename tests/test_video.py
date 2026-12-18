@@ -3,7 +3,7 @@
 import sys
 from pathlib import Path
 
-from hypothesis import given
+from hypothesis import given, settings
 from hypothesis import strategies as st
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "video"))
@@ -29,8 +29,10 @@ def test_every_line_has_at_most_20_words():
 
 
 def test_total_length_is_3_to_4_minutes():
-    # Kokoro reads this script at about 3.0 to 3.1 words per second (video/build/timings.json); 2.9 leaves a margin.
-    lay = nr.layout({s.name: [nr.line_seconds(x, wps=2.9) for x in s.lines] for s in SCENES})
+    # Kokoro at speed 1.0 read the filled script at 2.25 words per second (numbers are slow); at KOKORO_SPEED 1.15
+    # that is about 2.6. Estimate with long filled values at 2.5 words per second.
+    values = {p: "00.0 to 00.0 percent" for p in nr.all_placeholders(SCENES)}
+    lay = nr.layout({s.name: [nr.line_seconds(nr.fill(x, values), wps=2.5) for x in s.lines] for s in SCENES})
     seconds = sum(t["duration"] for t in lay.values())
     assert 180 <= seconds <= 240, seconds
 
@@ -183,3 +185,18 @@ def test_span_is_one_value_or_low_to_high(xs):
 
     out = fill.span(xs, fill.num)
     assert out == fill.num(min(xs)) or out == f"{fill.num(min(xs))} to {fill.num(max(xs))}"
+
+
+@given(st.integers(0, 5000), st.integers(1, 3000), st.integers(0, 5000))
+@settings(max_examples=50, deadline=None)
+def test_trim_keeps_the_loud_part_and_is_idempotent(pre, n, post):
+    import build
+    import numpy as np
+
+    rate = 1000
+    loud = np.full(n, 2000, np.int16)
+    a = np.concatenate([np.zeros(pre, np.int16), loud, np.zeros(post, np.int16)])
+    b = build.trim(a, rate)
+    assert (np.abs(b) > 300).sum() == n
+    assert len(b) <= n + int(0.05 * rate) + int(0.12 * rate)
+    assert np.array_equal(build.trim(b, rate), b)

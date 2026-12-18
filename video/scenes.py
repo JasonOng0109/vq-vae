@@ -362,12 +362,12 @@ class SnapScene(NarratedScene):
                               [ox + w * lams[i + 1] / lams[-1], oy + h * ys[i + 1], 0], color=GREEN, stroke_width=4)
                          for i in range(len(lams) - 1)])
 
-        cap = self.caption(None, "small nudge -> same code -> same image", y=-2.35)
+        cap = self.caption(None, "small nudge -> same code -> same image", y=-2.75)
         small = 0.3
         self.play(zdot.animate.move_to(z + small * u), run_time=1.2)
         self.play(zdot.animate.move_to(z), run_time=0.6)
         self.until(1)
-        cap = self.caption(cap, "large nudge -> new code -> the image changes in steps", y=-2.35)
+        cap = self.caption(cap, "large nudge -> new code -> the image changes in steps", y=-2.75)
         self.play(FadeIn(axes), FadeIn(ax_lbl), run_time=0.5)
         lam = ValueTracker(0.0)
         zdot.add_updater(lambda m: m.move_to(z + lam.get_value() * u))
@@ -377,6 +377,25 @@ class SnapScene(NarratedScene):
         self.until(2)
         self.play(*[FadeOut(m) for m in (cells, codes, codes_lbl, zdot, z_lbl, ring, axes, ax_lbl, stair, cap, tag)],
                   run_time=0.6)
+        v = json.loads(VALUES.read_text()) if VALUES.exists() else {}
+        rule = label("pre-registered test: 21 steps from 0 to L2 6.4", 30, DIM).move_to([0, 1.6, 0])
+        verdict = label("prediction 'V1 is a staircase': recorded as wrong", 32, RED).next_to(rule, DOWN, buff=0.3)
+        self.play(FadeIn(rule), FadeIn(verdict), run_time=0.6)
+        self.until(3)
+        tag2 = label("not pre-registered", 26, YELLOW).to_corner(UP + RIGHT, buff=0.4)
+        if "S.v1_identical" in v:
+            fine = [label("finer grid: 201 steps from 0 to L2 0.4, planted data, V1, d_grad", 26, DIM),
+                    label(f"identical consecutive decodes: {v['S.v1_identical']}", 32),
+                    label(f"first change at step {v['S.v1_first_change']} of 200", 32)]
+        else:
+            fine = [label("a finer grid is needed to see the snap-back", 32, YELLOW)]
+        VGroup(*fine).arrange(DOWN, buff=0.3).move_to([0, -0.7, 0])
+        self.play(FadeIn(tag2), FadeIn(fine[0]), *([FadeIn(fine[1])] if len(fine) > 1 else []), run_time=0.6)
+        if len(fine) > 2:
+            self.until(4)
+            self.play(FadeIn(fine[2]), run_time=0.5)
+        self.until(6)
+        self.play(*[FadeOut(m) for m in (rule, verdict, tag2, *fine)], run_time=0.5)
         head = label("Four variants", 40).move_to([0, 2.2, 0])
         note = label("results for V1, V2, V3: measured on planted data only (gate G2)", 24, YELLOW).next_to(head, DOWN, buff=0.2)
         self.play(FadeIn(head), FadeIn(note), run_time=0.5)
@@ -385,7 +404,7 @@ class SnapScene(NarratedScene):
                 ("V3 post", "Q  ->  nudge z_q  ->  D"),
                 ("AE", "no codebook: nudge z  ->  D")]
         for i, (name, path) in enumerate(rows):
-            self.until(3 + i)
+            self.until(7 + i)
             row = VGroup(label(name, 32, YELLOW), label(path, 32)).arrange(RIGHT, buff=0.6)
             row.move_to([0, 0.6 - 0.8 * i, 0])
             row.shift((-4.8 - row[0].get_left()[0]) * RIGHT)
@@ -478,7 +497,8 @@ def gates_scene(scene: NarratedScene, v: dict):
     scene.finish()
 
 
-def frames_scene(scene: NarratedScene, model: str, data: str, frames: list, diffs: list, scores: list, stats: list):
+def frames_scene(scene: NarratedScene, model: str, data: str, frames: list, diffs: list, scores: list, stats: list,
+                 levels: list):
     """Real x_lambda frames (left), difference maps (right), f score as a moving bar."""
     tag = model_tag(model, data)
     p = ValueTracker(scores[0])
@@ -489,12 +509,16 @@ def frames_scene(scene: NarratedScene, model: str, data: str, frames: list, diff
     scene.play(FadeIn(cur[0]), FadeIn(cur[1]), FadeIn(bar), FadeIn(heads), FadeIn(tag), run_time=0.6)
     loop_end = scene.spans[min(1, len(scene.spans) - 1)][1]
     dt = max((loop_end - scene.renderer.time) / max(len(frames), 1), 1 / 15)
-    for fr, df, s in zip(frames, diffs, scores):
-        new = [image(fr, 4.0).move_to(cur[0]), image(df, 4.0).move_to(cur[1])]
-        scene.remove(*cur)
+    lvl = label("L2 = 0.0", 24, DIM).move_to([-3.4, -2.1, 0])
+    scene.add(lvl)
+    for fr, df, s, l2 in zip(frames, diffs, scores, levels):
+        new = [image(fr, 4.0).move_to(cur[0]), image(df, 4.0).move_to(cur[1]),
+               label(f"L2 = {l2:.1f}", 24, DIM).move_to(lvl)]
+        scene.remove(*cur, lvl)
         scene.add(*new)
-        cur = new
+        cur, lvl = new[:2], new[2]
         scene.play(p.animate.set_value(s), run_time=dt)
+    cur.append(lvl)
     scene.until(min(2, len(scene.spans) - 1))
     scene.play(FadeOut(VGroup(bar, heads)), *[FadeOut(c) for c in cur], run_time=0.5)
     stat_rows(scene, stats, 2)
@@ -502,7 +526,7 @@ def frames_scene(scene: NarratedScene, model: str, data: str, frames: list, diff
 
 
 def planted_scene(scene: NarratedScene, model: str, data: str, normal: str, planted: str, mask: str, diff: str,
-                  stats: list):
+                  stats: list, diff_mass_this_image: float):
     tag = model_tag(model, data)
     panels = [(normal, "normal"), (planted, "planted square"), (mask, "mask (truth)"), (diff, "difference map")]
     xs = [-4.8, -1.6, 1.6, 4.8]
@@ -513,13 +537,18 @@ def planted_scene(scene: NarratedScene, model: str, data: str, normal: str, plan
         txt = label(name, 24, DIM).next_to(img, DOWN, buff=0.15)
         scene.play(FadeIn(img), FadeIn(txt), *([FadeIn(tag)] if k == 2 else []), run_time=0.5)
         shown += [img, txt]
+    scene.until(min(3, len(scene.spans) - 1))
+    m = label(f"mass inside the square, this image: {diff_mass_this_image:.3f}  (pass mark: 0.5)", 26)
+    m.move_to([0, -1.5, 0])
+    scene.play(FadeIn(m), run_time=0.5)
+    shown.append(m)
     scene.until(min(4, len(scene.spans) - 1))
     scene.play(*[FadeOut(m) for m in shown], run_time=0.5)
     stat_rows(scene, stats, 4)
     scene.finish()
 
 
-def sanity_scene(scene: NarratedScene, map_trained: str, map_random: str, stats: list):
+def sanity_scene(scene: NarratedScene, map_trained: str, map_random: str, stats: list, rho_this_image: float):
     a = image(map_trained, 3.6).move_to([-2.6, 0.5, 0])
     b = image(map_random, 3.6).move_to([2.6, 0.5, 0])
     la = label("trained f", 26, DIM).next_to(a, DOWN, buff=0.15)
@@ -528,8 +557,12 @@ def sanity_scene(scene: NarratedScene, map_trained: str, map_random: str, stats:
     scene.play(FadeIn(a), FadeIn(la), run_time=0.5)
     scene.until(1)
     scene.play(FadeIn(b), FadeIn(lb), run_time=0.5)
+    scene.until(2)
+    r = label(f"AE, real chest X-ray, this image: rho = {rho_this_image:.2f}  (pass mark: median below 0.3)", 24)
+    r.move_to([0, -1.9, 0])
+    scene.play(FadeIn(r), run_time=0.5)
     scene.until(min(3, len(scene.spans) - 1))
-    scene.play(*[FadeOut(m) for m in (a, b, la, lb)], run_time=0.5)
+    scene.play(*[FadeOut(m) for m in (a, b, la, lb, r)], run_time=0.5)
     stat_rows(scene, stats, 3)
     scene.finish()
 
@@ -537,7 +570,7 @@ def sanity_scene(scene: NarratedScene, map_trained: str, map_random: str, stats:
 def verdict_scene(scene: NarratedScene, v: dict):
     """Verdict table from values.json. Failures have the same size and position as passes."""
     scene.until(0)
-    xs = [-6.6, -5.9, -3.4, 0.4, 3.6]
+    xs = [-6.9, -6.3, -4.2, -0.6, 3.2]
     head = VGroup(*[label(name, 22, DIM).move_to([x, 2.5, 0], aligned_edge=LEFT)
                     for (_, name), x in zip(nr.TABLE_COLS, xs[2:])])
     lines = VGroup(head)
@@ -549,6 +582,10 @@ def verdict_scene(scene: NarratedScene, v: dict):
             c.move_to([x, y, 0], aligned_edge=LEFT)
         lines.add(VGroup(*cells))
     scene.play(FadeIn(lines, lag_ratio=0.1), run_time=2.0)
+    scene.until(len(scene.spans) - 1)
+    end = VGroup(label("Not for clinical use.", 44),
+                 label("64x64 images, one data source, no clinician review.", 34, DIM)).arrange(DOWN, buff=0.4)
+    scene.play(FadeOut(lines), FadeIn(end), run_time=0.8)
     scene.finish()
 
 
@@ -563,21 +600,37 @@ class FramesScene(NarratedScene):
     key = "frames"
 
     def construct(self):
-        frames_scene(self, **load_inputs(self.key))
+        v, inp = load_json(VALUES, self.key), dict(load_inputs(self.key))
+        inp["stats"] = [["flip rate, gradient", v["H1.ae_flip_grad"]],
+                        ["flip rate, random control", v["H1.ae_flip_rand"]],
+                        ["pass mark, control", "at most " + v["H1.rand_max"]],
+                        ["H1 effect, AE real", v["H1.ae_real"]],
+                        ["H5 plausibility, AE real", v["H5.ae_real"]]]
+        frames_scene(self, **inp)
 
 
 class PlantedScene(NarratedScene):
     key = "planted"
 
     def construct(self):
-        planted_scene(self, **load_inputs(self.key))
+        v, inp = load_json(VALUES, self.key), dict(load_inputs(self.key))
+        inp["stats"] = [["mass inside, gradient (V3)", v["H2.mass_grad"]],
+                        ["vanilla gradient", v["H2.vg_mass"]],
+                        ["Integrated Gradients", v["H2.ig_mass"]],
+                        ["H2, every variant", v["H2.verdict_all"].split(",")[0]]]
+        planted_scene(self, **inp)
 
 
 class SanityScene(NarratedScene):
     key = "sanity"
 
     def construct(self):
-        sanity_scene(self, **load_inputs(self.key))
+        v, inp = load_json(VALUES, self.key), dict(load_inputs(self.key))
+        inp["stats"] = [["median rho, gradient, AE real", v["H3.ae_median_grad"]],
+                        ["median rho, gradient, VQ planted", v["H3.vq_median_grad"]],
+                        ["centroid and random", "do not use f"],
+                        ["their value near 1", "true by construction"]]
+        sanity_scene(self, **inp)
 
 
 class VerdictScene(NarratedScene):
