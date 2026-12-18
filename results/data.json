@@ -1,0 +1,39 @@
+{
+ "git": "2b540af1369263fe976290763d08bdceb92e4926",
+ "class_balance": {
+  "pneumonia": {
+   "train": {
+    "n": 4708,
+    "negative": 1214,
+    "positive": 3494
+   },
+   "val": {
+    "n": 524,
+    "negative": 135,
+    "positive": 389
+   },
+   "test": {
+    "n": 624,
+    "negative": 234,
+    "positive": 390
+   }
+  },
+  "planted": {
+   "train": {
+    "n": 1214,
+    "negative": 607,
+    "positive": 607
+   },
+   "val": {
+    "n": 135,
+    "negative": 68,
+    "positive": 67
+   },
+   "test": {
+    "n": 234,
+    "negative": 117,
+    "positive": 117
+   }
+  }
+ }
+}
