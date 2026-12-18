@@ -4,3 +4,4 @@
 - 01:15 Integrated Gradients and vanilla gradient are written by hand in torch. No `captum` dependency.
 - 01:15 STATE.md and decisions.md updates by the orchestrator go through `chore/state` and a `--no-ff` merge.
 - 01:20 feat/models: planted patch is 6x6 at (row 24, col 40), +0.5, seed 1234 + split index; position chosen inside the left lung field before any training.
+- 01:28 feat/models: VQ codebook is initialised from the first training batch of encoder outputs; dead-code restart (EMA cluster size < 1.0 -> random batch vector, Jukebox style) is on; decay 0.99; commitment beta 0.25. Decided before any training.
