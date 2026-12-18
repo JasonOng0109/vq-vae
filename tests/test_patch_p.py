@@ -34,3 +34,15 @@ def test_patch_ignores_seconds_and_skipped_variants():
     new = {"variants": {"AE": dict(_v(0.1), seconds=99.0)}}
     out, changed = pp.patch(old, new)
     assert changed == [] and out == old
+
+
+def test_merge_supplement_joins_variants_in_order():
+    spec2 = importlib.util.spec_from_file_location("ms", ROOT / "scripts/merge_supplement.py")
+    ms = importlib.util.module_from_spec(spec2)
+    spec2.loader.exec_module(ms)
+    a = {"meta": {"seconds_total": 5.0}, "variants": {"AE": {"x": 1}}}
+    b = {"meta": {"seconds_total": 9.0}, "variants": {"V1-requant": {"x": 2}}}
+    out = ms.join([a, b])
+    assert list(out["variants"]) == ["V1-requant", "AE"] and out["meta"]["seconds_total"] == 9.0
+    with pytest.raises(AssertionError):
+        ms.join([a, {"meta": {"seconds_total": 1.0}, "variants": {"AE": {"x": 3}}}])

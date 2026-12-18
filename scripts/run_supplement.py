@@ -157,6 +157,7 @@ def main():
     ap.add_argument("--threads", type=int, default=0)
     ap.add_argument("--n-images", type=int, default=0, help="dev only: first N test images (0 = all)")
     ap.add_argument("--out", default=None)
+    ap.add_argument("--variants", nargs="*", default=list(VARIANTS), help="subset of variants (one process each)")
     ap.add_argument("--rerun-out", default=None, help="where to write the run_variant output (outside git)")
     a = ap.parse_args()
     if a.threads:
@@ -181,6 +182,8 @@ def main():
     for vname in VARIANTS:
         if gates[vname]:
             res["variants"][vname] = {"skipped": gates[vname]}
+            continue
+        if vname not in a.variants:
             continue
         model = models.load(an if vname == "AE" else vn, a.seed).to(dev)
         t0 = time.time()

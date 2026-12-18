@@ -132,9 +132,10 @@ def supp_md(res):
     out = [f"### {m['dataset']}, seed {m['seed']} (git {m['git'][:8]}, device {m['device']}, {m['seconds_total']} s)\n"]
     V = res["variants"]
     skipped = [f"- {v}: skipped, {o['skipped']}" for v, o in V.items() if "skipped" in o]
+    skipped += [f"- {v}: MISSING, the run did not finish in the time box" for v in VARIANTS if v not in V]
     if skipped:
         out.append("\n".join(skipped) + "\n")
-    run = [v for v in VARIANTS if "skipped" not in V[v]]
+    run = [v for v in VARIANTS if v in V and "skipped" not in V[v]]
     if not run:
         return "\n".join(out)
     out.append("**S1. H1 flip rate per true class** (same flip rule as H1; 95% bootstrap interval; n images).\n")
@@ -207,6 +208,11 @@ def main():
                "the Phase 4 review (`docs/review.md`). It has no threshold and no verdict. It does not change any "
                "pre-registered result above.\n"]
         md += [supp_md(r) for r in supp]
+    have = {(r["meta"]["dataset"], r["meta"]["seed"]) for r in supp}
+    miss = [f"- {ds}, seed {k}: MISSING, the run did not finish in the time box" for ds in ("pneumonia", "planted")
+            for k in (0, 1, 2) if (ds, k) not in have]
+    if supp and miss:
+        md += ["### Missing supplementary runs\n", "\n".join(miss) + "\n"]
     (ROOT / "docs/tables.md").write_text("\n".join(md))
     print("wrote docs/tables.md")
 
