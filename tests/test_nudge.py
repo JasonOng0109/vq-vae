@@ -33,6 +33,8 @@ def test_lambda_zero_returns_x0_exactly(seed, name):
     u = nudge.unit(torch.randn_like(z0))
     assert torch.equal(v.render(z0 + 0.0 * u), x0)
     assert x0.min() >= 0 and x0.max() <= 1
+    xl = nudge.render_at(v.render, z0, u, torch.tensor([[1.0, 100.0, 1e4]] * 2))
+    assert xl.min() >= 0 and xl.max() <= 1 and torch.isfinite(xl).all()
 
 
 @SMALL
