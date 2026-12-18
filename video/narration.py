@@ -77,3 +77,17 @@ def timings(durations: list[float], gap: float = 0.3, start: float = 0.0) -> lis
         out.append((t, t + d))
         t += d + gap
     return out
+
+
+LEAD, TAIL = 0.5, 0.6  # seconds before the first line and after the last line of a scene
+
+
+def layout(durations: dict[str, list[float]]) -> dict[str, dict]:
+    """Per scene: line spans (scene time), total length, and offset of the scene in the video."""
+    out, offset = {}, 0.0
+    for name, durs in durations.items():
+        spans = timings(durs, start=LEAD)
+        total = (spans[-1][1] if spans else LEAD) + TAIL
+        out[name] = {"spans": spans, "duration": total, "offset": offset}
+        offset += total
+    return out
