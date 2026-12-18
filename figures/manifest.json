@@ -267,14 +267,14 @@
   ]
  },
  "supp_paths_planted_seed0.png": {
-  "git": "deb6eb389dbf2f2fc4f49ef31b3f5ee2c6720c90",
+  "git": "37771ac1eaf6607960a3a99133fe93f640345334",
   "script": "scripts/make_figures.py",
   "sources": [
    "results/supp_planted_seed0.json"
   ]
  },
  "supp_paths_pneumonia_seed0.png": {
-  "git": "deb6eb389dbf2f2fc4f49ef31b3f5ee2c6720c90",
+  "git": "37771ac1eaf6607960a3a99133fe93f640345334",
   "script": "scripts/make_figures.py",
   "sources": [
    "results/supp_pneumonia_seed0.json"
@@ -292,6 +292,13 @@
   "script": "scripts/make_figures.py",
   "sources": [
    "results/supp_pneumonia_seed2.json"
+  ]
+ },
+ "supp_v1_stairs_planted_seed0.png": {
+  "git": "37771ac1eaf6607960a3a99133fe93f640345334",
+  "script": "scripts/make_figures.py",
+  "sources": [
+   "results/supp_planted_seed0.json"
   ]
  }
 }
