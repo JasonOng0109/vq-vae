@@ -24,6 +24,20 @@ def table(head, rows):
     return "\n".join(out) + "\n"
 
 
+def pivot(rows):
+    seeds = sorted({r["seed"] for r in rows})
+    keys, cell = [], {}
+    for r in rows:
+        k = (r["hypothesis"], r["dataset"], r["variant"], r["direction"])
+        if k not in cell:
+            keys.append(k)
+            cell[k] = {}
+        cell[k][r["seed"]] = r["verdict"] + (f" ({r['basis']})" if r["basis"].startswith("gate") else "")
+    keys.sort(key=lambda k: (k[0], k[1], VARIANTS.index(k[2]), DIRECTIONS.index(k[3])))
+    return table(["hypothesis", "data", "variant", "direction"] + [f"seed {s}" for s in seeds],
+                 [list(k) + [cell[k].get(s, "-") for s in seeds] for k in keys])
+
+
 def gates_md(g):
     rows = []
     for seed, rec in sorted(g["seeds"].items()):
@@ -115,10 +129,8 @@ def main():
                      [[h, x["verdict"], x["basis"]] for h, x in vj["headline_V3-post_d_grad_pneumonia"].items()]),
                "Predictions made before the run:\n",
                table(["prediction", "result"], [[k, x["result"]] for k, x in vj["predictions"].items()]),
-               "All verdicts:\n",
-               table(["hypothesis", "data", "seed", "variant", "direction", "verdict", "basis"],
-                     [[r["hypothesis"], r["dataset"], r["seed"], r["variant"], r["direction"], r["verdict"], r["basis"]]
-                      for r in vj["verdicts"]])]
+               "All verdicts, one column per seed (the basis of each verdict is in `results/verdicts.json`):\n",
+               pivot(vj["verdicts"])]
     md.append("## Experiments (`results/exp_<data>_seed<k>.json`)\n")
     for p in sorted(R.glob("exp_*_seed*.json"), key=lambda p: re.sub(r"\d+", lambda m: m.group().zfill(3), p.name)):
         res = json.loads(p.read_text())
