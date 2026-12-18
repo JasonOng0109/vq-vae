@@ -1,0 +1,39 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(uv *)",
+      "Bash(python3 *)",
+      "Bash(git status*)",
+      "Bash(git diff*)",
+      "Bash(git log*)",
+      "Bash(git add *)",
+      "Bash(git commit *)",
+      "Bash(git switch *)",
+      "Bash(git fetch *)",
+      "Bash(git merge *)",
+      "Bash(git worktree *)",
+      "Bash(git branch *)",
+      "Bash(ffmpeg *)",
+      "Bash(ffprobe *)",
+      "Bash(say *)",
+      "Bash(df *)",
+      "Bash(du *)",
+      "Bash(sysctl *)",
+      "Bash(ls *)",
+      "Bash(mkdir *)"
+    ],
+    "deny": [
+      "Bash(git push --force*)",
+      "Bash(git push -f*)",
+      "Bash(git push origin main*)",
+      "Bash(git push * main)",
+      "Bash(git reset --hard origin/main*)",
+      "Bash(sudo *)",
+      "Read(~/.ssh/**)",
+      "Read(~/.kaggle/**)",
+      "Read(~/.azure/**)",
+      "Read(~/vault/**)",
+      "Edit(~/projects/vqvae-xai/**)"
+    ]
+  }
+}

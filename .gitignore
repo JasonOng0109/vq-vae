@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+data/
+ckpt/
+runs/
+*.npz
+*.pt
+*.ckpt
+media/
+.claude/settings.local.json
