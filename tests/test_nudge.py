@@ -154,3 +154,13 @@ def test_gate_status_skips_failed_g2_and_unknown_seed():
     assert all(g[v] == "gate G2 failed" for v in ("V1-requant", "V2-bypass", "V3-post"))
     assert all(r is None for r in mod.gate_status("planted", 0).values())
     assert all(r == "no gate record for this seed" for r in mod.gate_status("planted", 99).values())
+
+
+def test_find_steps_is_chunk_invariant(monkeypatch):
+    dec = SmoothDecoder(3)
+    g = torch.Generator().manual_seed(4)
+    z0 = torch.randn(5, 8, 1, 1, generator=g)
+    u = nudge.unit(torch.randn(5, 8, 1, 1, generator=g))
+    full = nudge.find_steps(dec, z0, u)
+    monkeypatch.setattr(nudge, "CHUNK", 2)
+    torch.testing.assert_close(nudge.find_steps(dec, z0, u), full, rtol=1e-6, atol=1e-6)

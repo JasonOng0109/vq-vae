@@ -8,6 +8,7 @@ TOL = 0.01  # relative tolerance on the achieved L2
 GRID = 2.0 ** torch.arange(-8.0, 10.5, 0.5)  # latent step lengths that bracket each level
 ITERS = 10
 BS = 1024
+CHUNK = 32  # images per search chunk (memory bound)
 
 
 class Variant:
@@ -104,7 +105,11 @@ def find_steps(render, z0, u, levels=LEVELS, grid=GRID, iters=ITERS):
 
     The grid brackets the first crossing; bisection keeps the upper end (L2 >= level).
     A level that no grid step reaches gets t = grid max; the caller marks it unreached.
+    Images are processed in chunks of CHUNK; each image is independent of the others.
     """
+    if len(z0) > CHUNK:
+        return torch.cat([find_steps(render, z0[i:i + CHUNK], u[i:i + CHUNK], levels, grid, iters)
+                          for i in range(0, len(z0), CHUNK)])
     dev = z0.device
     n, lv, g = len(z0), torch.tensor(levels, device=dev), grid.to(dev)
     x0 = batched(render, z0)
@@ -131,6 +136,9 @@ def find_steps(render, z0, u, levels=LEVELS, grid=GRID, iters=ITERS):
 @torch.no_grad()
 def render_at(render, z0, u, t):
     """Images at steps t (n, k) along u: (n, k, 1, H, W)."""
+    if len(z0) > CHUNK:
+        return torch.cat([render_at(render, z0[i:i + CHUNK], u[i:i + CHUNK], t[i:i + CHUNK])
+                          for i in range(0, len(z0), CHUNK)])
     n, k = t.shape
     z = (z0[:, None] + t[:, :, None, None, None] * u[:, None]).flatten(0, 1)
     x = batched(render, z)
