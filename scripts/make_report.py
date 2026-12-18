@@ -8,7 +8,8 @@ Placeholders:
   {{include:prereg}}  {{include:tables:<heading>}}                  sections copied from docs/
 A "*" segment joins all keys at that level as "a / b / c". A {value, ci} summary prints as "v [a, b]".
 The block between <!-- supp:if-present --> and <!-- supp:else --> is used only when results/supp_*.json exist;
-otherwise the text between <!-- supp:else --> and <!-- supp:end --> is used.
+otherwise the text between <!-- supp:else --> and <!-- supp:end --> is used. Only in that block, a value of a
+supplementary run that did not finish prints as "(not run)" (the runs can be partial); everywhere else it fails.
 """
 import json
 import re
@@ -99,23 +100,31 @@ def include(arg, root):
     kind, heading = arg.split(":", 1)
     if kind != "tables":
         raise KeyError(arg)
-    return section(root / "docs/tables.md", heading)
+    return re.sub(r"^### ", "#### ", section(root / "docs/tables.md", heading), flags=re.M)
 
 
-def render(text, ctx, root=ROOT):
-    have_supp = bool(ctx["supp"])
-    text = SUPP.sub(lambda m: m.group(1) if have_supp else m.group(2), text)
-
+def fill(text, ctx, root, lenient=False):
     def one(m):
         name = m.group(1)
         if name.startswith("include:"):
             return include(name[len("include:"):], root)
         segs = name.split(".")
-        if segs[0] not in ctx:
-            raise KeyError(f"placeholder has no value: {name}")
-        return resolve(ctx[segs[0]], segs[1:], name)
+        try:
+            if segs[0] not in ctx:
+                raise KeyError(f"placeholder has no value: {name}")
+            return resolve(ctx[segs[0]], segs[1:], name)
+        except (KeyError, IndexError):
+            if lenient and segs[0] == "supp":
+                return "(not run)"
+            raise
 
     return PH.sub(one, text)
+
+
+def render(text, ctx, root=ROOT):
+    have_supp = bool(ctx["supp"])
+    text = SUPP.sub(lambda m: fill(m.group(1), ctx, root, lenient=True) if have_supp else m.group(2), text)
+    return fill(text, ctx, root)
 
 
 def main():
