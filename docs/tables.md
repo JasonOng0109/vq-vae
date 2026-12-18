@@ -41,6 +41,113 @@ Predictions made before the run:
 | d_centroid_fails_H3 | held (H3 verdicts for d_centroid: {'NOT SUPPORTED': 12, 'SUPPORTED': 0, 'INCONCLUSIVE': 12}; INCONCLUSIVE rows do not count) |
 | V1_piecewise_constant | wrong |
 
+Main metrics per seed and the mean over seeds (the mean is descriptive; verdicts are per seed):
+
+| data | variant | direction | metric | seed 0 | seed 1 | seed 2 | mean |
+|---|---|---|---|---|---|---|---|
+| planted | V1-requant | d_grad | H1 delta-p at 6.4 | 0.501 | 0.510 | 0.472 | 0.495 |
+| planted | V1-requant | d_centroid | H1 delta-p at 6.4 | 0.987 | 0.976 | 0.936 | 0.966 |
+| planted | V1-requant | d_rand | H1 delta-p at 6.4 | 0.031 | 0.027 | 0.049 | 0.036 |
+| planted | V2-bypass | d_grad | H1 delta-p at 6.4 | 0.454 | 0.351 | 0.613 | 0.473 |
+| planted | V2-bypass | d_centroid | H1 delta-p at 6.4 | 0.964 | 0.887 | 0.984 | 0.945 |
+| planted | V2-bypass | d_rand | H1 delta-p at 6.4 | 0.090 | 0.113 | 0.197 | 0.134 |
+| planted | V3-post | d_grad | H1 delta-p at 6.4 | 0.412 | 0.292 | 0.587 | 0.430 |
+| planted | V3-post | d_centroid | H1 delta-p at 6.4 | 0.963 | 0.879 | 0.976 | 0.939 |
+| planted | V3-post | d_rand | H1 delta-p at 6.4 | 0.107 | 0.113 | 0.272 | 0.164 |
+| planted | AE | d_grad | H1 delta-p at 6.4 | 0.497 | 0.494 | 0.490 | 0.494 |
+| planted | AE | d_centroid | H1 delta-p at 6.4 | 0.808 | 0.885 | 0.832 | 0.842 |
+| planted | AE | d_rand | H1 delta-p at 6.4 | 0.281 | 0.309 | 0.067 | 0.219 |
+| pneumonia | AE | d_grad | H1 delta-p at 6.4 | 0.244 | 0.845 | 0.323 | 0.471 |
+| pneumonia | AE | d_centroid | H1 delta-p at 6.4 | 0.149 | 0.277 | 0.216 | 0.214 |
+| pneumonia | AE | d_rand | H1 delta-p at 6.4 | 0.098 | 0.198 | 0.159 | 0.152 |
+| planted | V1-requant | d_grad | H1 flip rate | 0.504 | 0.517 | 0.509 | 0.510 |
+| planted | V1-requant | d_centroid | H1 flip rate | 1.000 | 1.000 | 1.000 | 1.000 |
+| planted | V1-requant | d_rand | H1 flip rate | 0.026 | 0.021 | 0.043 | 0.030 |
+| planted | V2-bypass | d_grad | H1 flip rate | 0.712 | 0.684 | 0.765 | 0.720 |
+| planted | V2-bypass | d_centroid | H1 flip rate | 1.000 | 1.000 | 1.000 | 1.000 |
+| planted | V2-bypass | d_rand | H1 flip rate | 0.047 | 0.081 | 0.167 | 0.098 |
+| planted | V3-post | d_grad | H1 flip rate | 0.671 | 0.620 | 0.731 | 0.674 |
+| planted | V3-post | d_centroid | H1 flip rate | 1.000 | 1.000 | 1.000 | 1.000 |
+| planted | V3-post | d_rand | H1 flip rate | 0.081 | 0.085 | 0.274 | 0.147 |
+| planted | AE | d_grad | H1 flip rate | 0.987 | 0.996 | 0.991 | 0.991 |
+| planted | AE | d_centroid | H1 flip rate | 1.000 | 1.000 | 1.000 | 1.000 |
+| planted | AE | d_rand | H1 flip rate | 0.295 | 0.321 | 0.021 | 0.212 |
+| pneumonia | AE | d_grad | H1 flip rate | 0.627 | 0.948 | 0.697 | 0.757 |
+| pneumonia | AE | d_centroid | H1 flip rate | 0.143 | 0.265 | 0.210 | 0.206 |
+| pneumonia | AE | d_rand | H1 flip rate | 0.118 | 0.217 | 0.191 | 0.175 |
+| planted | V1-requant | d_grad | H2 mass fraction | 0.050 | 0.047 | 0.062 | 0.053 |
+| planted | V1-requant | d_centroid | H2 mass fraction | 0.278 | 0.272 | 0.278 | 0.276 |
+| planted | V1-requant | d_rand | H2 mass fraction | 0.008 | 0.008 | 0.008 | 0.008 |
+| planted | V2-bypass | d_grad | H2 mass fraction | 0.067 | 0.060 | 0.086 | 0.071 |
+| planted | V2-bypass | d_centroid | H2 mass fraction | 0.439 | 0.433 | 0.444 | 0.439 |
+| planted | V2-bypass | d_rand | H2 mass fraction | 0.008 | 0.008 | 0.009 | 0.008 |
+| planted | V3-post | d_grad | H2 mass fraction | 0.073 | 0.066 | 0.102 | 0.080 |
+| planted | V3-post | d_centroid | H2 mass fraction | 0.444 | 0.433 | 0.449 | 0.442 |
+| planted | V3-post | d_rand | H2 mass fraction | 0.008 | 0.008 | 0.009 | 0.009 |
+| planted | AE | d_grad | H2 mass fraction | 0.062 | 0.034 | 0.061 | 0.053 |
+| planted | AE | d_centroid | H2 mass fraction | 0.450 | 0.446 | 0.451 | 0.449 |
+| planted | AE | d_rand | H2 mass fraction | 0.007 | 0.007 | 0.007 | 0.007 |
+| planted | V1-requant | d_grad | H3 median Spearman | 0.074 | 0.084 | 0.079 | 0.079 |
+| planted | V1-requant | d_centroid | H3 median Spearman | 0.686 | 0.685 | 0.677 | 0.683 |
+| planted | V1-requant | d_rand | H3 median Spearman | 1.000 | 1.000 | 1.000 | 1.000 |
+| planted | V2-bypass | d_grad | H3 median Spearman | 0.126 | 0.133 | 0.097 | 0.119 |
+| planted | V2-bypass | d_centroid | H3 median Spearman | 1.000 | 0.936 | 0.934 | 0.957 |
+| planted | V2-bypass | d_rand | H3 median Spearman | 1.000 | 1.000 | 1.000 | 1.000 |
+| planted | V3-post | d_grad | H3 median Spearman | 0.118 | 0.124 | 0.101 | 0.114 |
+| planted | V3-post | d_centroid | H3 median Spearman | 0.935 | 0.935 | 0.938 | 0.936 |
+| planted | V3-post | d_rand | H3 median Spearman | 1.000 | 1.000 | 1.000 | 1.000 |
+| planted | AE | d_grad | H3 median Spearman | 0.117 | 0.111 | 0.144 | 0.124 |
+| planted | AE | d_centroid | H3 median Spearman | 0.947 | 0.947 | 0.942 | 0.946 |
+| planted | AE | d_rand | H3 median Spearman | 1.000 | 1.000 | 1.000 | 1.000 |
+| pneumonia | AE | d_grad | H3 median Spearman | 0.131 | 0.124 | 0.128 | 0.127 |
+| pneumonia | AE | d_centroid | H3 median Spearman | 0.994 | 0.994 | 0.996 | 0.995 |
+| pneumonia | AE | d_rand | H3 median Spearman | 1.000 | 1.000 | 1.000 | 1.000 |
+| planted | V1-requant | d_grad | H4 fraction monotone | 0.064 | 0.043 | 0.051 | 0.053 |
+| planted | V1-requant | d_centroid | H4 fraction monotone | 0.000 | 0.000 | 0.000 | 0.000 |
+| planted | V1-requant | d_rand | H4 fraction monotone | 0.000 | 0.000 | 0.000 | 0.000 |
+| planted | V2-bypass | d_grad | H4 fraction monotone | 0.000 | 0.000 | 0.004 | 0.001 |
+| planted | V2-bypass | d_centroid | H4 fraction monotone | 0.000 | 0.000 | 0.000 | 0.000 |
+| planted | V2-bypass | d_rand | H4 fraction monotone | 0.009 | 0.021 | 0.004 | 0.011 |
+| planted | V3-post | d_grad | H4 fraction monotone | 0.000 | 0.000 | 0.000 | 0.000 |
+| planted | V3-post | d_centroid | H4 fraction monotone | 0.000 | 0.000 | 0.000 | 0.000 |
+| planted | V3-post | d_rand | H4 fraction monotone | 0.000 | 0.013 | 0.004 | 0.006 |
+| planted | AE | d_grad | H4 fraction monotone | 0.000 | 0.000 | 0.000 | 0.000 |
+| planted | AE | d_centroid | H4 fraction monotone | 0.000 | 0.000 | 0.000 | 0.000 |
+| planted | AE | d_rand | H4 fraction monotone | 0.000 | 0.000 | 0.000 | 0.000 |
+| pneumonia | AE | d_grad | H4 fraction monotone | 0.002 | 0.014 | 0.000 | 0.005 |
+| pneumonia | AE | d_centroid | H4 fraction monotone | 0.618 | 0.404 | 0.349 | 0.457 |
+| pneumonia | AE | d_rand | H4 fraction monotone | 0.000 | 0.000 | 0.000 | 0.000 |
+| planted | V1-requant | d_grad | H4 mean abs Spearman | 0.912 | 0.903 | 0.897 | 0.904 |
+| planted | V1-requant | d_centroid | H4 mean abs Spearman | 0.456 | 0.449 | 0.606 | 0.504 |
+| planted | V1-requant | d_rand | H4 mean abs Spearman | 0.485 | 0.400 | 0.512 | 0.466 |
+| planted | V2-bypass | d_grad | H4 mean abs Spearman | 0.691 | 0.657 | 0.669 | 0.672 |
+| planted | V2-bypass | d_centroid | H4 mean abs Spearman | 0.455 | 0.779 | 0.538 | 0.591 |
+| planted | V2-bypass | d_rand | H4 mean abs Spearman | 0.316 | 0.375 | 0.324 | 0.339 |
+| planted | V3-post | d_grad | H4 mean abs Spearman | 0.682 | 0.641 | 0.665 | 0.663 |
+| planted | V3-post | d_centroid | H4 mean abs Spearman | 0.425 | 0.742 | 0.453 | 0.540 |
+| planted | V3-post | d_rand | H4 mean abs Spearman | 0.312 | 0.368 | 0.332 | 0.337 |
+| planted | AE | d_grad | H4 mean abs Spearman | 0.563 | 0.550 | 0.554 | 0.555 |
+| planted | AE | d_centroid | H4 mean abs Spearman | 0.558 | 0.776 | 0.462 | 0.599 |
+| planted | AE | d_rand | H4 mean abs Spearman | 0.321 | 0.293 | 0.302 | 0.305 |
+| pneumonia | AE | d_grad | H4 mean abs Spearman | 0.785 | 0.786 | 0.793 | 0.788 |
+| pneumonia | AE | d_centroid | H4 mean abs Spearman | 0.955 | 0.893 | 0.880 | 0.910 |
+| pneumonia | AE | d_rand | H4 mean abs Spearman | 0.093 | 0.289 | 0.295 | 0.226 |
+| planted | V1-requant | d_grad | H5 ratio | 0.202 | 0.208 | 0.187 | 0.199 |
+| planted | V1-requant | d_centroid | H5 ratio | 0.208 | 0.220 | 0.210 | 0.213 |
+| planted | V1-requant | d_rand | H5 ratio | 0.391 | 0.393 | 0.407 | 0.397 |
+| planted | V2-bypass | d_grad | H5 ratio | 0.721 | 0.698 | 0.726 | 0.715 |
+| planted | V2-bypass | d_centroid | H5 ratio | 0.608 | 0.609 | 0.646 | 0.621 |
+| planted | V2-bypass | d_rand | H5 ratio | 1.787 | 2.010 | 1.737 | 1.845 |
+| planted | V3-post | d_grad | H5 ratio | 0.428 | 0.403 | 0.416 | 0.416 |
+| planted | V3-post | d_centroid | H5 ratio | 0.290 | 0.302 | 0.294 | 0.295 |
+| planted | V3-post | d_rand | H5 ratio | 1.593 | 2.005 | 1.748 | 1.782 |
+| planted | AE | d_grad | H5 ratio | 0.735 | 0.738 | 0.796 | 0.757 |
+| planted | AE | d_centroid | H5 ratio | 0.396 | 0.387 | 0.453 | 0.412 |
+| planted | AE | d_rand | H5 ratio | 2.470 | 2.187 | 2.560 | 2.406 |
+| pneumonia | AE | d_grad | H5 ratio | 0.484 | 0.420 | 0.449 | 0.451 |
+| pneumonia | AE | d_centroid | H5 ratio | 0.517 | 0.457 | 0.499 | 0.491 |
+| pneumonia | AE | d_rand | H5 ratio | 0.771 | 0.966 | 0.963 | 0.900 |
+
 All verdicts, one column per seed (the basis of each verdict is in `results/verdicts.json`):
 
 | hypothesis | data | variant | direction | seed 0 | seed 1 | seed 2 |

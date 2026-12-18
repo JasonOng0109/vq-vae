@@ -48,6 +48,39 @@ def h5(o, d):
     return judge(s["value"], s["ci"], H5_MAX, "le"), f"ratio {s['value']:.3f} {ci(s['ci'])} (n={s['n']})"
 
 
+METRICS = {  # name -> path in a variant record (value of a summary, or a plain number)
+    "H1 flip rate": ("H1", "flip_rate"), "H1 delta-p at 6.4": ("H1", "delta_p_at_6.4"),
+    "H2 mass fraction": ("H2", "mass_fraction"), "H3 median Spearman": ("H3", "median_spearman"),
+    "H4 mean abs Spearman": ("H4", "mean_abs_spearman"), "H4 fraction monotone": ("H4", "fraction_monotone"),
+    "H5 ratio": ("H5", "ratio")}
+
+
+def across_seeds():
+    """Per-seed value and the mean over the seeds that have a value. Verdicts stay per seed."""
+    vals = {}
+    for path in sorted((ROOT / "results").glob("exp_*_seed*.json")):
+        res = json.loads(path.read_text())
+        if res["meta"]["n_images_arg"]:
+            continue
+        for v, o in res["variants"].items():
+            if "skipped" in o:
+                continue
+            for d in DIRECTIONS:
+                for name, (h, key) in METRICS.items():
+                    if h not in o:
+                        continue
+                    x = o[h][d].get(key)
+                    x = x.get("value") if isinstance(x, dict) else x
+                    vals.setdefault((res["meta"]["dataset"], v, d, name), {})[res["meta"]["seed"]] = x
+    out = []
+    for (ds, v, d, name), per in vals.items():
+        got = [x for x in per.values() if x is not None]
+        out.append({"dataset": ds, "variant": v, "direction": d, "metric": name,
+                    "per_seed": {str(k): per[k] for k in sorted(per)},
+                    "mean": sum(got) / len(got) if got else None, "n_seeds": len(got)})
+    return out
+
+
 def g2_passes(gates, seed):
     rec = gates["seeds"].get(str(seed), {}).get("pneumonia")
     return bool(rec and rec["G2"]["vqvae"]["pass"])
@@ -111,7 +144,7 @@ def main():
                "d_centroid_fails_H3": {"result": p1, "verdicts": [{k: r[k] for k in ("dataset", "variant", "seed", "verdict")} for r in cent]},
                "V1_piecewise_constant": {"result": p2, "rule": "held if the median number of distinct images on a 21-step H4 path is < 21",
                                          "paths": v1}},
-           "verdicts": rows}
+           "verdicts": rows, "across_seeds": across_seeds()}
     (ROOT / "results/verdicts.json").write_text(json.dumps(out, indent=1))
     print("wrote results/verdicts.json", len(rows), "rows; headline", {h: x["verdict"] for h, x in headline.items()},
           "predictions", p1, p2)
