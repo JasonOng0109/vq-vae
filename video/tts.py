@@ -30,6 +30,7 @@ KOKORO_CMD = [
     "python",
 ]
 KOKORO_VOICE = "bm_daniel"  # British male; matches the `say -v Daniel` fallback.
+KOKORO_SPEED = 1.15  # 1.0 reads the filled script at about 2.25 words per second: too slow for 4 minutes.
 SAMPLE_RATE = 24000
 
 _pipeline = None
@@ -45,7 +46,7 @@ def _kokoro(text: str, out: Path) -> None:
 
     if _pipeline is None:
         _pipeline = KPipeline(lang_code="b", repo_id="hexgrad/Kokoro-82M", device="cpu")
-    chunks = [audio for _, _, audio in _pipeline(text, voice=KOKORO_VOICE)]
+    chunks = [audio for _, _, audio in _pipeline(text, voice=KOKORO_VOICE, speed=KOKORO_SPEED)]
     sf.write(out, np.concatenate(chunks), SAMPLE_RATE)
 
 
