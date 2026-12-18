@@ -1,5 +1,5 @@
 {
- "git": "5a5cbcc392916804fc86eb057f11dbcd1108fa37",
+ "git": "5984d3c64f823c525b15b6f2dad0042128ba45db",
  "thresholds": {
   "H1_flip_min": 0.5,
   "H1_rand_max": 0.1,
@@ -1717,7 +1717,7 @@
    "direction": "d_grad",
    "seed": 0,
    "verdict": "INCONCLUSIVE",
-   "basis": "flip 0.627 [0.581, 0.672], d_rand flip 0.118 [0.088, 0.149], p 0"
+   "basis": "flip 0.627 [0.581, 0.672], d_rand flip 0.118 [0.088, 0.149], p 2.61e-69"
   },
   {
    "hypothesis": "H1",
@@ -1726,7 +1726,7 @@
    "direction": "d_centroid",
    "seed": 0,
    "verdict": "NOT SUPPORTED",
-   "basis": "flip 0.143 [0.111, 0.176], d_rand flip 0.118 [0.088, 0.149], p 0"
+   "basis": "flip 0.143 [0.111, 0.176], d_rand flip 0.118 [0.088, 0.149], p 1.71e-50"
   },
   {
    "hypothesis": "H1",
@@ -2041,7 +2041,7 @@
    "direction": "d_grad",
    "seed": 1,
    "verdict": "NOT SUPPORTED",
-   "basis": "flip 0.948 [0.928, 0.966], d_rand flip 0.217 [0.181, 0.255], p 0"
+   "basis": "flip 0.948 [0.928, 0.966], d_rand flip 0.217 [0.181, 0.255], p 8.34e-76"
   },
   {
    "hypothesis": "H1",
@@ -2050,7 +2050,7 @@
    "direction": "d_centroid",
    "seed": 1,
    "verdict": "NOT SUPPORTED",
-   "basis": "flip 0.265 [0.225, 0.305], d_rand flip 0.217 [0.181, 0.255], p 9.81e-43"
+   "basis": "flip 0.265 [0.225, 0.305], d_rand flip 0.217 [0.181, 0.255], p 9.82e-43"
   },
   {
    "hypothesis": "H1",
@@ -2365,7 +2365,7 @@
    "direction": "d_grad",
    "seed": 2,
    "verdict": "NOT SUPPORTED",
-   "basis": "flip 0.697 [0.658, 0.737], d_rand flip 0.191 [0.156, 0.226], p 0"
+   "basis": "flip 0.697 [0.658, 0.737], d_rand flip 0.191 [0.156, 0.226], p 2.16e-80"
   },
   {
    "hypothesis": "H1",
