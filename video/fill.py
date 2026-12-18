@@ -139,8 +139,9 @@ def supp_values(results: Path) -> dict:
     recs = []
     for s in SEEDS:
         path = results / f"supp_planted_seed{s}.json"
-        if path.exists():
-            recs.append(json.loads(path.read_text())["variants"]["V1-requant"]["V1_fine_grid"]["d_grad"]["to_L2_0.4"])
+        v1 = json.loads(path.read_text())["variants"].get("V1-requant", {}) if path.exists() else {}
+        if "V1_fine_grid" in v1:  # the merged supplement (37771ac) has no V1 run for planted seed 0
+            recs.append(v1["V1_fine_grid"]["d_grad"]["to_L2_0.4"])
     if not recs:
         return {}
     return {"S.v1_identical": span([r["fraction_consecutive_identical"]["value"] for r in recs], num),

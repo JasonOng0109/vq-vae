@@ -48,14 +48,14 @@ Visual: label "illustration". Two clusters in a plane, one start point, three ar
 ## Scene 4: snap
 
 Source: van den Oord et al. 2017, arXiv:1711.00937; Cohen et al. 2025, arXiv:2502.07156; this run
-Visual: label "illustration". Codebook points in a plane with cells. A nudged vector moves and snaps back. Then the fine-grid values with the label "not pre-registered". Then the four variants, with the label "measured on planted data only".
+Visual: label "illustration". Codebook points in a plane with cells. A nudged vector moves and snaps back. Then the pre-registered result and the note that a finer grid is needed (fine-grid values, labelled "not pre-registered", only if `results/supp_planted_seed*.json` has the V1 fine grid). Then the four variants, with the label "measured on planted data only".
 
 - A small nudge, quantized again, snaps back to the same code.
 - A large nudge jumps to a new code. The image changes in steps.
 - Our pre-registered 21-step test recorded this prediction as wrong.
-- On a 201-step grid, {{S.v1_identical}} of consecutive decodes are identical.
-- The first change comes at step {{S.v1_first_change}} of 200.
-- So variant one does snap back. 21 steps were too coarse.
+- But 21 steps may be too coarse to see a snap-back.
+- A finer grid is needed to decide.
+- Its results were not ready for this video.
 - We test four variants.
 - One: nudge, then quantize again.
 - Two: nudge, then decode, no quantizer.
@@ -134,8 +134,6 @@ A value over 3 seeds is written "a to b" (or one value if all seeds agree). A ve
 
 Spoken:
 
-- `{{S.v1_identical}}`: fraction of identical consecutive `V1-requant` decodes, 201 steps from 0 to L2 0.4, planted, `d_grad`. NOT pre-registered (`results/supp_planted_seed<k>.json`).
-- `{{S.v1_first_change}}`: median first step (of 200) where the `V1-requant` decode changes, same grid. NOT pre-registered.
 - `{{G2.threshold}}`: G2 agreement pass mark, percent (`thresholds.G2_agreement`).
 - `{{G2.ae_agreement}}`: G2 agreement, AE, real X-rays, percent.
 - `{{G2.vqvae_agreement}}`: G2 agreement, VQ-VAE, real X-rays, percent.

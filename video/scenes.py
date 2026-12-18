@@ -388,8 +388,10 @@ class SnapScene(NarratedScene):
                     label(f"identical consecutive decodes: {v['S.v1_identical']}", 32),
                     label(f"first change at step {v['S.v1_first_change']} of 200", 32)]
         else:
-            fine = [label("a finer grid is needed to see the snap-back", 32, YELLOW)]
+            fine = [label("a finer grid is needed to decide", 32, YELLOW)]
         VGroup(*fine).arrange(DOWN, buff=0.3).move_to([0, -0.7, 0])
+        if len(fine) == 1:  # no fine-grid values: nothing on screen is "not pre-registered"
+            tag2 = VGroup()
         self.play(FadeIn(tag2), FadeIn(fine[0]), *([FadeIn(fine[1])] if len(fine) > 1 else []), run_time=0.6)
         if len(fine) > 2:
             self.until(4)
@@ -416,12 +418,13 @@ class SnapScene(NarratedScene):
 # ---------- Scenes 5-9: result-dependent ----------
 #
 # VALUES (video/build/values.json) is written by video/fill.py from results/*.json.
-# INPUTS (video/build/inputs.json) holds image paths from figures/; it is written by the results task:
+# INPUTS (video/build/inputs.json) is written by video/export_frames.py from the checkpoints (seed 0, CPU). Each
+# scene class adds "stats" ([[name, value_str], ...], from values.json) before it calls the scene function:
 #   "frames":  {"model": "AE", "data": "real", "frames": [png, ...], "diffs": [png, ...],
-#               "scores": [float, ...], "stats": [[name, value_str], ...]}   # one row per narration line from 2
+#               "scores": [float, ...], "levels": [float, ...], "stats": [...]}   # stat rows from line 2
 #   "planted": {"model": "VQ-VAE", "data": "planted", "normal": png, "planted": png, "mask": png, "diff": png,
-#               "stats": [[name, value_str], ...]}                            # one row per narration line from 4
-#   "sanity":  {"map_trained": png, "map_random": png, "stats": [[name, value_str], ...]}  # rows from line 3
+#               "diff_mass_this_image": float, "stats": [...]}                      # stat rows from line 4
+#   "sanity":  {"map_trained": png, "map_random": png, "rho_this_image": float, "stats": [...]}  # rows from line 3
 # narration.frame_label() refuses a VQ-VAE nudge on real X-rays (gate G2 failed).
 
 VALUES = Path(os.environ.get("VQX_VIDEO_VALUES", BUILD / "values.json"))

@@ -159,6 +159,7 @@ def _fake_results(tmp_path, n_images_arg=None):
     fine = {"fraction_consecutive_identical": s, "first_change_step_median": 5.5}
     supp = {"variants": {"V1-requant": {"V1_fine_grid": {"d_grad": {"to_L2_0.4": fine}}}}}
     (tmp_path / "supp_planted_seed0.json").write_text(json.dumps(supp))
+    (tmp_path / "supp_planted_seed1.json").write_text(json.dumps({"variants": {"AE": {}}}))  # no V1 run: skipped
     return tmp_path
 
 
@@ -200,3 +201,29 @@ def test_trim_keeps_the_loud_part_and_is_idempotent(pre, n, post):
     assert (np.abs(b) > 300).sum() == n
     assert len(b) <= n + int(0.05 * rate) + int(0.12 * rate)
     assert np.array_equal(build.trim(b, rate), b)
+
+
+def _inputs_contract_mismatch(src: str) -> dict:
+    """Keys documented for each result scene in the INPUTS comment against the scene function's parameters."""
+    import ast
+    import re
+
+    lines = src.splitlines()
+    i = next(n for n, line in enumerate(lines) if line.startswith("# INPUTS"))
+    doc = " ".join(line[1:] for line in lines[i + 1:] if line.startswith("#   "))
+    funcs = {n.name: [a.arg for a in n.args.args[1:]] for n in ast.parse(src).body if isinstance(n, ast.FunctionDef)}
+    out = {}
+    for key in ("frames", "planted", "sanity"):
+        body = re.search(rf'"{key}":\s*\{{(.*?)\}}', doc).group(1)
+        keys = set(re.findall(r'"(\w+)":', body))
+        params = set(funcs[f"{key}_scene"])
+        if keys != params:
+            out[key] = (sorted(keys), sorted(params))
+    return out
+
+
+def test_result_scene_parameters_match_the_inputs_contract():
+    # Bug (docs/buglog.md, commit 6960133): the contract said "label" but frames_scene took label_text,
+    # so frames_scene(**inputs["frames"]) raised TypeError on a file that followed the contract.
+    src = (Path(__file__).resolve().parents[1] / "video" / "scenes.py").read_text()
+    assert _inputs_contract_mismatch(src) == {}
