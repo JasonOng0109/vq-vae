@@ -24,16 +24,19 @@ SEEDS = ("0", "1", "2")
 NA = "n/a"
 
 
-def span(values: list, fmt) -> str:
+def span(values: list, fmt, unit: str = "") -> str:
     """One value if all seeds give the same text, else 'low to high'."""
     if any(v is None for v in values):
         return "not defined" if all(v is None for v in values) else "MIXED: not defined in some seeds"
     lo, hi = fmt(min(values)), fmt(max(values))
-    return lo if lo == hi else f"{lo} to {hi}"
+    return (lo if lo == hi else f"{lo} to {hi}") + unit
 
 
 def pct(x: float) -> str:
-    return f"{100 * x:.1f} percent"
+    return f"{100 * x:.1f}"
+
+
+PCT = " percent"
 
 
 def num(x: float) -> str:
@@ -61,7 +64,7 @@ def gate_values(gates: dict) -> dict:
          "G2.threshold": f"{100 * gates['thresholds']['G2_agreement']:.0f} percent"}
     for m, _ in nr.GATE_MODELS:
         recs = [r["G2"][m] for r in (syn if m.endswith("_syn") else real)]
-        v[f"G2.{m}_agreement"] = span([x["agreement"] for x in recs], pct)
+        v[f"G2.{m}_agreement"] = span([x["agreement"] for x in recs], pct, PCT)
         v[f"G2.{m}_result"] = passes([x["pass"] for x in recs])
     v |= {"G1.real": passes([r["G1"]["pass"] for r in real]), "G1.ae_real": NA,
           "G1.vq_planted": passes([r["G1"]["pass"] for r in syn]),
@@ -119,8 +122,8 @@ def exp_values(exps: dict) -> dict:
             out.append(o)
         return out
 
-    return {"H1.ae_flip_grad": span(get("pneumonia", "AE", ["H1", "d_grad", "flip_rate", "value"]), pct),
-            "H1.ae_flip_rand": span(get("pneumonia", "AE", ["H1", "d_rand", "flip_rate", "value"]), pct),
+    return {"H1.ae_flip_grad": span(get("pneumonia", "AE", ["H1", "d_grad", "flip_rate", "value"]), pct, PCT),
+            "H1.ae_flip_rand": span(get("pneumonia", "AE", ["H1", "d_rand", "flip_rate", "value"]), pct, PCT),
             "H2.mass_grad": span(get("planted", "V3-post", ["H2", "d_grad", "mass_fraction", "value"]), num),
             "H2.mass_rand": span(get("planted", "V3-post", ["H2", "d_rand", "mass_fraction", "value"]), num),
             "H3.ae_median_grad": span(get("pneumonia", "AE", ["H3", "d_grad", "median_spearman", "value"]), num),
