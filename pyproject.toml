@@ -15,6 +15,7 @@ dependencies = [
 
 [dependency-groups]
 dev = ["pytest", "hypothesis"]
+video = ["manim>=0.22", "pillow"]
 
 [build-system]
 requires = ["hatchling"]
