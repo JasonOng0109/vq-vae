@@ -171,7 +171,7 @@ The p values of planted seeds 1 and 2 were not rerun. They were above 0 in float
 ### Supplementary analysis (not pre-registered, descriptive, no verdict)
 
 <!-- if:supp -->
-This section is not pre-registered. It is descriptive and gives no verdict. The orchestrator added it after the review (`docs/review.md`). Its numbers come from `results/supp_*.json`. The text gives planted seed 0. Not all supplementary runs finished in the time box. "not finished" marks a value of a run that did not finish. The tables at the end of this section list each finished and each missing run.
+This section is not pre-registered. It is descriptive and gives no verdict. The orchestrator added it after the review (`docs/review.md`). Its numbers come from `results/supp_*.json`. The text gives planted seed 0. All supplementary runs finished. The tables at the end of this section give each seed.
 
 **Flip rate per true class, planted data, seed 0, `d_grad`.** Label 1 has the patch and label 0 has no patch.
 
