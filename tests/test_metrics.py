@@ -84,3 +84,14 @@ def test_attribution_shapes_completeness_and_f_unchanged(seed):
     assert vg.shape == x.shape and ig.shape == x.shape and (vg >= 0).all() and (ig >= 0).all()
     assert err.shape == (2,) and torch.isfinite(err).all()
     assert all(torch.equal(before[k], v) for k, v in f.state_dict().items())
+
+
+@SMALL
+@given(seed=st.integers(0, 10_000))
+def test_mass_fraction_accepts_mps_maps(seed):
+    """buglog: mass_fraction cast to float64 before moving to CPU, which MPS refuses."""
+    import pytest
+    if not torch.backends.mps.is_available():
+        pytest.skip("no MPS")
+    m = torch.rand(3, 1, 64, 64, generator=torch.Generator().manual_seed(seed))
+    assert np.array_equal(metrics.mass_fraction(m.to("mps"), PLANTED_MASK), metrics.mass_fraction(m, PLANTED_MASK))
