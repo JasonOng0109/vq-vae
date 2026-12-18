@@ -4,7 +4,6 @@ Writes results/supp_<dataset>_seed<k>.json. Uses run_experiments.run_variant unc
 steps and gate check), then adds:
   1. H1 flip rate per true class;  2. V1 snap-back on a fine grid (planted, V1 only);
   3. H3 split by sign agreement of trained and never-trained f;  4. H4 on the target side only.
-The run_variant output (with the float64 Wilcoxon p) goes to --rerun-out for scripts/patch_wilcoxon_p.py.
 """
 import argparse
 import json
@@ -22,7 +21,6 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import run_experiments as rx  # noqa: E402
 
 from vqx import metrics, models, nudge, supplement  # noqa: E402
-from vqx.data import load_split  # noqa: E402
 from vqx.nudge import DIRECTIONS, LEVELS, VARIANTS  # noqa: E402
 from vqx.train import git_hash  # noqa: E402
 
@@ -66,7 +64,7 @@ def fine_grid(v, z0, R, d, li):
 
 
 def supp_variant(vname, f, f_rand, model, x, y, xtr, ytr, seed, dataset, dev):
-    out, R, keep = rx.run_variant(vname, f, f_rand, model, x, y, xtr, ytr, seed, dataset, dev)
+    _, R, keep = rx.run_variant(vname, f, f_rand, model, x, y, xtr, ytr, seed, dataset, dev)
     v = nudge.Variant(vname, model)
     with torch.no_grad():  # same calls as run_variant, so the same z0, x0, p0
         z_all = nudge.batched(v.latent, x, 256)
@@ -146,7 +144,7 @@ def supp_variant(vname, f, f_rand, model, x, y, xtr, ytr, seed, dataset, dev):
                 if d == "d_grad":
                     stairs[f"to_L2_{lvl}"] = st
         s["figure_stairs_d_grad"] = stairs
-    return out, s
+    return s
 
 
 def main():
@@ -158,27 +156,18 @@ def main():
     ap.add_argument("--n-images", type=int, default=0, help="dev only: first N test images (0 = all)")
     ap.add_argument("--out", default=None)
     ap.add_argument("--variants", nargs="*", default=list(VARIANTS), help="subset of variants (one process each)")
-    ap.add_argument("--rerun-out", default=None, help="where to write the run_variant output (outside git)")
     a = ap.parse_args()
     if a.threads:
         torch.set_num_threads(a.threads)
     t_start = time.time()
     dev = torch.device(a.device)
-    torch.manual_seed(a.seed)
-    fn, vn, an = rx.NAMES[a.dataset]
+    _, vn, an = rx.NAMES[a.dataset]
     gates = rx.gate_status(a.dataset, a.seed)
-    x, y = load_split(a.dataset, "test")
-    if a.n_images:
-        x, y = x[:a.n_images], y[:a.n_images]
-    xtr, ytr = load_split(a.dataset, "train")
-    x, y, xtr, ytr = x.to(dev), y.to(dev), xtr.to(dev), ytr.to(dev)
+    x, y, xtr, ytr, f, f_rand = rx.inputs(a.dataset, a.seed, a.n_images, dev, need_f=not all(gates.values()))
     meta = {"git": git_hash(), "dataset": a.dataset, "seed": a.seed, "device": a.device, "n_test": int(len(x)),
             "n_images_arg": a.n_images, "status": "supplementary: NOT pre-registered, descriptive, no verdict",
             "fine_steps": FINE_STEPS, "h4_steps": H4_STEPS, "n_boot": metrics.N_BOOT}
-    res, rerun = {"meta": meta, "gates": gates, "variants": {}}, {"variants": {}}
-    f = None if all(gates.values()) else models.load(fn, a.seed).to(dev)
-    torch.manual_seed(rx.RAND_F_SEED)
-    f_rand = models.Classifier().eval().requires_grad_(False).to(dev)  # never trained, as in run_experiments
+    res = {"meta": meta, "gates": gates, "variants": {}}
     for vname in VARIANTS:
         if gates[vname]:
             res["variants"][vname] = {"skipped": gates[vname]}
@@ -187,15 +176,13 @@ def main():
             continue
         model = models.load(an if vname == "AE" else vn, a.seed).to(dev)
         t0 = time.time()
-        out, s = supp_variant(vname, f, f_rand, model, x, y, xtr, ytr, a.seed, a.dataset, dev)
+        s = supp_variant(vname, f, f_rand, model, x, y, xtr, ytr, a.seed, a.dataset, dev)
         s["seconds"] = round(time.time() - t0, 1)
-        res["variants"][vname], rerun["variants"][vname] = s, out
+        res["variants"][vname] = s
         print(vname, s["seconds"], "s", flush=True)
     meta["seconds_total"] = round(time.time() - t_start, 1)
     path = Path(a.out) if a.out else ROOT / f"results/supp_{a.dataset}_seed{a.seed}.json"
     path.write_text(json.dumps(res, indent=1))
-    if a.rerun_out:
-        Path(a.rerun_out).write_text(json.dumps(rerun, indent=1))
     print("wrote", path, meta["seconds_total"], "s")
 
 

@@ -13,7 +13,6 @@ os.environ.setdefault("PYTORCH_ENABLE_MPS_FALLBACK", "1")
 
 import numpy as np
 import torch
-from scipy.stats import wilcoxon
 
 from vqx import attribution, metrics, models, nudge
 from vqx.data import PLANTED_MASK, SPLITS, load_split
