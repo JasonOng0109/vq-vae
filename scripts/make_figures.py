@@ -118,7 +118,8 @@ def fig_paths(dataset, seed, dev, n_img=3, steps=200):
     run = runnable(dataset, seed)
     if not run:
         return
-    fig, ax = plt.subplots(1, n_img, figsize=(3.4 * n_img, 2.8), squeeze=False)
+    fig, ax = plt.subplots(2, n_img, figsize=(3.4 * n_img, 5.2), squeeze=False)
+    xs = np.linspace(0, 1, steps)
     for vname in run:
         S = Setup(dataset, seed, vname, dev)
         for i in range(min(n_img, len(S.keep))):
@@ -127,13 +128,18 @@ def fig_paths(dataset, seed, dev, n_img=3, steps=200):
             t64 = nudge.find_steps(S.v.search_render, S.z0[k], u, levels=(6.4,))
             ts = torch.linspace(0, 1, steps, device=t64.device)[None] * t64
             with torch.no_grad():
-                p = S.f.prob(nudge.render_at(S.v.render, S.z0[k], u, ts).flatten(0, 1)).cpu()
-            ax[0, i].plot(np.linspace(0, 1, steps), p, label=vname, lw=1.2)
+                xl = nudge.render_at(S.v.render, S.z0[k], u, ts)[0]
+                p = S.f.prob(xl).cpu()
+                l2 = nudge.l2(xl, S.x0[k].expand_as(xl)).cpu()
+            ax[0, i].plot(xs, p, label=vname, lw=1.2)
+            ax[1, i].plot(xs, l2, label=vname, lw=1.2)
             ax[0, i].set_title(f"test image {int(S.keep[i])}", fontsize=8)
     for a in ax[0]:
-        a.set_xlabel("lambda / lambda(L2 = 6.4)"), a.axhline(0.5, color="gray", ls=":", lw=0.8)
-    ax[0, 0].set_ylabel("f(x_lambda)"), ax[0, 0].legend(fontsize=7)
-    fig.suptitle(f"f along the d_grad nudge, {dataset} seed {seed} (V1 uses V2 steps)", fontsize=9)
+        a.axhline(0.5, color="gray", ls=":", lw=0.8)
+    for a in ax[1]:
+        a.set_xlabel("lambda / lambda(L2 = 6.4)")
+    ax[0, 0].set_ylabel("f(x_lambda)"), ax[1, 0].set_ylabel("L2(x_lambda - x_0)"), ax[0, 0].legend(fontsize=7)
+    fig.suptitle(f"f and pixel change along the d_grad nudge, {dataset} seed {seed} (V1 uses V2 steps)", fontsize=9)
     save(fig, f"paths_{dataset}_seed{seed}.png", ["checkpoints"])
 
 
