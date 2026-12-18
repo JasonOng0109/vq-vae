@@ -7,6 +7,7 @@ The old code is taken from a git ref (default: the baseline commit of the speed 
 Usage: scripts/bench_eval.py --dataset planted --seed 0 [--device cpu] [--n-images N]
          [--old-json PATH --old-seconds S]   reuse an earlier old run instead of running it
          [--md docs/bench.md]                 append the printed report to this file
+         [--new-args "--jobs 4"]              extra arguments for the new run
 Prints old time, new time, factor, the max absolute difference over all numeric leaves
 (old vs new) and, for a full run, the max difference against the committed results/*.json.
 Ignored fields: meta.git, meta.device, meta.seconds_total, variants.*.seconds.
@@ -60,10 +61,10 @@ def compare(a, b):
     return worst, where, bad
 
 
-def run(script_root, src, args, out):
+def run(script_root, src, args, out, extra=()):
     env = dict(os.environ, PYTHONPATH=str(src))
     cmd = [sys.executable, str(script_root / "scripts/run_experiments.py"), "--dataset", args.dataset,
-           "--seed", str(args.seed), "--device", args.device, "--n-images", str(args.n_images), "--out", str(out)]
+           "--seed", str(args.seed), "--device", args.device, "--n-images", str(args.n_images), "--out", str(out), *extra]
     t = time.time()
     subprocess.run(cmd, env=env, check=True, cwd=script_root, stdout=subprocess.DEVNULL)
     return time.time() - t
@@ -80,6 +81,7 @@ def main():
     ap.add_argument("--old-seconds", type=float)
     ap.add_argument("--old-device", default="cpu")
     ap.add_argument("--md")
+    ap.add_argument("--new-args", default="", help='extra arguments for the new run, e.g. "--jobs 4"')
     a = ap.parse_args()
     tmp = Path(tempfile.mkdtemp(prefix="bench_eval_"))
     if a.old_json:
@@ -97,13 +99,13 @@ def main():
     new_json = tmp / "new.json"
     data_json = ROOT / "results/data.json"
     keep = data_json.read_bytes() if data_json.exists() else None
-    t_new = run(ROOT, ROOT / "src", a, new_json)
+    t_new = run(ROOT, ROOT / "src", a, new_json, a.new_args.split())
     if keep is not None:  # run_experiments rewrites it with the new git hash; the bench must not
         data_json.write_bytes(keep)
     old, new = json.loads(old_json.read_text()), json.loads(new_json.read_text())
     worst, where, bad = compare(old, new)
     lines = [f"bench_eval: dataset {a.dataset}, seed {a.seed}, n_images {a.n_images or 'all'}, "
-             f"new device {a.device}, old: {old_how}",
+             f"new device {a.device} {a.new_args}, old: {old_how}",
              f"old time  {t_old:.1f} s", f"new time  {t_new:.1f} s", f"factor    {t_old / t_new:.2f}x",
              f"max |old - new| over numeric leaves: {worst:.3g} at {where}",
              f"non-numeric or structural mismatches: {len(bad)}"]

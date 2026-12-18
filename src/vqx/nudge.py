@@ -8,6 +8,7 @@ TOL = 0.01  # relative tolerance on the achieved L2
 GRID = 2.0 ** torch.arange(-8.0, 10.5, 0.5)  # latent step lengths that bracket each level
 ITERS = 10
 BS = 1024
+SEARCH_BS = 128  # renders per call in `search`; faster on CPU, same bits (batch-invariant)
 CHUNK = 32  # images per search chunk (memory bound)
 
 
@@ -153,8 +154,8 @@ def search(render, z0, u, levels=LEVELS, grid=GRID, iters=ITERS, block=4):
 
     def render_pts(idx, t):  # one point per entry: image idx at step t -> images, l2
         xs = []
-        for i in range(0, len(idx), BS):
-            j, tj = idx[i:i + BS], t[i:i + BS]
+        for i in range(0, len(idx), SEARCH_BS):
+            j, tj = idx[i:i + SEARCH_BS], t[i:i + SEARCH_BS]
             xs.append(render(z0[j] + tj[:, None, None, None] * u[j]))
         x = torch.cat(xs)
         return x, (x - x0[idx]).flatten(1).norm(dim=1)

@@ -64,3 +64,25 @@ def test_search_renders_fewer_points_than_reference():
     nudge.find_steps(counting("ref"), z0, u)
     nudge.search(counting("fast"), z0, u)
     assert calls["fast"] < calls["ref"]
+
+
+@pytest.mark.parametrize("threads", [1, 2])
+def test_cpu_decoder_batch_and_thread_invariant_classifier_thread_invariant(threads):
+    """The fast search relies on the decoder giving the same bits for an image whatever the
+    batch size and thread count; --jobs relies on f giving the same bits for the same batches
+    with fewer threads. f is NOT batch-size invariant (batch 1024 vs smaller differs at 1e-8),
+    so callers keep f's batches as they were."""
+    torch.manual_seed(0)
+    vq = models.VQVAE().eval().requires_grad_(False)
+    f = models.Classifier().eval().requires_grad_(False)
+    z = torch.randn(1100, 64, 16, 16)
+    n0 = torch.get_num_threads()
+    ref_x = nudge.batched(vq.decode, z)
+    ref_p = nudge.batched(f.prob, ref_x)
+    try:
+        torch.set_num_threads(threads)
+        for bs in (1, 13, 128):
+            assert torch.equal(nudge.batched(vq.decode, z[:300], bs), ref_x[:300])
+        assert torch.equal(nudge.batched(f.prob, ref_x), ref_p)
+    finally:
+        torch.set_num_threads(n0)
