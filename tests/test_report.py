@@ -64,8 +64,19 @@ def test_sentences_have_at_most_25_words():
     for ln in body(TEMPLATE).splitlines():
         if not ln.strip() or ln.startswith(("|", "#", "![", "<!--")):
             continue
-        ln = re.sub(r"\{\{[^}]*\}\}", "X", ln).replace("**", "")
+        ln = re.sub(r"<!--.*?-->", " ", re.sub(r"\{\{[^}]*\}\}", "X", ln)).replace("**", "")
         for s in re.split(r"(?<=[.!?:])\s+(?=[A-Z`*(])", ln):
             if len(s.split()) > 25:
                 long.append(s)
     assert not long, long
+
+
+def test_conditional_blocks_and_partial_supplementary_runs():
+    ctx = mr.load_context()
+    ctx["supp"] = {"planted": {"0": {"variants": {"AE": {"x": 0.25}}}}}
+    text = ("<!-- if:supp.planted.0.variants.AE -->A<!-- if2:supp.planted.0.variants.V1-requant -->B"
+            "<!-- else2 -->C<!-- end2 --><!-- else -->D<!-- end -->")
+    assert mr.render(text, ctx) == "AC"
+    assert mr.render("{{supp.planted.0.variants.AE.x}} {{supp.planted.1.variants.AE.x}}", ctx) == "0.250 not finished"
+    with pytest.raises(KeyError):
+        mr.render("{{exp.planted.9.variants}}", ctx)

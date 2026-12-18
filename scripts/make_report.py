@@ -7,9 +7,9 @@ Placeholders:
   {{fig.<file>}}                                                    script and commit from figures/manifest.json
   {{include:prereg}}  {{include:tables:<heading>}}                  sections copied from docs/
 A "*" segment joins all keys at that level as "a / b / c". A {value, ci} summary prints as "v [a, b]".
-The block between <!-- supp:if-present --> and <!-- supp:else --> is used only when results/supp_*.json exist;
-otherwise the text between <!-- supp:else --> and <!-- supp:end --> is used. Only in that block, a value of a
-supplementary run that did not finish prints as "(not run)" (the runs can be partial); everywhere else it fails.
+<!-- if:PATH -->A<!-- else -->B<!-- end --> keeps A when PATH has a non-empty value, else B (nest with if2/else2/end2).
+Supplementary runs can be partial: a {{supp...}} value that is missing prints as "not finished". Any other
+missing value fails.
 """
 import json
 import re
@@ -18,7 +18,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 PH = re.compile(r"\{\{\s*([^}]+?)\s*\}\}")
-SUPP = re.compile(r"<!-- supp:if-present -->(.*?)<!-- supp:else -->(.*?)<!-- supp:end -->", re.S)
+IF = re.compile(r"<!-- if(\d?):(\S+) -->(.*?)<!-- else\1 -->(.*?)<!-- end\1 -->", re.S)
+MISSING = "not finished"
 
 
 def load_context(root=ROOT):
@@ -103,7 +104,7 @@ def include(arg, root):
     return re.sub(r"^### ", "#### ", section(root / "docs/tables.md", heading), flags=re.M)
 
 
-def fill(text, ctx, root, lenient=False):
+def fill(text, ctx, root):
     def one(m):
         name = m.group(1)
         if name.startswith("include:"):
@@ -114,16 +115,26 @@ def fill(text, ctx, root, lenient=False):
                 raise KeyError(f"placeholder has no value: {name}")
             return resolve(ctx[segs[0]], segs[1:], name)
         except (KeyError, IndexError):
-            if lenient and segs[0] == "supp":
-                return "(not run)"
+            if segs[0] == "supp":
+                return MISSING
             raise
 
     return PH.sub(one, text)
 
 
+def exists(ctx, name):
+    segs = name.split(".")
+    try:
+        return segs[0] in ctx and bool(ctx[segs[0]]) and resolve(ctx[segs[0]], segs[1:], name) not in ("", "n/a")
+    except ValueError:  # the path exists, but its value is a whole object
+        return True
+    except (KeyError, IndexError):
+        return False
+
+
 def render(text, ctx, root=ROOT):
-    have_supp = bool(ctx["supp"])
-    text = SUPP.sub(lambda m: fill(m.group(1), ctx, root, lenient=True) if have_supp else m.group(2), text)
+    while IF.search(text):
+        text = IF.sub(lambda m: m.group(3) if exists(ctx, m.group(2)) else m.group(4), text)
     return fill(text, ctx, root)
 
 

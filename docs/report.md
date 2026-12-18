@@ -453,12 +453,12 @@ The first p values of the Wilcoxon test were wrong for small p. The test ran in 
 
 On real data, the AE gives these p values for `d_grad` against `d_rand`: 2.6e-69 / 8.3e-76 / 2.2e-80. For `d_centroid` against `d_rand` they are 1.7e-50 / 9.8e-43 / 1.5e-33. Each value is below 0.01, as the float32 value 0 was. Thus no verdict changes. The basis strings in `results/verdicts.json` still show the old value 0.
 
-The p values of planted seed 0 `V1-requant` and of planted seeds 1 and 2 were not rerun. They were above 0 in float32, so they did not underflow to 0. Their precision is low near the float32 limit.
+The p values of planted seeds 1 and 2 were not rerun. They were above 0 in float32, so they did not underflow to 0. Their precision is low near the float32 limit.
 
 ### Supplementary analysis (not pre-registered, descriptive, no verdict)
 
 
-This section is not pre-registered. It is descriptive and gives no verdict. The orchestrator added it after the review (`docs/review.md`). Its numbers come from `results/supp_*.json`. The text gives planted seed 0. Not all supplementary runs finished in the time box. "(not run)" marks a value of a run that did not finish. The tables at the end of this section list each finished and each missing run.
+This section is not pre-registered. It is descriptive and gives no verdict. The orchestrator added it after the review (`docs/review.md`). Its numbers come from `results/supp_*.json`. The text gives planted seed 0. Not all supplementary runs finished in the time box. "not finished" marks a value of a run that did not finish. The tables at the end of this section list each finished and each missing run.
 
 **Flip rate per true class, planted data, seed 0, `d_grad`.** Label 1 has the patch and label 0 has no patch.
 
@@ -471,7 +471,10 @@ This section is not pre-registered. It is descriptive and gives no verdict. The 
 
 For the AE, `d_rand` flips 0.581 [0.496, 0.667] of the patch-absent images. This is the source of the high `d_rand` flip rate of the AE in H1 on planted seed 0.
 
-**V1 snap-back on a fine grid.** The fine grid has 201 equal steps from 0 to the step for L2 = 0.4. With `d_grad`, the fraction of identical consecutive `V1-requant` decodes is 0.889 [0.882, 0.896]. With `d_rand` it is 0.740 [0.735, 0.744]. From 0 to L2 = 6.4, with `d_grad`, it is 0.148 [0.139, 0.157]. A high fraction means that `V1-requant` snaps back at small nudges. The 21-step rule cannot see this.
+**V1 snap-back on a fine grid.**
+
+The fine grid has 201 equal steps from 0 to the step for L2 = 0.4. With `d_grad`, the fraction of identical consecutive `V1-requant` decodes is 0.889 [0.882, 0.896]. With `d_rand` it is 0.740 [0.735, 0.744]. From 0 to L2 = 6.4, with `d_grad`, it is 0.148 [0.139, 0.157]. A high fraction means that `V1-requant` snaps back at small nudges. The 21-step rule cannot see this.
+
 
 **H3 split by sign agreement, `d_centroid`.** The never-trained `f` gives the same decision for all images. Thus the sign of `d_centroid` differs from that of the trained `f` only for some images. For `V3-post`, the median rho is 1.000 [1.000, 1.000] with the same sign. It is 0.839 [0.837, 0.841] with a different sign. For `V1-requant` the values are 1.000 [1.000, 1.000] and 0.158 [0.145, 0.170].
 
@@ -651,7 +654,7 @@ Never-trained f, probability range over the test images (x_0): AE [0.4958, 0.498
 
 **H3 for `d_centroid` and `d_rand` holds by construction.** These two directions do not use `f`. Only the sign of `d_centroid` uses the decision of `f`. The never-trained `f` gives about the same probability for every image, so its decision is always the same. Thus both models use the same direction for `d_rand`, and for `d_centroid` on images that both models call negative. A high rho for these directions is an identity, not a measurement. Thus the prediction "`d_centroid` fails H3" held because of the design. The recorded result is: held (H3 verdicts for d_centroid: {'NOT SUPPORTED': 12, 'SUPPORTED': 0, 'INCONCLUSIVE': 12}; INCONCLUSIVE rows do not count).
 
-**The `V1-requant` prediction and the 21-step rule.** The pre-registered rule was: the prediction holds if the median number of distinct images on a 21-step H4 path is below 21. The median was 21.000 for each seed and direction. Thus the recorded result is "wrong". The review used a fine grid and found that `V1-requant` does snap back at small nudges (`docs/review.md`). The 21 steps over the full range are larger than the snap-back. The recorded result stays. The rule was too coarse.
+**The `V1-requant` prediction and the 21-step rule.** The pre-registered rule was: the prediction holds if the median number of distinct images on a 21-step H4 path is below 21. The median was 21.000 for each seed and direction. Thus the recorded result is "wrong". The review checked a subset of planted seed 0 images on a fine grid (`docs/review.md`). That check indicates that `V1-requant` snaps back at small nudges. The supplementary analysis measured the same effect on all 234 planted seed 0 images (Results). The 21 steps over the full range are larger than the snap-back. The recorded result stays. The rule was too coarse.
 
 **Invariants.** `docs/invariants.md` lists the checked invariants. Examples: `lambda` = 0 returns `x_0` exactly, the quantizer always gives a codebook row, and the difference maps use `x_0`. Also, no test image is in a training set, and `f` does not change during an explanation. A full rerun of real-data seed 0 gave the same results.
 
