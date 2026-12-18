@@ -85,8 +85,11 @@ def main():
         headline[h] = {"verdict": vs[0] if same and vs else "INCONCLUSIVE",
                        "basis": f"{n_g2} of 3 seeds pass G2; verdicts on those seeds: {vs}"}
     cent = [r for r in rows if r["hypothesis"] == "H3" and r["direction"] == "d_centroid" and r["verdict"] != "INCONCLUSIVE"]
+    all_cent = [r for r in rows if r["hypothesis"] == "H3" and r["direction"] == "d_centroid"]
+    counts = {k: sum(r["verdict"] == k for r in all_cent) for k in ("NOT SUPPORTED", "SUPPORTED", "INCONCLUSIVE")}
     p1 = ("held" if cent and all(r["verdict"] == "NOT SUPPORTED" for r in cent)
           else "wrong" if cent and all(r["verdict"] == "SUPPORTED" for r in cent) else "mixed or untested")
+    p1 += f" (H3 verdicts for d_centroid: {counts}; INCONCLUSIVE rows do not count)"
     v1 = []
     for path in sorted((ROOT / "results").glob("exp_*_seed*.json")):
         res = json.loads(path.read_text())
