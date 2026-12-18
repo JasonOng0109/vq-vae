@@ -23,3 +23,4 @@
 - 01:45 exp/hypotheses: an empty difference map has mass fraction 0; an H3 pair with a constant map has no Spearman value and is counted (n_undefined), not set to 0. H4 'monotone' is non-strict.
 - 01:45 exp/hypotheses: verdict rule: a condition is INCONCLUSIVE when its 95% interval contains its threshold; a hypothesis is NOT SUPPORTED when one condition clearly fails, else INCONCLUSIVE when one is inconclusive, else SUPPORTED. The Wilcoxon p has no interval. H3 for d_rand is computed but has no verdict as an explanation test (control).
 - 01:45 exp/hypotheses: the never-trained classifier for H3 is models.Classifier() after torch.manual_seed(777) (PyTorch default init, BatchNorm running stats at init).
+- 01:47 exp/hypotheses: correction to the 01:45 line: H3 and H5 get a computed verdict for d_rand too (all directions). H1 and H2 for d_rand are 'CONTROL' (they are comparisons against d_rand). A dev run with --n-images is never judged.
