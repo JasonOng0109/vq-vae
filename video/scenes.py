@@ -32,7 +32,6 @@ config.pixel_width, config.pixel_height = 1920, 1080
 BUILD = Path(__file__).resolve().parent / "build"
 TIMINGS = BUILD / "timings.json"
 INPUTS = BUILD / "inputs.json"
-LEAD, TAIL = 0.6, 0.9  # seconds before the first line and after the last line
 
 BG = "#111418"
 FG = "#E8E8E8"
@@ -55,8 +54,8 @@ def scene_timing(name: str) -> tuple[list[tuple[float, float]], float]:
             return [tuple(s) for s in t["spans"]], t["duration"]
     scenes, _ = nr.load()
     lines = next(s for s in scenes if s.name == name).lines
-    spans = nr.timings([nr.line_seconds(x) for x in lines], start=LEAD)
-    return spans, spans[-1][1] + TAIL
+    t = nr.layout({name: [nr.line_seconds(x) for x in lines]})[name]
+    return t["spans"], t["duration"]
 
 
 def label(text: str, size: int = 28, colour: str = FG, **kw) -> Text:
