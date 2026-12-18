@@ -77,6 +77,26 @@ def measure(f, v, z0, x0, u, t):
     return xl, l2, p
 
 
+@torch.no_grad()
+def image_at_level(v, z0, Rd, u, level):
+    """v.render(z0 + t u) at the step t where L2 = level (search on v.search_render).
+    An image whose u equals the u of an earlier search (either side) takes that image; the
+    others are searched. Both give the same bits (the search for one level equals the same
+    column of the search for all levels)."""
+    i = LEVELS.index(level)
+    out = torch.empty(len(z0), *Rd["+"]["x"].shape[2:], device=z0.device, dtype=Rd["+"]["x"].dtype)
+    todo = torch.ones(len(z0), dtype=torch.bool, device=z0.device)
+    for sd in "+-":
+        same = todo & (u == Rd[sd]["u"]).flatten(1).all(1)
+        out[same] = Rd[sd]["x"][same, i]
+        todo &= ~same
+    k = torch.nonzero(todo).squeeze(1)
+    if len(k):
+        t, _, xs = nudge.search(v.search_render, z0[k], u[k], levels=(level,))
+        out[k] = xs[:, 0] if v.name != "V1-requant" else nudge.render_at(v.render, z0[k], u[k], t)[:, 0]
+    return out
+
+
 def first_flip(flips):
     """Index of the first flipped level, or -1."""
     any_ = flips.any(1)
@@ -106,16 +126,18 @@ def run_variant(vname, f, f_rand, model, x, y, xtr, ytr, seed, dataset, dev):
         R[d] = {}
         for side, sg in (("+", 1.0), ("-", -1.0)):
             u = sg * U[d]
-            t = nudge.find_steps(v.search_render, z0, u)
-            xl, l2, p = measure(f, v, z0, x0, u, t)
-            if vname == "V1-requant":
-                l2s = (nudge.render_at(v.search_render, z0, u, t) - nudge.batched(v.search_render, z0)[:, None]).flatten(2).norm(dim=2)
-            else:
-                l2s = l2
+            t, l2s, xs = nudge.search(v.search_render, z0, u)
+            if vname == "V1-requant":  # the search render has no quantizer: render the images again
+                xl, l2, p = measure(f, v, z0, x0, u, t)
+            else:  # search render == render: the search images are the images at t
+                xl, l2 = xs, l2s
+                # same batches of BS as measure(): f is not batch-invariant (see tests/test_fast_search.py)
+                p = nudge.batched(f.prob, xl.flatten(0, 1)).view(t.shape)
+            del xs
             reached = (l2s - lv).abs() <= nudge.TOL * lv
             flips = ((p >= 0.5) != dec0[keep][:, None]) & reached
-            R[d][side] = {"u": u, "t": t, "l2": l2, "p": p, "reached": reached, "flips": flips, "ff": first_flip(flips)}
-            del xl
+            R[d][side] = {"u": u, "t": t, "l2": l2, "p": p, "reached": reached, "flips": flips, "ff": first_flip(flips),
+                          "x": xl}
         both = R[d]["+"]["reached"].numel() * 2
         out["search"][d] = {
             "unreached_pairs": int(sum((~R[d][sd]["reached"]).sum() for sd in "+-")), "total_pairs": int(both),
@@ -149,10 +171,8 @@ def run_variant(vname, f, f_rand, model, x, y, xtr, ytr, seed, dataset, dev):
     # H3: maps at L2 = 3.2, trained f against a never-trained f
     U_r, _ = directions(f_rand, v, z0, cent, keep.cpu(), seed)
     for d in DIRECTIONS:
-        t_tr = R[d]["+"]["t"][:, I32:I32 + 1]
-        m_tr = nudge.diff_map(nudge.render_at(v.render, z0, U[d], t_tr)[:, 0], x0)
-        t_r = nudge.find_steps(v.search_render, z0, U_r[d], levels=(3.2,))
-        m_r = nudge.diff_map(nudge.render_at(v.render, z0, U_r[d], t_r)[:, 0], x0)
+        m_tr = nudge.diff_map(R[d]["+"]["x"][:, I32], x0)
+        m_r = nudge.diff_map(image_at_level(v, z0, R[d], U_r[d], 3.2), x0)
         rho = metrics.rowwise_spearman(m_tr.flatten(1).cpu().numpy(), m_r.flatten(1).cpu().numpy())
         ok = np.isfinite(rho)
         out["H3"][d] = {"median_spearman": metrics.summary(rho[ok], stat=np.median),
@@ -194,10 +214,8 @@ def run_variant(vname, f, f_rand, model, x, y, xtr, ytr, seed, dataset, dev):
         k = torch.nonzero(lvl < 10_000).squeeze(1)
         vals = np.array([])
         if len(k):
-            uk = torch.stack([R[d][sides[int(si)]]["u"][i] for si, i in zip(side_i[k], k)])
-            tk = torch.stack([R[d][sides[int(si)]]["t"][i, lvl[i]] for si, i in zip(side_i[k], k)])
+            xl = torch.stack([R[d][sides[int(si)]]["x"][i, lvl[i]] for si, i in zip(side_i[k], k)])
             with torch.no_grad():
-                xl = nudge.render_at(v.render, z0[k], uk, tk[:, None])[:, 0]
                 vals = nudge.l2(nudge.batched(v.reencode, xl, 256), xl).cpu().numpy()
         out["H5"][d] = {"ratio": metrics.ratio_of_medians(vals, real_re),
                         "median_flip": float(np.median(vals)) if len(vals) else None, "median_real": med_real}
@@ -211,8 +229,7 @@ def run_variant(vname, f, f_rand, model, x, y, xtr, ytr, seed, dataset, dev):
             for sd in sides:
                 r = R[d][sd]
                 lvl = torch.where(r["ff"] >= 0, r["ff"], I64)
-                t = r["t"].gather(1, lvl[:, None])
-                xl = nudge.render_at(v.render, z0, r["u"], t)[:, 0]
+                xl = r["x"][torch.arange(len(lvl), device=lvl.device), lvl]
                 per.append(metrics.mass_fraction(nudge.diff_map(xl, x0), PLANTED_MASK))
             mass[d] = np.max(per, axis=0)
             out["H2"][d] = {"mass_fraction": metrics.summary(mass[d])}
@@ -239,6 +256,35 @@ def run_attribution(f, x, y):
                                      "steps": 32, "baseline": "black (zeros)"}}
 
 
+def inputs(dataset, seed, n_images, dev, need_f=True):
+    """Test and train data, f and the never-trained f. Same RNG order in every process."""
+    torch.manual_seed(seed)
+    x, y = load_split(dataset, "test")
+    if n_images:
+        x, y = x[:n_images], y[:n_images]
+    xtr, ytr = load_split(dataset, "train")
+    x, y, xtr, ytr = x.to(dev), y.to(dev), xtr.to(dev), ytr.to(dev)
+    f = models.load(NAMES[dataset][0], seed).to(dev) if need_f else None
+    torch.manual_seed(RAND_F_SEED)
+    f_rand = models.Classifier().eval().requires_grad_(False).to(dev)  # never trained
+    return x, y, xtr, ytr, f, f_rand
+
+
+def one_variant(vname, dataset, seed, n_images, device, threads=0):
+    """One variant from saved checkpoints. Runs alone in a worker process with --jobs > 1;
+    CPU results do not depend on the thread count (tests/test_fast_search.py)."""
+    if threads:
+        torch.set_num_threads(threads)
+    dev = torch.device(device)
+    x, y, xtr, ytr, f, f_rand = inputs(dataset, seed, n_images, dev)
+    _, vn, an = NAMES[dataset]
+    model = models.load(an if vname == "AE" else vn, seed).to(dev)
+    t0 = time.time()
+    out, _, _ = run_variant(vname, f, f_rand, model, x, y, xtr, ytr, seed, dataset, dev)
+    out["seconds"] = round(time.time() - t0, 1)
+    return out
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--dataset", choices=list(NAMES), required=True)
@@ -246,36 +292,33 @@ def main():
     ap.add_argument("--device", default="cpu")
     ap.add_argument("--n-images", type=int, default=0, help="dev only: first N test images (0 = all)")
     ap.add_argument("--out", default=None)
+    ap.add_argument("--jobs", type=int, default=1, help="CPU only: variants in parallel processes (same results)")
+    ap.add_argument("--threads", type=int, default=2, help="torch threads per process when --jobs > 1")
     a = ap.parse_args()
     t_start = time.time()
     dev = torch.device(a.device)
-    torch.manual_seed(a.seed)
     fn, vn, an = NAMES[a.dataset]
     gates = gate_status(a.dataset, a.seed)
-    x, y = load_split(a.dataset, "test")
-    if a.n_images:
-        x, y = x[:a.n_images], y[:a.n_images]
-    xtr, ytr = load_split(a.dataset, "train")
-    x, y, xtr, ytr = x.to(dev), y.to(dev), xtr.to(dev), ytr.to(dev)
+    has_f = not (gates["V1-requant"] == "no gate record for this seed" and gates["AE"] == "no gate record for this seed")
+    x, y, _, _, f, _ = inputs(a.dataset, a.seed, a.n_images, dev, need_f=has_f)
     res = {"meta": {"git": git_hash(), "dataset": a.dataset, "seed": a.seed, "device": a.device,
                     "n_test": int(len(x)), "n_images_arg": a.n_images, "levels": list(LEVELS), "tol": nudge.TOL,
                     "grid": [float(nudge.GRID[0]), float(nudge.GRID[-1]), len(nudge.GRID)], "bisection_iters": nudge.ITERS,
                     "n_boot": metrics.N_BOOT, "rand_f_seed": RAND_F_SEED, "models": [fn, vn, an]},
            "gates": gates, "variants": {}}
-    if gates["V1-requant"] == "no gate record for this seed" and gates["AE"] == "no gate record for this seed":
-        f = None
-    else:
-        f = models.load(fn, a.seed).to(dev)
-    torch.manual_seed(RAND_F_SEED)
-    f_rand = models.Classifier().eval().requires_grad_(False).to(dev)  # never trained
+    todo = [v for v in VARIANTS if not gates[v]]
+    jobs = min(a.jobs, len(todo)) if a.device == "cpu" else 1  # one MPS job at a time
+    if jobs > 1:
+        import multiprocessing as mp
+        from concurrent.futures import ProcessPoolExecutor
+        with ProcessPoolExecutor(jobs, mp_context=mp.get_context("spawn")) as ex:
+            futs = {v: ex.submit(one_variant, v, a.dataset, a.seed, a.n_images, a.device, a.threads) for v in todo}
+            done = {v: fu.result() for v, fu in futs.items()}
     for vname in VARIANTS:
         if gates[vname]:
             res["variants"][vname] = {"skipped": gates[vname]}
             continue
-        model = models.load(an if vname == "AE" else vn, a.seed).to(dev)
-        t0 = time.time()
-        out, _, _ = run_variant(vname, f, f_rand, model, x, y, xtr, ytr, a.seed, a.dataset, dev)
-        out["seconds"] = round(time.time() - t0, 1)
+        out = done[vname] if jobs > 1 else one_variant(vname, a.dataset, a.seed, a.n_images, a.device)
         res["variants"][vname] = out
         print(vname, out["seconds"], "s", flush=True)
     if a.dataset == "planted" and f is not None:

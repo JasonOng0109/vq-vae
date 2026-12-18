@@ -33,7 +33,7 @@ def ratio_of_medians(num, den) -> dict:
 
 def mass_fraction(maps: torch.Tensor, mask: torch.Tensor) -> np.ndarray:
     """Share of the map mass inside the mask, per image. An empty map gives 0."""
-    m = maps.reshape(len(maps), -1).double().cpu()
+    m = maps.reshape(len(maps), -1).cpu().double()  # MPS has no float64
     inside = (m * mask.reshape(1, -1).double()).sum(1)
     tot = m.sum(1)
     return torch.where(tot > 0, inside / tot.clamp_min(1e-300), torch.zeros_like(tot)).numpy()
