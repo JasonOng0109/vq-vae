@@ -42,13 +42,18 @@ def _logits(model, x):
     return torch.cat([model(x[i:i + 512]) for i in range(0, len(x), 512)])
 
 
+def better(cand: tuple, best: tuple | None) -> bool:
+    """Selection key for f: higher val AUC; ties broken by lower val BCE (buglog 1)."""
+    return best is None or cand[0] > best[0] or (cand[0] == best[0] and cand[1] < best[1])
+
+
 def train_classifier(name: str, dataset: str, seed: int, epochs: int, lr: float = 1e-3):
     dev = device()
     xt, yt, xv, yv = _data(dataset, dev)
     model = models.build(name, seed).to(dev)
     opt = torch.optim.Adam(model.parameters(), lr=lr)
     gen = torch.Generator().manual_seed(seed)
-    best, best_state, best_epoch, t0, log = -1.0, None, -1, time.time(), []
+    best, best_state, best_epoch, t0, log = None, None, -1, time.time(), []
     for ep in range(epochs):
         model.train()
         for b in _batches(len(xt), gen):
@@ -60,16 +65,20 @@ def train_classifier(name: str, dataset: str, seed: int, epochs: int, lr: float 
             loss.backward()
             opt.step()
         model.eval()
-        auc = roc_auc_score(yv.cpu().numpy(), _logits(model, xv).cpu().numpy())
-        log.append({"epoch": ep, "train_loss": loss.item(), "val_auc": float(auc)})
-        print(f"[{name} s{seed}] ep {ep} loss {loss.item():.4f} val_auc {auc:.4f}", flush=True)
-        if auc > best:
-            best, best_state, best_epoch = auc, copy.deepcopy(model.state_dict()), ep
+        lv = _logits(model, xv)
+        auc = float(roc_auc_score(yv.cpu().numpy(), lv.cpu().numpy()))
+        vloss = F.binary_cross_entropy_with_logits(lv, yv.float()).item()
+        vacc = ((lv >= 0).long() == yv).float().mean().item()
+        log.append({"epoch": ep, "train_loss": loss.item(), "val_auc": auc, "val_bce": vloss, "val_acc": vacc})
+        print(f"[{name} s{seed}] ep {ep} loss {loss.item():.4f} val_auc {auc:.4f} val_bce {vloss:.4f} "
+              f"val_acc {vacc:.4f}", flush=True)
+        if better((auc, vloss), best):
+            best, best_state, best_epoch = (auc, vloss), copy.deepcopy(model.state_dict()), ep
         if time.time() - t0 > MAX_MINUTES * 60:
             break
     model.load_state_dict(best_state)
-    meta = {"dataset": dataset, "seed": seed, "splits": list(TRAIN_SPLITS), "selection": "max val AUC",
-            "best_epoch": best_epoch, "val_auc": float(best), "epochs_run": len(log), "lr": lr,
+    meta = {"dataset": dataset, "seed": seed, "splits": list(TRAIN_SPLITS), "selection": "max val AUC, ties: min val BCE",
+            "best_epoch": best_epoch, "val_auc": best[0], "val_bce": best[1], "epochs_run": len(log), "lr": lr,
             "train_seconds": round(time.time() - t0, 1), "git": git_hash(), "log": log}
     return model.cpu(), meta
 

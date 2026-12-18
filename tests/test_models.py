@@ -115,3 +115,17 @@ def test_perplexity_bounds():
 
 def test_training_code_has_no_test_split_literal():
     assert _gates().static_split_check()["pass"]
+
+
+@settings(max_examples=200, deadline=None)
+@given(st.lists(st.tuples(st.sampled_from([0.9, 0.99, 1.0]), st.floats(0.0, 5.0)), min_size=1, max_size=30))
+def test_classifier_selection_breaks_auc_ties_by_val_loss(history):
+    # buglog 1: ties in val AUC used to keep the first epoch, whatever its val loss
+    from vqx.train import better
+
+    best = None
+    for i, (auc, loss) in enumerate(history):
+        if better((auc, loss), best):
+            best, chosen = (auc, loss), i
+    key = [(a, -l) for a, l in history]
+    assert key[chosen] == max(key)
