@@ -28,7 +28,7 @@ Not as tested: the VQ-VAE reconstructions change the decision of the classifier 
 - G2 failed, so V1, V2, V3 did not run on real data. The VQ-VAE was not retrained to pass. DermaMNIST (stretch) and `V4-swap` did not run.
 - `isolation: worktree` did not isolate the subagents. 5 subagent commits landed on `overnight` without a merge (fast-forward, no force; tests passed; kept). Each later brief used an explicit `git worktree add`.
 - The orchestrator typed wrong clock times in `docs/decisions.md` early on (corrected from `git log`), and made 1 docs commit directly on `overnight`.
-- D1 reached 2.02x, not 100x. D2: see item 6.
+- D1 reached 2.02x, not 100x. D2 removed 3.1%, not half (item 6).
 - Nobody listened to the full video audio. The orchestrator looked at 5 frames.
 - One model (`f_syn` seed 0) was retrained after a test value was seen (buglog line 1; val-only fix).
 
@@ -49,7 +49,7 @@ Not as tested: the VQ-VAE reconstructions change the decision of the classifier 
 ## 6. Delusional pass
 
 - D1 speed: real factor 2.02x on CPU, max result difference 0 (`docs/bench.md`).
-- D2 delete: running at the time of this draft (branch `chore/halve`, hard stop 06:15).
+- D2 delete: 3.1% of the code lines removed (2503 to 2426), not half. On the cut code, 2 of 6 experiment jobs, the gates, verdicts, tables and report were run again: max result difference 0. `make_figures.py` was not run on the cut code. First full `scripts/reproduce.sh` run (before the cut): exit 0, 3305 s, max result difference 0 (`docs/reproduce.md`). The script now also runs the supplement and the report; that version did not run end to end.
 - D3: `docs/buglog.md` has 4 lines; 4 property tests name them.
 - D4: 12 required invariants: 9 proven, 3 proven on the trained models but broken in an edge case (`docs/invariants.md`).
 
@@ -64,6 +64,6 @@ Not as tested: the VQ-VAE reconstructions change the decision of the classifier 
 ## 8. Branches, PR, worktrees, disk
 
 - Branches on origin: `overnight` (integration), `docs/prereg`, `docs/sources`, `docs/report`, `feat/models`, `exp/hypotheses`, `test/audit`, `fix/audit`, `chore/setup`, `chore/state`, `chore/100x`, `chore/halve`, `video/scaffold`, `video/gates`, `video/final`. `main` has the bootstrap commit only.
-- PR `overnight` -> `main`: not opened yet at the time of this draft.
-- Worktrees: 11 under `~/projects/vq-vae-worktrees/` at the time of this draft.
-- Disk in `~/projects/vq-vae-artifacts`: 350 MB at 04:50 (budget 10 GB).
+- PR `overnight` -> `main`: https://github.com/JasonOng0109/vq-vae/pull/1 (open, not merged).
+- Worktrees left after `git worktree prune`, all under `~/projects/vq-vae-worktrees/`: `chore-100x`, `chore-halve`, `docs-report`, `exp-hypotheses`, `feat-models`, `fix-audit`, `orch`, `reproduce-run` (detached), `test-audit`, `video-scaffold`. Remove each with `git worktree remove <path>`.
+- Disk in `~/projects/vq-vae-artifacts`: 350 MB at 05:47 (budget 10 GB).
