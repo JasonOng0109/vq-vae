@@ -1,5 +1,5 @@
 {
- "git": "a2b7a04185b02fc4c02046b7c61fa9525a43ed54",
+ "git": "5a5cbcc392916804fc86eb057f11dbcd1108fa37",
  "thresholds": {
   "H1_flip_min": 0.5,
   "H1_rand_max": 0.1,
@@ -2438,6 +2438,1334 @@
    "seed": 2,
    "verdict": "SUPPORTED",
    "basis": "ratio 0.963 [0.843, 1.060] (n=92)"
+  }
+ ],
+ "across_seeds": [
+  {
+   "dataset": "planted",
+   "variant": "V1-requant",
+   "direction": "d_grad",
+   "metric": "H1 flip rate",
+   "per_seed": {
+    "0": 0.5042735042735043,
+    "1": 0.5170940170940171,
+    "2": 0.5085470085470085
+   },
+   "mean": 0.50997150997151,
+   "n_seeds": 3
+  },
+  {
+   "dataset": "planted",
+   "variant": "V1-requant",
+   "direction": "d_grad",
+   "metric": "H1 delta-p at 6.4",
+   "per_seed": {
+    "0": 0.50110510873666,
+    "1": 0.5100833809706701,
+    "2": 0.4723471708388792
+   },
+   "mean": 0.4945118868487364,
+   "n_seeds": 3
+  },
+  {
+   "dataset": "planted",
+   "variant": "V1-requant",
+   "direction": "d_grad",
+   "metric": "H2 mass fraction",
+   "per_seed": {
+    "0": 0.05040741877299529,
+    "1": 0.04666026307809604,
+    "2": 0.06228724350363644
+   },
+   "mean": 0.05311830845157592,
+   "n_seeds": 3
+  },
+  {
+   "dataset": "planted",
+   "variant": "V1-requant",
+   "direction": "d_grad",
+   "metric": "H3 median Spearman",
+   "per_seed": {
+    "0": 0.07449358329176903,
+    "1": 0.08381113409996033,
+    "2": 0.0786096379160881
+   },
+   "mean": 0.07897145176927249,
+   "n_seeds": 3
+  },
+  {
+   "dataset": "planted",
+   "variant": "V1-requant",
+   "direction": "d_grad",
+   "metric": "H4 mean abs Spearman",
+   "per_seed": {
+    "0": 0.9116361963684577,
+    "1": 0.903466009433135,
+    "2": 0.8972438940159935
+   },
+   "mean": 0.9041153666058621,
+   "n_seeds": 3
+  },
+  {
+   "dataset": "planted",
+   "variant": "V1-requant",
+   "direction": "d_grad",
+   "metric": "H4 fraction monotone",
+   "per_seed": {
+    "0": 0.0641025641025641,
+    "1": 0.042735042735042736,
+    "2": 0.05128205128205128
+   },
+   "mean": 0.0527065527065527,
+   "n_seeds": 3
+  },
+  {
+   "dataset": "planted",
+   "variant": "V1-requant",
+   "direction": "d_grad",
+   "metric": "H5 ratio",
+   "per_seed": {
+    "0": 0.20221398702778257,
+    "1": 0.20763782178845902,
+    "2": 0.18681982146196485
+   },
+   "mean": 0.19889054342606882,
+   "n_seeds": 3
+  },
+  {
+   "dataset": "planted",
+   "variant": "V1-requant",
+   "direction": "d_centroid",
+   "metric": "H1 flip rate",
+   "per_seed": {
+    "0": 1.0,
+    "1": 1.0,
+    "2": 1.0
+   },
+   "mean": 1.0,
+   "n_seeds": 3
+  },
+  {
+   "dataset": "planted",
+   "variant": "V1-requant",
+   "direction": "d_centroid",
+   "metric": "H1 delta-p at 6.4",
+   "per_seed": {
+    "0": 0.98713050235031,
+    "1": 0.9756783229163569,
+    "2": 0.9362689745731843
+   },
+   "mean": 0.9663592666132838,
+   "n_seeds": 3
+  },
+  {
+   "dataset": "planted",
+   "variant": "V1-requant",
+   "direction": "d_centroid",
+   "metric": "H2 mass fraction",
+   "per_seed": {
+    "0": 0.2776370192404042,
+    "1": 0.2723113126118816,
+    "2": 0.2784272652426421
+   },
+   "mean": 0.2761251990316426,
+   "n_seeds": 3
+  },
+  {
+   "dataset": "planted",
+   "variant": "V1-requant",
+   "direction": "d_centroid",
+   "metric": "H3 median Spearman",
+   "per_seed": {
+    "0": 0.6863608211278915,
+    "1": 0.6845479011535645,
+    "2": 0.6767617762088776
+   },
+   "mean": 0.6825568328301111,
+   "n_seeds": 3
+  },
+  {
+   "dataset": "planted",
+   "variant": "V1-requant",
+   "direction": "d_centroid",
+   "metric": "H4 mean abs Spearman",
+   "per_seed": {
+    "0": 0.4559889481604733,
+    "1": 0.44869019869019866,
+    "2": 0.6058879001099797
+   },
+   "mean": 0.503522348986884,
+   "n_seeds": 3
+  },
+  {
+   "dataset": "planted",
+   "variant": "V1-requant",
+   "direction": "d_centroid",
+   "metric": "H4 fraction monotone",
+   "per_seed": {
+    "0": 0.0,
+    "1": 0.0,
+    "2": 0.0
+   },
+   "mean": 0.0,
+   "n_seeds": 3
+  },
+  {
+   "dataset": "planted",
+   "variant": "V1-requant",
+   "direction": "d_centroid",
+   "metric": "H5 ratio",
+   "per_seed": {
+    "0": 0.2078925346457683,
+    "1": 0.2197961064888925,
+    "2": 0.20991223936549047
+   },
+   "mean": 0.21253362683338375,
+   "n_seeds": 3
+  },
+  {
+   "dataset": "planted",
+   "variant": "V1-requant",
+   "direction": "d_rand",
+   "metric": "H1 flip rate",
+   "per_seed": {
+    "0": 0.02564102564102564,
+    "1": 0.021367521367521368,
+    "2": 0.042735042735042736
+   },
+   "mean": 0.029914529914529916,
+   "n_seeds": 3
+  },
+  {
+   "dataset": "planted",
+   "variant": "V1-requant",
+   "direction": "d_rand",
+   "metric": "H1 delta-p at 6.4",
+   "per_seed": {
+    "0": 0.03113013138064496,
+    "1": 0.027042763454453528,
+    "2": 0.049405492922917016
+   },
+   "mean": 0.03585946258600517,
+   "n_seeds": 3
+  },
+  {
+   "dataset": "planted",
+   "variant": "V1-requant",
+   "direction": "d_rand",
+   "metric": "H2 mass fraction",
+   "per_seed": {
+    "0": 0.008258710967647551,
+    "1": 0.008000252024180579,
+    "2": 0.008216989018775727
+   },
+   "mean": 0.008158650670201285,
+   "n_seeds": 3
+  },
+  {
+   "dataset": "planted",
+   "variant": "V1-requant",
+   "direction": "d_rand",
+   "metric": "H3 median Spearman",
+   "per_seed": {
+    "0": 1.0,
+    "1": 1.0,
+    "2": 1.0
+   },
+   "mean": 1.0,
+   "n_seeds": 3
+  },
+  {
+   "dataset": "planted",
+   "variant": "V1-requant",
+   "direction": "d_rand",
+   "metric": "H4 mean abs Spearman",
+   "per_seed": {
+    "0": 0.4846524485025639,
+    "1": 0.4004160525559613,
+    "2": 0.5120836240618936
+   },
+   "mean": 0.46571737504013955,
+   "n_seeds": 3
+  },
+  {
+   "dataset": "planted",
+   "variant": "V1-requant",
+   "direction": "d_rand",
+   "metric": "H4 fraction monotone",
+   "per_seed": {
+    "0": 0.0,
+    "1": 0.0,
+    "2": 0.0
+   },
+   "mean": 0.0,
+   "n_seeds": 3
+  },
+  {
+   "dataset": "planted",
+   "variant": "V1-requant",
+   "direction": "d_rand",
+   "metric": "H5 ratio",
+   "per_seed": {
+    "0": 0.39120134317890487,
+    "1": 0.3929488372993182,
+    "2": 0.4074163742432869
+   },
+   "mean": 0.39718885157383665,
+   "n_seeds": 3
+  },
+  {
+   "dataset": "planted",
+   "variant": "V2-bypass",
+   "direction": "d_grad",
+   "metric": "H1 flip rate",
+   "per_seed": {
+    "0": 0.7124463519313304,
+    "1": 0.6837606837606838,
+    "2": 0.7649572649572649
+   },
+   "mean": 0.7203881002164264,
+   "n_seeds": 3
+  },
+  {
+   "dataset": "planted",
+   "variant": "V2-bypass",
+   "direction": "d_grad",
+   "metric": "H1 delta-p at 6.4",
+   "per_seed": {
+    "0": 0.4535861605370633,
+    "1": 0.35137034648567694,
+    "2": 0.6127957513985726
+   },
+   "mean": 0.4725840861404376,
+   "n_seeds": 3
+  },
+  {
+   "dataset": "planted",
+   "variant": "V2-bypass",
+   "direction": "d_grad",
+   "metric": "H2 mass fraction",
+   "per_seed": {
+    "0": 0.06715536568531588,
+    "1": 0.060442023650278995,
+    "2": 0.08551407127469224
+   },
+   "mean": 0.07103715353676238,
+   "n_seeds": 3
+  },
+  {
+   "dataset": "planted",
+   "variant": "V2-bypass",
+   "direction": "d_grad",
+   "metric": "H3 median Spearman",
+   "per_seed": {
+    "0": 0.12649443745613098,
+    "1": 0.13296104967594147,
+    "2": 0.09657743200659752
+   },
+   "mean": 0.11867763971288998,
+   "n_seeds": 3
+  },
+  {
+   "dataset": "planted",
+   "variant": "V2-bypass",
+   "direction": "d_grad",
+   "metric": "H4 mean abs Spearman",
+   "per_seed": {
+    "0": 0.6912385354864768,
+    "1": 0.657203233027535,
+    "2": 0.6687916379094021
+   },
+   "mean": 0.6724111354744714,
+   "n_seeds": 3
+  },
+  {
+   "dataset": "planted",
+   "variant": "V2-bypass",
+   "direction": "d_grad",
+   "metric": "H4 fraction monotone",
+   "per_seed": {
+    "0": 0.0,
+    "1": 0.0,
+    "2": 0.004273504273504274
+   },
+   "mean": 0.0014245014245014246,
+   "n_seeds": 3
+  },
+  {
+   "dataset": "planted",
+   "variant": "V2-bypass",
+   "direction": "d_grad",
+   "metric": "H5 ratio",
+   "per_seed": {
+    "0": 0.7205842044481742,
+    "1": 0.6978692078883767,
+    "2": 0.7257464088216057
+   },
+   "mean": 0.7147332737193856,
+   "n_seeds": 3
+  },
+  {
+   "dataset": "planted",
+   "variant": "V2-bypass",
+   "direction": "d_centroid",
+   "metric": "H1 flip rate",
+   "per_seed": {
+    "0": 1.0,
+    "1": 1.0,
+    "2": 1.0
+   },
+   "mean": 1.0,
+   "n_seeds": 3
+  },
+  {
+   "dataset": "planted",
+   "variant": "V2-bypass",
+   "direction": "d_centroid",
+   "metric": "H1 delta-p at 6.4",
+   "per_seed": {
+    "0": 0.9637341113049585,
+    "1": 0.8873228035930895,
+    "2": 0.9841515770834736
+   },
+   "mean": 0.9450694973271738,
+   "n_seeds": 3
+  },
+  {
+   "dataset": "planted",
+   "variant": "V2-bypass",
+   "direction": "d_centroid",
+   "metric": "H2 mass fraction",
+   "per_seed": {
+    "0": 0.43894344407356317,
+    "1": 0.43284712705030315,
+    "2": 0.444019294685037
+   },
+   "mean": 0.43860328860296777,
+   "n_seeds": 3
+  },
+  {
+   "dataset": "planted",
+   "variant": "V2-bypass",
+   "direction": "d_centroid",
+   "metric": "H3 median Spearman",
+   "per_seed": {
+    "0": 1.0,
+    "1": 0.9362980127334595,
+    "2": 0.9341261088848114
+   },
+   "mean": 0.9568080405394236,
+   "n_seeds": 3
+  },
+  {
+   "dataset": "planted",
+   "variant": "V2-bypass",
+   "direction": "d_centroid",
+   "metric": "H4 mean abs Spearman",
+   "per_seed": {
+    "0": 0.455086115601137,
+    "1": 0.7786023478210539,
+    "2": 0.538034188034188
+   },
+   "mean": 0.5905742171521263,
+   "n_seeds": 3
+  },
+  {
+   "dataset": "planted",
+   "variant": "V2-bypass",
+   "direction": "d_centroid",
+   "metric": "H4 fraction monotone",
+   "per_seed": {
+    "0": 0.0,
+    "1": 0.0,
+    "2": 0.0
+   },
+   "mean": 0.0,
+   "n_seeds": 3
+  },
+  {
+   "dataset": "planted",
+   "variant": "V2-bypass",
+   "direction": "d_centroid",
+   "metric": "H5 ratio",
+   "per_seed": {
+    "0": 0.6081616398855054,
+    "1": 0.609383212317798,
+    "2": 0.6459468747484135
+   },
+   "mean": 0.6211639089839056,
+   "n_seeds": 3
+  },
+  {
+   "dataset": "planted",
+   "variant": "V2-bypass",
+   "direction": "d_rand",
+   "metric": "H1 flip rate",
+   "per_seed": {
+    "0": 0.04721030042918455,
+    "1": 0.0811965811965812,
+    "2": 0.16666666666666666
+   },
+   "mean": 0.09835784943081081,
+   "n_seeds": 3
+  },
+  {
+   "dataset": "planted",
+   "variant": "V2-bypass",
+   "direction": "d_rand",
+   "metric": "H1 delta-p at 6.4",
+   "per_seed": {
+    "0": 0.09020973270151428,
+    "1": 0.11311190840230984,
+    "2": 0.1972334763710785
+   },
+   "mean": 0.1335183724916342,
+   "n_seeds": 3
+  },
+  {
+   "dataset": "planted",
+   "variant": "V2-bypass",
+   "direction": "d_rand",
+   "metric": "H2 mass fraction",
+   "per_seed": {
+    "0": 0.008049825495005719,
+    "1": 0.008067238524772737,
+    "2": 0.008949214183271053
+   },
+   "mean": 0.008355426067683169,
+   "n_seeds": 3
+  },
+  {
+   "dataset": "planted",
+   "variant": "V2-bypass",
+   "direction": "d_rand",
+   "metric": "H3 median Spearman",
+   "per_seed": {
+    "0": 1.0,
+    "1": 1.0,
+    "2": 1.0
+   },
+   "mean": 1.0,
+   "n_seeds": 3
+  },
+  {
+   "dataset": "planted",
+   "variant": "V2-bypass",
+   "direction": "d_rand",
+   "metric": "H4 mean abs Spearman",
+   "per_seed": {
+    "0": 0.31649894660858563,
+    "1": 0.37535633523536466,
+    "2": 0.32396257352811986
+   },
+   "mean": 0.3386059517906901,
+   "n_seeds": 3
+  },
+  {
+   "dataset": "planted",
+   "variant": "V2-bypass",
+   "direction": "d_rand",
+   "metric": "H4 fraction monotone",
+   "per_seed": {
+    "0": 0.008583690987124463,
+    "1": 0.021367521367521368,
+    "2": 0.004273504273504274
+   },
+   "mean": 0.011408238876050034,
+   "n_seeds": 3
+  },
+  {
+   "dataset": "planted",
+   "variant": "V2-bypass",
+   "direction": "d_rand",
+   "metric": "H5 ratio",
+   "per_seed": {
+    "0": 1.7874237300905822,
+    "1": 2.0100001917420807,
+    "2": 1.736680150642035
+   },
+   "mean": 1.8447013574915658,
+   "n_seeds": 3
+  },
+  {
+   "dataset": "planted",
+   "variant": "V3-post",
+   "direction": "d_grad",
+   "metric": "H1 flip rate",
+   "per_seed": {
+    "0": 0.6709401709401709,
+    "1": 0.6196581196581197,
+    "2": 0.7307692307692307
+   },
+   "mean": 0.6737891737891738,
+   "n_seeds": 3
+  },
+  {
+   "dataset": "planted",
+   "variant": "V3-post",
+   "direction": "d_grad",
+   "metric": "H1 delta-p at 6.4",
+   "per_seed": {
+    "0": 0.4119020670246428,
+    "1": 0.2918366881935165,
+    "2": 0.5869440543903117
+   },
+   "mean": 0.43022760320282366,
+   "n_seeds": 3
+  },
+  {
+   "dataset": "planted",
+   "variant": "V3-post",
+   "direction": "d_grad",
+   "metric": "H2 mass fraction",
+   "per_seed": {
+    "0": 0.07343051775234186,
+    "1": 0.0657724633261666,
+    "2": 0.10198845912216564
+   },
+   "mean": 0.08039714673355804,
+   "n_seeds": 3
+  },
+  {
+   "dataset": "planted",
+   "variant": "V3-post",
+   "direction": "d_grad",
+   "metric": "H3 median Spearman",
+   "per_seed": {
+    "0": 0.11809898912906647,
+    "1": 0.12370429188013077,
+    "2": 0.10115817561745644
+   },
+   "mean": 0.1143204855422179,
+   "n_seeds": 3
+  },
+  {
+   "dataset": "planted",
+   "variant": "V3-post",
+   "direction": "d_grad",
+   "metric": "H4 mean abs Spearman",
+   "per_seed": {
+    "0": 0.6820674393159423,
+    "1": 0.6411353538074045,
+    "2": 0.6654077981203105
+   },
+   "mean": 0.6628701970812191,
+   "n_seeds": 3
+  },
+  {
+   "dataset": "planted",
+   "variant": "V3-post",
+   "direction": "d_grad",
+   "metric": "H4 fraction monotone",
+   "per_seed": {
+    "0": 0.0,
+    "1": 0.0,
+    "2": 0.0
+   },
+   "mean": 0.0,
+   "n_seeds": 3
+  },
+  {
+   "dataset": "planted",
+   "variant": "V3-post",
+   "direction": "d_grad",
+   "metric": "H5 ratio",
+   "per_seed": {
+    "0": 0.4277875350145514,
+    "1": 0.40323119453703515,
+    "2": 0.41560645813301067
+   },
+   "mean": 0.4155417292281991,
+   "n_seeds": 3
+  },
+  {
+   "dataset": "planted",
+   "variant": "V3-post",
+   "direction": "d_centroid",
+   "metric": "H1 flip rate",
+   "per_seed": {
+    "0": 1.0,
+    "1": 1.0,
+    "2": 1.0
+   },
+   "mean": 1.0,
+   "n_seeds": 3
+  },
+  {
+   "dataset": "planted",
+   "variant": "V3-post",
+   "direction": "d_centroid",
+   "metric": "H1 delta-p at 6.4",
+   "per_seed": {
+    "0": 0.9627632508929979,
+    "1": 0.8788388600716224,
+    "2": 0.9758835631048578
+   },
+   "mean": 0.9391618913564926,
+   "n_seeds": 3
+  },
+  {
+   "dataset": "planted",
+   "variant": "V3-post",
+   "direction": "d_centroid",
+   "metric": "H2 mass fraction",
+   "per_seed": {
+    "0": 0.44362070810941345,
+    "1": 0.43301038278431647,
+    "2": 0.4486410500063795
+   },
+   "mean": 0.4417573803000365,
+   "n_seeds": 3
+  },
+  {
+   "dataset": "planted",
+   "variant": "V3-post",
+   "direction": "d_centroid",
+   "metric": "H3 median Spearman",
+   "per_seed": {
+    "0": 0.9349450170993805,
+    "1": 0.934845894575119,
+    "2": 0.9378084242343903
+   },
+   "mean": 0.9358664453029633,
+   "n_seeds": 3
+  },
+  {
+   "dataset": "planted",
+   "variant": "V3-post",
+   "direction": "d_centroid",
+   "metric": "H4 mean abs Spearman",
+   "per_seed": {
+    "0": 0.4248113566003787,
+    "1": 0.741676446506273,
+    "2": 0.4534410034410034
+   },
+   "mean": 0.5399762688492183,
+   "n_seeds": 3
+  },
+  {
+   "dataset": "planted",
+   "variant": "V3-post",
+   "direction": "d_centroid",
+   "metric": "H4 fraction monotone",
+   "per_seed": {
+    "0": 0.0,
+    "1": 0.0,
+    "2": 0.0
+   },
+   "mean": 0.0,
+   "n_seeds": 3
+  },
+  {
+   "dataset": "planted",
+   "variant": "V3-post",
+   "direction": "d_centroid",
+   "metric": "H5 ratio",
+   "per_seed": {
+    "0": 0.28997315100002297,
+    "1": 0.3019382973984184,
+    "2": 0.2942019935735612
+   },
+   "mean": 0.2953711473240008,
+   "n_seeds": 3
+  },
+  {
+   "dataset": "planted",
+   "variant": "V3-post",
+   "direction": "d_rand",
+   "metric": "H1 flip rate",
+   "per_seed": {
+    "0": 0.0811965811965812,
+    "1": 0.08547008547008547,
+    "2": 0.27350427350427353
+   },
+   "mean": 0.14672364672364674,
+   "n_seeds": 3
+  },
+  {
+   "dataset": "planted",
+   "variant": "V3-post",
+   "direction": "d_rand",
+   "metric": "H1 delta-p at 6.4",
+   "per_seed": {
+    "0": 0.10687256267127128,
+    "1": 0.1132238765931728,
+    "2": 0.2716473203135503
+   },
+   "mean": 0.16391458652599813,
+   "n_seeds": 3
+  },
+  {
+   "dataset": "planted",
+   "variant": "V3-post",
+   "direction": "d_rand",
+   "metric": "H2 mass fraction",
+   "per_seed": {
+    "0": 0.008105224646329064,
+    "1": 0.008218741442794556,
+    "2": 0.009213408019695021
+   },
+   "mean": 0.008512458036272881,
+   "n_seeds": 3
+  },
+  {
+   "dataset": "planted",
+   "variant": "V3-post",
+   "direction": "d_rand",
+   "metric": "H3 median Spearman",
+   "per_seed": {
+    "0": 1.0,
+    "1": 1.0,
+    "2": 1.0
+   },
+   "mean": 1.0,
+   "n_seeds": 3
+  },
+  {
+   "dataset": "planted",
+   "variant": "V3-post",
+   "direction": "d_rand",
+   "metric": "H4 mean abs Spearman",
+   "per_seed": {
+    "0": 0.31214896214896215,
+    "1": 0.3681429681429681,
+    "2": 0.3320824966634796
+   },
+   "mean": 0.33745814231846993,
+   "n_seeds": 3
+  },
+  {
+   "dataset": "planted",
+   "variant": "V3-post",
+   "direction": "d_rand",
+   "metric": "H4 fraction monotone",
+   "per_seed": {
+    "0": 0.0,
+    "1": 0.01282051282051282,
+    "2": 0.004273504273504274
+   },
+   "mean": 0.005698005698005698,
+   "n_seeds": 3
+  },
+  {
+   "dataset": "planted",
+   "variant": "V3-post",
+   "direction": "d_rand",
+   "metric": "H5 ratio",
+   "per_seed": {
+    "0": 1.5932959989122701,
+    "1": 2.0051167539033403,
+    "2": 1.7481959829396423
+   },
+   "mean": 1.7822029119184177,
+   "n_seeds": 3
+  },
+  {
+   "dataset": "planted",
+   "variant": "AE",
+   "direction": "d_grad",
+   "metric": "H1 flip rate",
+   "per_seed": {
+    "0": 0.9871794871794872,
+    "1": 0.9957264957264957,
+    "2": 0.9914529914529915
+   },
+   "mean": 0.9914529914529915,
+   "n_seeds": 3
+  },
+  {
+   "dataset": "planted",
+   "variant": "AE",
+   "direction": "d_grad",
+   "metric": "H1 delta-p at 6.4",
+   "per_seed": {
+    "0": 0.496781200552598,
+    "1": 0.49374785573564023,
+    "2": 0.49037833830230254
+   },
+   "mean": 0.49363579819684694,
+   "n_seeds": 3
+  },
+  {
+   "dataset": "planted",
+   "variant": "AE",
+   "direction": "d_grad",
+   "metric": "H2 mass fraction",
+   "per_seed": {
+    "0": 0.062350275243840736,
+    "1": 0.03429366179848993,
+    "2": 0.061407863679363996
+   },
+   "mean": 0.05268393357389822,
+   "n_seeds": 3
+  },
+  {
+   "dataset": "planted",
+   "variant": "AE",
+   "direction": "d_grad",
+   "metric": "H3 median Spearman",
+   "per_seed": {
+    "0": 0.11672408133745193,
+    "1": 0.11063177138566971,
+    "2": 0.1441165655851364
+   },
+   "mean": 0.12382413943608601,
+   "n_seeds": 3
+  },
+  {
+   "dataset": "planted",
+   "variant": "AE",
+   "direction": "d_grad",
+   "metric": "H4 mean abs Spearman",
+   "per_seed": {
+    "0": 0.5625481846997394,
+    "1": 0.5496857597396309,
+    "2": 0.5536514649865762
+   },
+   "mean": 0.5552951364753155,
+   "n_seeds": 3
+  },
+  {
+   "dataset": "planted",
+   "variant": "AE",
+   "direction": "d_grad",
+   "metric": "H4 fraction monotone",
+   "per_seed": {
+    "0": 0.0,
+    "1": 0.0,
+    "2": 0.0
+   },
+   "mean": 0.0,
+   "n_seeds": 3
+  },
+  {
+   "dataset": "planted",
+   "variant": "AE",
+   "direction": "d_grad",
+   "metric": "H5 ratio",
+   "per_seed": {
+    "0": 0.7354928018569852,
+    "1": 0.7379540027885201,
+    "2": 0.79628247590098
+   },
+   "mean": 0.7565764268488285,
+   "n_seeds": 3
+  },
+  {
+   "dataset": "planted",
+   "variant": "AE",
+   "direction": "d_centroid",
+   "metric": "H1 flip rate",
+   "per_seed": {
+    "0": 1.0,
+    "1": 1.0,
+    "2": 1.0
+   },
+   "mean": 1.0,
+   "n_seeds": 3
+  },
+  {
+   "dataset": "planted",
+   "variant": "AE",
+   "direction": "d_centroid",
+   "metric": "H1 delta-p at 6.4",
+   "per_seed": {
+    "0": 0.8083606348333195,
+    "1": 0.8853184860995692,
+    "2": 0.8315390503814077
+   },
+   "mean": 0.8417393904380989,
+   "n_seeds": 3
+  },
+  {
+   "dataset": "planted",
+   "variant": "AE",
+   "direction": "d_centroid",
+   "metric": "H2 mass fraction",
+   "per_seed": {
+    "0": 0.4495193593299999,
+    "1": 0.4462186334865409,
+    "2": 0.45100449066140164
+   },
+   "mean": 0.44891416115931415,
+   "n_seeds": 3
+  },
+  {
+   "dataset": "planted",
+   "variant": "AE",
+   "direction": "d_centroid",
+   "metric": "H3 median Spearman",
+   "per_seed": {
+    "0": 0.9472342431545258,
+    "1": 0.9471639692783356,
+    "2": 0.9422988295555115
+   },
+   "mean": 0.9455656806627909,
+   "n_seeds": 3
+  },
+  {
+   "dataset": "planted",
+   "variant": "AE",
+   "direction": "d_centroid",
+   "metric": "H4 mean abs Spearman",
+   "per_seed": {
+    "0": 0.5578033078033078,
+    "1": 0.7758133442179153,
+    "2": 0.4624653124653124
+   },
+   "mean": 0.5986939881621786,
+   "n_seeds": 3
+  },
+  {
+   "dataset": "planted",
+   "variant": "AE",
+   "direction": "d_centroid",
+   "metric": "H4 fraction monotone",
+   "per_seed": {
+    "0": 0.0,
+    "1": 0.0,
+    "2": 0.0
+   },
+   "mean": 0.0,
+   "n_seeds": 3
+  },
+  {
+   "dataset": "planted",
+   "variant": "AE",
+   "direction": "d_centroid",
+   "metric": "H5 ratio",
+   "per_seed": {
+    "0": 0.3957321803684594,
+    "1": 0.3870970371727264,
+    "2": 0.4534612542693975
+   },
+   "mean": 0.41209682393686115,
+   "n_seeds": 3
+  },
+  {
+   "dataset": "planted",
+   "variant": "AE",
+   "direction": "d_rand",
+   "metric": "H1 flip rate",
+   "per_seed": {
+    "0": 0.2948717948717949,
+    "1": 0.32051282051282054,
+    "2": 0.021367521367521368
+   },
+   "mean": 0.21225071225071226,
+   "n_seeds": 3
+  },
+  {
+   "dataset": "planted",
+   "variant": "AE",
+   "direction": "d_rand",
+   "metric": "H1 delta-p at 6.4",
+   "per_seed": {
+    "0": 0.2805581039024724,
+    "1": 0.30929113910573286,
+    "2": 0.06673118677865873
+   },
+   "mean": 0.21886014326228798,
+   "n_seeds": 3
+  },
+  {
+   "dataset": "planted",
+   "variant": "AE",
+   "direction": "d_rand",
+   "metric": "H2 mass fraction",
+   "per_seed": {
+    "0": 0.006941687851325593,
+    "1": 0.00666055212999851,
+    "2": 0.006964305427959465
+   },
+   "mean": 0.0068555151364278555,
+   "n_seeds": 3
+  },
+  {
+   "dataset": "planted",
+   "variant": "AE",
+   "direction": "d_rand",
+   "metric": "H3 median Spearman",
+   "per_seed": {
+    "0": 1.0,
+    "1": 1.0,
+    "2": 1.0
+   },
+   "mean": 1.0,
+   "n_seeds": 3
+  },
+  {
+   "dataset": "planted",
+   "variant": "AE",
+   "direction": "d_rand",
+   "metric": "H4 mean abs Spearman",
+   "per_seed": {
+    "0": 0.32149112865374757,
+    "1": 0.29294393324361234,
+    "2": 0.3020322503187785
+   },
+   "mean": 0.30548910407204616,
+   "n_seeds": 3
+  },
+  {
+   "dataset": "planted",
+   "variant": "AE",
+   "direction": "d_rand",
+   "metric": "H4 fraction monotone",
+   "per_seed": {
+    "0": 0.0,
+    "1": 0.0,
+    "2": 0.0
+   },
+   "mean": 0.0,
+   "n_seeds": 3
+  },
+  {
+   "dataset": "planted",
+   "variant": "AE",
+   "direction": "d_rand",
+   "metric": "H5 ratio",
+   "per_seed": {
+    "0": 2.4701772902946693,
+    "1": 2.187233259666467,
+    "2": 2.560150199622657
+   },
+   "mean": 2.4058535831945975,
+   "n_seeds": 3
+  },
+  {
+   "dataset": "pneumonia",
+   "variant": "AE",
+   "direction": "d_grad",
+   "metric": "H1 flip rate",
+   "per_seed": {
+    "0": 0.6266968325791855,
+    "1": 0.9477911646586346,
+    "2": 0.6970954356846473
+   },
+   "mean": 0.7571944776408225,
+   "n_seeds": 3
+  },
+  {
+   "dataset": "pneumonia",
+   "variant": "AE",
+   "direction": "d_grad",
+   "metric": "H1 delta-p at 6.4",
+   "per_seed": {
+    "0": 0.2444460427059847,
+    "1": 0.8447875653404787,
+    "2": 0.3233397996277235
+   },
+   "mean": 0.4708578025580623,
+   "n_seeds": 3
+  },
+  {
+   "dataset": "pneumonia",
+   "variant": "AE",
+   "direction": "d_grad",
+   "metric": "H3 median Spearman",
+   "per_seed": {
+    "0": 0.13054105639457703,
+    "1": 0.12371435761451721,
+    "2": 0.12753785401582718
+   },
+   "mean": 0.12726442267497381,
+   "n_seeds": 3
+  },
+  {
+   "dataset": "pneumonia",
+   "variant": "AE",
+   "direction": "d_grad",
+   "metric": "H4 mean abs Spearman",
+   "per_seed": {
+    "0": 0.7850555732765525,
+    "1": 0.7855750673706546,
+    "2": 0.7925888136068842
+   },
+   "mean": 0.7877398180846971,
+   "n_seeds": 3
+  },
+  {
+   "dataset": "pneumonia",
+   "variant": "AE",
+   "direction": "d_grad",
+   "metric": "H4 fraction monotone",
+   "per_seed": {
+    "0": 0.0022624434389140274,
+    "1": 0.014084507042253521,
+    "2": 0.0
+   },
+   "mean": 0.005448983493722516,
+   "n_seeds": 3
+  },
+  {
+   "dataset": "pneumonia",
+   "variant": "AE",
+   "direction": "d_grad",
+   "metric": "H5 ratio",
+   "per_seed": {
+    "0": 0.48423592861313813,
+    "1": 0.41990760189559334,
+    "2": 0.44915119885941374
+   },
+   "mean": 0.45109824312271507,
+   "n_seeds": 3
+  },
+  {
+   "dataset": "pneumonia",
+   "variant": "AE",
+   "direction": "d_centroid",
+   "metric": "H1 flip rate",
+   "per_seed": {
+    "0": 0.1425339366515837,
+    "1": 0.26506024096385544,
+    "2": 0.2095435684647303
+   },
+   "mean": 0.20571258202672316,
+   "n_seeds": 3
+  },
+  {
+   "dataset": "pneumonia",
+   "variant": "AE",
+   "direction": "d_centroid",
+   "metric": "H1 delta-p at 6.4",
+   "per_seed": {
+    "0": 0.14914096858167,
+    "1": 0.27749169698306714,
+    "2": 0.21564099146246415
+   },
+   "mean": 0.2140912190090671,
+   "n_seeds": 3
+  },
+  {
+   "dataset": "pneumonia",
+   "variant": "AE",
+   "direction": "d_centroid",
+   "metric": "H3 median Spearman",
+   "per_seed": {
+    "0": 0.9941089153289795,
+    "1": 0.9939263164997101,
+    "2": 0.9962685406208038
+   },
+   "mean": 0.9947679241498312,
+   "n_seeds": 3
+  },
+  {
+   "dataset": "pneumonia",
+   "variant": "AE",
+   "direction": "d_centroid",
+   "metric": "H4 mean abs Spearman",
+   "per_seed": {
+    "0": 0.9554019553139196,
+    "1": 0.8933405890699809,
+    "2": 0.8801640599706626
+   },
+   "mean": 0.9096355347848544,
+   "n_seeds": 3
+  },
+  {
+   "dataset": "pneumonia",
+   "variant": "AE",
+   "direction": "d_centroid",
+   "metric": "H4 fraction monotone",
+   "per_seed": {
+    "0": 0.6176470588235294,
+    "1": 0.4036144578313253,
+    "2": 0.34854771784232363
+   },
+   "mean": 0.45660307816572615,
+   "n_seeds": 3
+  },
+  {
+   "dataset": "pneumonia",
+   "variant": "AE",
+   "direction": "d_centroid",
+   "metric": "H5 ratio",
+   "per_seed": {
+    "0": 0.5169245089014497,
+    "1": 0.45721532928489483,
+    "2": 0.49940508587270277
+   },
+   "mean": 0.49118164135301573,
+   "n_seeds": 3
+  },
+  {
+   "dataset": "pneumonia",
+   "variant": "AE",
+   "direction": "d_rand",
+   "metric": "H1 flip rate",
+   "per_seed": {
+    "0": 0.11764705882352941,
+    "1": 0.21686746987951808,
+    "2": 0.1908713692946058
+   },
+   "mean": 0.17512863266588444,
+   "n_seeds": 3
+  },
+  {
+   "dataset": "pneumonia",
+   "variant": "AE",
+   "direction": "d_rand",
+   "metric": "H1 delta-p at 6.4",
+   "per_seed": {
+    "0": 0.09842255010324366,
+    "1": 0.19804763231411515,
+    "2": 0.15930120034831194
+   },
+   "mean": 0.1519237942552236,
+   "n_seeds": 3
+  },
+  {
+   "dataset": "pneumonia",
+   "variant": "AE",
+   "direction": "d_rand",
+   "metric": "H3 median Spearman",
+   "per_seed": {
+    "0": 1.0,
+    "1": 1.0,
+    "2": 1.0
+   },
+   "mean": 1.0,
+   "n_seeds": 3
+  },
+  {
+   "dataset": "pneumonia",
+   "variant": "AE",
+   "direction": "d_rand",
+   "metric": "H4 mean abs Spearman",
+   "per_seed": {
+    "0": 0.09339090111399524,
+    "1": 0.2890169474716382,
+    "2": 0.2954807516892985
+   },
+   "mean": 0.22596286675831065,
+   "n_seeds": 3
+  },
+  {
+   "dataset": "pneumonia",
+   "variant": "AE",
+   "direction": "d_rand",
+   "metric": "H4 fraction monotone",
+   "per_seed": {
+    "0": 0.0,
+    "1": 0.0,
+    "2": 0.0
+   },
+   "mean": 0.0,
+   "n_seeds": 3
+  },
+  {
+   "dataset": "pneumonia",
+   "variant": "AE",
+   "direction": "d_rand",
+   "metric": "H5 ratio",
+   "per_seed": {
+    "0": 0.7709427794535227,
+    "1": 0.9658720216913266,
+    "2": 0.9630933154004311
+   },
+   "mean": 0.8999693721817601,
+   "n_seeds": 3
   }
  ]
 }
