@@ -284,12 +284,12 @@ class ToyScene(NarratedScene):
         names["c"] = label("centroid", 26).next_to(c.get_end(), RIGHT, buff=0.1)
         self.play(FadeIn(ca), FadeIn(cb), Create(joint), run_time=0.8)
         self.play(GrowArrow(c), FadeIn(names["c"]), run_time=0.8)
-        self.until(5)
+        self.until(6)
         r = Arrow(TOY_START, TOY_START + L * TOY_RAND, buff=0, color=GREY, stroke_width=6)
         names["r"] = label("random", 26, GREY).next_to(r.get_end(), LEFT, buff=0.1)
         self.play(GrowArrow(r), FadeIn(names["r"]), run_time=0.8)
 
-        self.until(6)
+        self.until(7)
         p = ValueTracker(toy_f(TOY_START))
         bar = score_bar(p, 2.6, "toy f").move_to([5.4, -0.2, 0])
         mover = Dot(TOY_START, radius=0.1, color=GREEN)
@@ -367,7 +367,7 @@ class SnapScene(NarratedScene):
         small = 0.3
         self.play(zdot.animate.move_to(z + small * u), z_lbl.animate.shift(small * u), run_time=1.2)
         self.play(zdot.animate.move_to(z), z_lbl.animate.shift(-small * u), run_time=0.6)
-        self.until(2)
+        self.until(3)
         cap = self.caption(cap, "large nudge -> new code -> the image changes in steps", y=-2.35)
         self.play(FadeIn(axes), FadeIn(ax_lbl), run_time=0.5)
         lam = ValueTracker(0.0)
@@ -375,7 +375,7 @@ class SnapScene(NarratedScene):
         self.play(lam.animate.set_value(lams[-1]), Create(stair), run_time=3.0)
         zdot.clear_updaters()
 
-        self.until(3)
+        self.until(4)
         self.play(*[FadeOut(m) for m in (cells, codes, codes_lbl, zdot, z_lbl, ring, axes, ax_lbl, stair, cap, tag)],
                   run_time=0.6)
         head = label("Four variants", 40).move_to([0, 2.0, 0])
@@ -386,7 +386,7 @@ class SnapScene(NarratedScene):
                 ("AE", "no codebook: nudge z  ->  D")]
         shown = VGroup()
         for i, (name, path) in enumerate(rows):
-            self.until(4 + i)
+            self.until(5 + i)
             row = VGroup(label(name, 32, YELLOW), label(path, 32)).arrange(RIGHT, buff=0.6)
             row[0].set_width(row[0].width)
             row.move_to([0, 1.0 - 0.85 * i, 0])
@@ -451,15 +451,15 @@ def planted_scene(scene: NarratedScene, normal: str, planted: str, mask: str, di
     panels = [(normal, "normal"), (planted, "planted square"), (mask, "mask (truth)"), (diff, "difference map")]
     xs = [-4.8, -1.6, 1.6, 4.8]
     shown = []
-    for k, ((path, name), x) in enumerate(zip(panels, xs)):
+    for k, (path, name), x in zip((0, 1, 2, 4), panels, xs):
         scene.until(min(k, len(scene.spans) - 1))
         img = image(path, 2.6).move_to([x, 0.6, 0])
         txt = label(name, 24, DIM).next_to(img, DOWN, buff=0.15)
         scene.play(FadeIn(img), FadeIn(txt), run_time=0.5)
         shown += [img, txt]
-    scene.until(min(4, len(scene.spans) - 1))
+    scene.until(min(5, len(scene.spans) - 1))
     scene.play(*[FadeOut(m) for m in shown], run_time=0.5)
-    stat_rows(scene, stats, 4)
+    stat_rows(scene, stats, 5)
     scene.finish()
 
 

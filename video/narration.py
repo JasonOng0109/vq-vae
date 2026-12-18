@@ -79,7 +79,7 @@ def timings(durations: list[float], gap: float = 0.3, start: float = 0.0) -> lis
     return out
 
 
-LEAD, TAIL = 0.6, 0.9  # seconds before the first line and after the last line of a scene
+LEAD, TAIL = 0.5, 0.6  # seconds before the first line and after the last line of a scene
 
 
 def layout(durations: dict[str, list[float]]) -> dict[str, dict]:

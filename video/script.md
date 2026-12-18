@@ -16,7 +16,7 @@ Visual: one chest X-ray, an arrow to a classifier box, a score bar. Then the que
 
 - A classifier looks at a chest X-ray and gives a score for pneumonia.
 - Which parts of the image change that score?
-- One idea: change the image a little, keep it realistic, and watch the score.
+- Idea: change the image a little, keep it realistic, and watch the score.
 - Here we test that idea. A test is not a proof.
 
 ## Scene 2: parts
@@ -26,7 +26,7 @@ Visual: boxes E, Q, D, f from left to right. Show one box at a time.
 
 - The encoder, E, changes an image into a latent: a grid of 16 by 16 vectors.
 - The quantizer, Q, replaces each vector with the nearest row of a codebook.
-- The codebook has 256 rows. It is learned from images only.
+- The codebook has 256 rows, learned from images only.
 - The decoder, D, changes it back into an image.
 - The classifier, f, gives the probability of pneumonia.
 - We train f first and then freeze it.
@@ -38,10 +38,11 @@ Visual: label "illustration". Two clusters in a plane, one start point, three ar
 
 - Illustration only: the real latent is a grid, and this plane is a projection.
 - Each dot is one image: blue for normal, orange for pneumonia.
-- We move the latent of one image along a direction.
+- We move one latent along a direction.
 - The gradient direction follows the classifier score back through the decoder.
-- The centroid direction joins the centres of the two clusters. It does not use the classifier.
-- The random direction has the same length. It is the control.
+- The centroid direction joins the centres of the two clusters.
+- It does not use the classifier.
+- The random direction, with the same length, is the control.
 - At each step, we decode and record the score.
 
 ## Scene 4: snap
@@ -50,7 +51,8 @@ Source: van den Oord et al. 2017, arXiv:1711.00937
 Visual: label "illustration". Codebook points in a plane with cells. A nudged vector moves and snaps back.
 
 - The codebook makes the latent discrete.
-- A small nudge, quantized again, snaps back to the same code. The image does not change.
+- A small nudge, quantized again, snaps back to the same code.
+- Then the image does not change.
 - A large nudge jumps to a different code, so the image changes in steps.
 - Thus we test four variants.
 - One: nudge, then quantize again.
@@ -68,9 +70,9 @@ Visual: real frames x_lambda on the left, difference map on the right, f score a
 - We compare all directions at the same pixel change.
 - With the gradient direction, {{H1.flip_grad}} of the correct images flip.
 - With the random direction, {{H1.flip_rand}} flip.
-- The paired Wilcoxon test gives p equal to {{H1.p_value}}.
+- The Wilcoxon test gives p equal to {{H1.p_value}}.
 - The verdict for the effect hypothesis is {{H1.verdict}}.
-- At the flip point, nudged images are {{H5.ratio}} times as far from the data as real images.
+- At the flip point, the distance ratio to the data is {{H5.ratio}}.
 - The verdict for plausibility is {{H5.verdict}}.
 
 ## Scene 6: planted
@@ -78,10 +80,11 @@ Visual: real frames x_lambda on the left, difference map on the right, f score a
 Source: this study, docs/prereg.md section 4
 Visual: a normal image, then the same image with a 6x6 bright patch and its mask. Then the difference map over the mask.
 
-- On real X-rays, we do not know where the true signal is. So we plant one.
-- We add a small bright square, 1 percent of the image, to half of the normal images.
+- On real X-rays, the true signal is unknown. So we plant one.
+- We add a small bright square to half of the normal images.
+- The square covers about 1 percent of the image.
 - It is the only difference between the classes.
-- The pass mark is half of the map mass inside the square.
+- Pass mark: half of the map mass inside the square.
 - For the gradient direction, the mass inside is {{H2.mass_grad}}.
 - For the random direction, it is {{H2.mass_rand}}.
 - The verdict for localisation is {{H2.verdict}}.
@@ -92,9 +95,9 @@ Source: Adebayo et al. 2018, arXiv:1810.03292
 Visual: two difference maps side by side: trained f and f with random weights. The correlation value below.
 
 - An explanation must depend on the classifier.
-- So we give the same test to a classifier with random weights.
+- So we repeat it with a classifier that has random weights.
 - If the maps stay the same, they do not explain the classifier.
-- The pass mark is a median rank correlation below 0.3.
+- Pass mark: a median rank correlation below 0.3.
 - For the gradient direction, the median is {{H3.median_grad}}.
 - The verdict for the sanity check is {{H3.verdict}}.
 - We predicted that the centroid direction fails this check.
@@ -106,7 +109,7 @@ Source: this study, docs/prereg.md and results/*.json
 Visual: the verdict table, gates G1 to G4 and hypotheses H1 to H5. NOT SUPPORTED and failed gates in the same size as the others.
 
 - This table gives every gate and every hypothesis, with the failures.
-- We wrote each pass mark before the run and did not change it.
+- We fixed each pass mark before the run.
 - A negative result is a valid result.
 - The quantizer comparison has no pass mark. See the report.
 - Limits: 64 by 64 pixels, child X-rays from one source.

@@ -29,7 +29,8 @@ def test_every_line_has_at_most_20_words():
 
 
 def test_total_length_is_3_to_4_minutes():
-    seconds = nr.timings([nr.line_seconds(line) for line in LINES])[-1][1]
+    lay = nr.layout({s.name: [nr.line_seconds(x) for x in s.lines] for s in SCENES})
+    seconds = sum(t["duration"] for t in lay.values())
     assert 180 <= seconds <= 240, seconds
 
 
@@ -91,3 +92,12 @@ def test_every_scene_has_a_scene_class():
 
     assert list(build.SCENE_CLASS) == CONTENT_ORDER
     assert build.SCAFFOLD == CONTENT_ORDER[:4]
+
+
+def test_every_subtitle_line_fits_on_one_row():
+    import build
+    from PIL import ImageFont
+
+    font = ImageFont.truetype(build.FONT, build.FONT_SIZE)
+    values = {p: "NOT SUPPORTED" if p.endswith("verdict") else "0.000" for p in LISTED}
+    assert [x for x in LINES if len(build.wrap(nr.fill(x, values), font)) > 1] == []
