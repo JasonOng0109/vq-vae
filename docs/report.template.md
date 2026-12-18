@@ -162,12 +162,16 @@ H5 compares the re-encoding error of nudged images at the flip point with that o
 
 ### Wilcoxon p values
 
-The committed p values of the Wilcoxon test are wrong for small p. The test ran in float32, and p underflowed to 0. A fix is on the branch `fix/audit`. This report does not quote a p value before that fix is on `overnight`. The review found that this error does not change a verdict (`docs/review.md`).
+The first p values of the Wilcoxon test were wrong for small p. The test ran in float32, and p underflowed to 0. The fix runs the test in float64 (`docs/buglog.md`). The branch `fix/audit` replaced only the p values in the result files. It changed no other value.
+
+On real data, the AE gives these p values for `d_grad` against `d_rand`: {{exp.pneumonia.*.variants.AE.H1.d_grad.wilcoxon_vs_d_rand.p}}. For `d_centroid` against `d_rand` they are {{exp.pneumonia.*.variants.AE.H1.d_centroid.wilcoxon_vs_d_rand.p}}. Each value is below 0.01, as the float32 value 0 was. Thus no verdict changes. The basis strings in `results/verdicts.json` still show the old value 0.
+
+The p values of planted seed 0 `V1-requant` and of planted seeds 1 and 2 were not rerun. They were above 0 in float32, so they did not underflow to 0. Their precision is low near the float32 limit.
 
 ### Supplementary analysis (not pre-registered, descriptive, no verdict)
 
 <!-- supp:if-present -->
-This section is not pre-registered. It is descriptive and gives no verdict. The orchestrator added it after the review (`docs/review.md`). Its numbers come from `results/supp_*.json`. The text gives planted seed 0. The tables at the end of this section give each finished run. "(not run)" marks a run that did not finish.
+This section is not pre-registered. It is descriptive and gives no verdict. The orchestrator added it after the review (`docs/review.md`). Its numbers come from `results/supp_*.json`. The text gives planted seed 0. Not all supplementary runs finished in the time box. "(not run)" marks a value of a run that did not finish. The tables at the end of this section list each finished and each missing run.
 
 **Flip rate per true class, planted data, seed 0, `d_grad`.** Label 1 has the patch and label 0 has no patch.
 
@@ -178,11 +182,13 @@ This section is not pre-registered. It is descriptive and gives no verdict. The 
 | V3-post | {{supp.planted.0.variants.V3-post.flip_rate_by_class.d_grad.1}} | {{supp.planted.0.variants.V3-post.flip_rate_by_class.d_grad.0}} |
 | AE | {{supp.planted.0.variants.AE.flip_rate_by_class.d_grad.1}} | {{supp.planted.0.variants.AE.flip_rate_by_class.d_grad.0}} |
 
+For the AE, `d_rand` flips {{supp.planted.0.variants.AE.flip_rate_by_class.d_rand.0}} of the patch-absent images. This is the source of the high `d_rand` flip rate of the AE in H1 on planted seed 0.
+
 **V1 snap-back on a fine grid.** The fine grid has 201 equal steps from 0 to the step for L2 = 0.4. With `d_grad`, the fraction of identical consecutive `V1-requant` decodes is {{supp.planted.0.variants.V1-requant.V1_fine_grid.d_grad.to_L2_0.4.fraction_consecutive_identical}}. With `d_rand` it is {{supp.planted.0.variants.V1-requant.V1_fine_grid.d_rand.to_L2_0.4.fraction_consecutive_identical}}. From 0 to L2 = 6.4, with `d_grad`, it is {{supp.planted.0.variants.V1-requant.V1_fine_grid.d_grad.to_L2_6.4.fraction_consecutive_identical}}. A high fraction means that `V1-requant` snaps back at small nudges. The 21-step rule cannot see this.
 
-**H3 split by sign agreement, `d_centroid`.** The never-trained `f` gives the same decision for all images. Thus the sign of `d_centroid` differs from that of the trained `f` only for some images. For `V1-requant`, the median rho is {{supp.planted.0.variants.V1-requant.H3_split.d_centroid.same_sign}} with the same sign. It is {{supp.planted.0.variants.V1-requant.H3_split.d_centroid.different_sign}} with a different sign.
+**H3 split by sign agreement, `d_centroid`.** The never-trained `f` gives the same decision for all images. Thus the sign of `d_centroid` differs from that of the trained `f` only for some images. For `V3-post`, the median rho is {{supp.planted.0.variants.V3-post.H3_split.d_centroid.same_sign}} with the same sign. It is {{supp.planted.0.variants.V3-post.H3_split.d_centroid.different_sign}} with a different sign. For `V1-requant` the values are {{supp.planted.0.variants.V1-requant.H3_split.d_centroid.same_sign}} and {{supp.planted.0.variants.V1-requant.H3_split.d_centroid.different_sign}}.
 
-**Overshoot.** This part uses the target side only. For flipped patch-present images, the median `f` at L2 = 6.4 is {{supp.planted.0.variants.V3-post.H4_target_side.d_grad.f_at_6.4_flipped_median_by_class.1}} for `V3-post`. Each of these images flipped before L2 = 6.4. A median above 0.5 means that most of them turned back.
+**Overshoot.** This part uses the target side only. For flipped patch-present images, the median `f` at L2 = 6.4 is {{supp.planted.0.variants.V3-post.H4_target_side.d_grad.f_at_6.4_flipped_median_by_class.1}} for `V3-post`. Each of these images flipped before L2 = 6.4. A median above 0.5 means that most of them turned back. On the target side alone, the fraction of monotone `d_grad` paths is {{supp.planted.0.variants.V3-post.H4_target_side.d_grad.fraction_monotone}} for `V3-post`.
 
 {{include:tables:Supplementary analysis}}
 <!-- supp:else -->
