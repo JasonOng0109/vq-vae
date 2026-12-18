@@ -33,7 +33,7 @@ FINAL = HERE / "01-latent-nudges-explained.mp4"
 PREVIEW = BUILD / "preview.mp4"
 W, H = 1920, 1080
 SCENE_CLASS = {"question": "QuestionScene", "parts": "PartsScene", "toy": "ToyScene", "snap": "SnapScene",
-               "frames": "FramesScene", "planted": "PlantedScene", "sanity": "SanityScene", "verdict": "VerdictScene"}
+               "gates": "GatesScene", "frames": "FramesScene", "planted": "PlantedScene", "sanity": "SanityScene", "verdict": "VerdictScene"}
 SCAFFOLD = ["question", "parts", "toy", "snap"]
 
 FONT = "/System/Library/Fonts/Helvetica.ttc"
@@ -125,7 +125,8 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--voice", choices=["kokoro", "say", "none"], default="kokoro")
     ap.add_argument("--quality", choices=["low", "high"], default="low")
-    ap.add_argument("--all", action="store_true", help="all 8 scenes; needs build/values.json and build/inputs.json")
+    ap.add_argument("--all", action="store_true",
+                    help="all scenes; needs build/values.json (video/fill.py) and build/inputs.json")
     ap.add_argument("--out", type=Path)
     a = ap.parse_args()
 

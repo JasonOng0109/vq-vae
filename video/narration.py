@@ -69,7 +69,7 @@ def line_seconds(line: str, wps: float = WORDS_PER_SECOND) -> float:
     return max(word_count(line), 1) / wps
 
 
-def timings(durations: list[float], gap: float = 0.3, start: float = 0.0) -> list[tuple[float, float]]:
+def timings(durations: list[float], gap: float = 0.25, start: float = 0.0) -> list[tuple[float, float]]:
     """(start, end) of each line. Lines follow each other with `gap` seconds between."""
     out = []
     t = start
@@ -91,3 +91,30 @@ def layout(durations: dict[str, list[float]]) -> dict[str, dict]:
         out[name] = {"spans": spans, "duration": total, "offset": offset}
         offset += total
     return out
+
+
+# ---------- values shown on screen (not spoken); filled by video/fill.py ----------
+
+GATE_MODELS = [("vqvae", "VQ-VAE, real X-rays"), ("ae", "AE, real X-rays"),
+               ("vqvae_syn", "VQ-VAE, planted data"), ("ae_syn", "AE, planted data")]
+TABLE_ROWS = [("G1", "classifier"), ("G2", "fidelity"), ("G3", "codebook"), ("G4", "leakage"),
+              ("H1", "effect"), ("H2", "localisation"), ("H3", "sanity"), ("H4", "quantizer"),
+              ("H5", "plausibility")]
+TABLE_COLS = [("real", "real X-rays (headline)"), ("ae_real", "AE, real"), ("vq_planted", "VQ-VAE, planted")]
+SCREEN_KEYS = (["G1.auc"]
+               + [f"G2.{m}_{k}" for m, _ in GATE_MODELS for k in ("agreement", "result")]
+               + [f"{r}.{c}" for r, _ in TABLE_ROWS for c, _ in TABLE_COLS])
+
+_FRAME_LABELS = {("AE", "real"): "AE, real chest X-ray", ("AE", "planted"): "AE, planted data",
+                 ("VQ-VAE", "planted"): "VQ-VAE, planted data"}
+
+
+def frame_label(model: str, data: str) -> str:
+    """On-screen label of nudged frames. A VQ-VAE nudge on a real X-ray is refused: gate G2 failed."""
+    if (model, data) not in _FRAME_LABELS:
+        raise ValueError(f"no frames allowed for model={model!r}, data={data!r}")
+    return _FRAME_LABELS[(model, data)]
+
+
+def all_placeholders(scenes: list[Scene]) -> set[str]:
+    return {p for s in scenes for line in s.lines for p in placeholders_in(line)} | set(SCREEN_KEYS)

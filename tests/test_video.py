@@ -11,7 +11,7 @@ import narration as nr  # noqa: E402
 
 SCENES, LISTED = nr.load()
 LINES = [line for s in SCENES for line in s.lines]
-CONTENT_ORDER = ["question", "parts", "toy", "snap", "frames", "planted", "sanity", "verdict"]
+CONTENT_ORDER = ["question", "parts", "toy", "snap", "gates", "frames", "planted", "sanity", "verdict"]
 
 
 def test_scenes_in_guide_order():
@@ -36,7 +36,8 @@ def test_total_length_is_3_to_4_minutes():
 
 def test_placeholders_used_equal_placeholders_listed():
     used = {p for line in LINES for p in nr.placeholders_in(line)}
-    assert used == set(LISTED)
+    assert used <= set(LISTED)
+    assert set(LISTED) | set(nr.SCREEN_KEYS) == nr.all_placeholders(SCENES)
     assert len(LISTED) == len(set(LISTED))
 
 
@@ -46,7 +47,7 @@ def test_no_result_typed_by_hand():
 
 
 def test_fill_replaces_every_placeholder():
-    values = {p: "X" for p in LISTED}
+    values = {p: "X" for p in nr.all_placeholders(SCENES)}
     for line in LINES:
         assert "{{" not in nr.fill(line, values)
 
@@ -99,5 +100,80 @@ def test_every_subtitle_line_fits_on_one_row():
     from PIL import ImageFont
 
     font = ImageFont.truetype(build.FONT, build.FONT_SIZE)
-    values = {p: "NOT SUPPORTED" if p.endswith("verdict") else "0.000" for p in LISTED}
+    values = {p: "NOT SUPPORTED" if p.endswith("verdict") else "all three INCONCLUSIVE"
+              if p.endswith("headlines") else "gave mixed or no results"
+              if p.endswith("prediction") else "00.0 to 00.0 percent" for p in LISTED}
     assert [x for x in LINES if len(build.wrap(nr.fill(x, values), font)) > 1] == []
+
+
+# ---------- gates story and fill.py ----------
+
+import json  # noqa: E402
+
+import pytest  # noqa: E402
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def test_no_vqvae_frames_on_real_xrays():
+    with pytest.raises(ValueError):
+        nr.frame_label("VQ-VAE", "real")
+    assert nr.frame_label("AE", "real") == "AE, real chest X-ray"
+    assert nr.frame_label("VQ-VAE", "planted") == "VQ-VAE, planted data"
+
+
+def test_check_complete_fails_loudly():
+    import fill
+
+    with pytest.raises(KeyError, match="H9.x"):
+        fill.check_complete({"H1.a": "1"}, {"H1.a", "H9.x"})
+
+
+def _fake_results(tmp_path, n_images_arg=None):
+    """gates.json is the real file; verdicts and experiments are synthetic, with the keys of exp/hypotheses."""
+    (tmp_path / "gates.json").write_text((ROOT / "results" / "gates.json").read_text())
+    rows = [{"hypothesis": h, "dataset": ds, "variant": v, "direction": "d_grad", "seed": s, "verdict": "INCONCLUSIVE"}
+            for h in ("H1", "H2", "H3", "H5") for ds, v in (("pneumonia", "AE"), ("planted", "V3-post"))
+            for s in (0, 1, 2)]
+    ver = {"headline_V3-post_d_grad_pneumonia": {h: {"verdict": "INCONCLUSIVE"} for h in ("H1", "H3", "H5")},
+           "predictions": {"d_centroid_fails_H3": {"result": "mixed or untested"},
+                           "V1_piecewise_constant": {"result": "untested", "paths": [
+                               {"dataset": "planted", "seed": s, "direction": "d_grad", "distinct_images_median": 5.0}
+                               for s in (0, 1, 2)]}},
+           "verdicts": rows}
+    (tmp_path / "verdicts.json").write_text(json.dumps(ver))
+    s = {"value": 0.25, "ci": [0.2, 0.3], "n": 10}
+    hyp = {"H1": {d: {"flip_rate": s} for d in ("d_grad", "d_rand")},
+           "H2": {d: {"mass_fraction": s} for d in ("d_grad", "d_rand")},
+           "H3": {d: {"median_spearman": s} for d in ("d_grad", "d_rand")}}
+    for ds in ("pneumonia", "planted"):
+        for k in range(3):
+            res = {"meta": {"n_images_arg": n_images_arg},
+                   "variants": {"AE": hyp, "V3-post": hyp, "V1-requant": {"skipped": "G2"}}}
+            (tmp_path / f"exp_{ds}_seed{k}.json").write_text(json.dumps(res))
+    return tmp_path
+
+
+def test_fill_gives_a_value_for_every_placeholder(tmp_path):
+    import fill
+
+    values = fill.build(_fake_results(tmp_path))
+    assert nr.all_placeholders(SCENES) <= set(values)
+    assert values["H1.ae_flip_grad"] == "25.0 percent"
+    for line in LINES:
+        assert "{{" not in nr.fill(line, values)
+
+
+def test_fill_rejects_dev_subsets(tmp_path):
+    import fill
+
+    with pytest.raises(ValueError, match="dev subset"):
+        fill.build(_fake_results(tmp_path, n_images_arg=8))
+
+
+@given(st.lists(st.floats(min_value=0, max_value=1), min_size=1, max_size=3))
+def test_span_is_one_value_or_low_to_high(xs):
+    import fill
+
+    out = fill.span(xs, fill.num)
+    assert out == fill.num(min(xs)) or out == f"{fill.num(min(xs))} to {fill.num(max(xs))}"
