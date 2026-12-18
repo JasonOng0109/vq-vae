@@ -84,3 +84,10 @@ def test_subtitle_rows_fit_the_box():
         assert " ".join(rows) == " ".join(line.split())
         assert all(font.getlength(r) <= build.MAX_TEXT_W for r in rows)
         assert len(rows) <= 2
+
+
+def test_every_scene_has_a_scene_class():
+    import build
+
+    assert list(build.SCENE_CLASS) == CONTENT_ORDER
+    assert build.SCAFFOLD == CONTENT_ORDER[:4]

@@ -13,6 +13,7 @@ lines (video/build/timings.json, else 2.5 words per second).
 """
 
 import json
+import os
 import sys
 from pathlib import Path
 
@@ -31,7 +32,7 @@ config.pixel_width, config.pixel_height = 1920, 1080
 
 BUILD = Path(__file__).resolve().parent / "build"
 TIMINGS = BUILD / "timings.json"
-INPUTS = BUILD / "inputs.json"
+INPUTS = Path(os.environ.get("VQX_VIDEO_INPUTS", BUILD / "inputs.json"))
 
 BG = "#111418"
 FG = "#E8E8E8"
@@ -97,7 +98,7 @@ class NarratedScene(Scene):
         title = label(f"{info.number}. {self.key}", 30, DIM).to_corner(UP + LEFT, buff=0.4)
         source = label(f"Source: {info.source}", 20, GREY).next_to(title, DOWN, aligned_edge=LEFT, buff=0.12)
         if source.width > 9.0:
-            source.scale_to_fit_width(9.0)
+            source.scale_to_fit_width(9.0).next_to(title, DOWN, aligned_edge=LEFT, buff=0.12)
         self.add(title, source)
 
     def until(self, i: int):
@@ -399,7 +400,7 @@ class SnapScene(NarratedScene):
 # ---------- Scenes 5-8: result-dependent ----------
 #
 # INPUTS (video/build/inputs.json), written by the results task from figures/ and results/*.json:
-#   "frames":  {"frames": [png, ...], "diffs": [png, ...], "scores": [float, ...], "label": str,
+#   "frames":  {"frames": [png, ...], "diffs": [png, ...], "scores": [float, ...], "caption": str,
 #               "stats": [[name, value_str], ...]}          # one row per narration line 4-9
 #   "planted": {"normal": png, "planted": png, "mask": png, "diff": png, "stats": [[name, value_str], ...]}
 #   "sanity":  {"map_trained": png, "map_random": png, "stats": [[name, value_str], ...]}
@@ -417,16 +418,17 @@ def stat_rows(scene: NarratedScene, stats: list, first_line: int, y0: float = 1.
     for i, (name, value) in enumerate(stats):
         scene.until(min(first_line + i, len(scene.spans) - 1))
         colour = VERDICT_COLOUR.get(str(value).upper(), FG)
-        row = VGroup(label(name, 32, DIM), label(str(value), 36, colour)).arrange(RIGHT, buff=0.5)
-        row.move_to([0, y0 - 0.7 * i, 0])
+        y = y0 - 0.7 * i
+        row = VGroup(label(name, 32, DIM).move_to([-0.3, y, 0], aligned_edge=RIGHT),
+                     label(str(value), 36, colour).move_to([0.3, y, 0], aligned_edge=LEFT))
         scene.play(FadeIn(row, shift=0.2 * UP), run_time=0.5)
 
 
-def frames_scene(scene: NarratedScene, frames: list, diffs: list, scores: list, label_text: str, stats: list):
+def frames_scene(scene: NarratedScene, frames: list, diffs: list, scores: list, caption: str, stats: list):
     """Real x_lambda frames (left), difference maps (right), f score as a moving bar."""
     p = ValueTracker(scores[0])
     bar = score_bar(p, 3.0, "f(x_lambda)").move_to([5.3, 0.2, 0])
-    cap = label(label_text, 22, DIM).move_to([-1.0, -2.3, 0])
+    cap = label(caption, 22, DIM).move_to([-1.0, -2.3, 0])
     heads = VGroup(label("x_lambda", 26, DIM).move_to([-3.4, 2.4, 0]), label("|x_lambda - x0|", 26, DIM).move_to([1.4, 2.4, 0]))
     scene.until(0)
     cur = [image(frames[0], 4.0).move_to([-3.4, 0.2, 0]), image(diffs[0], 4.0).move_to([1.4, 0.2, 0])]
@@ -479,12 +481,12 @@ def sanity_scene(scene: NarratedScene, map_trained: str, map_random: str, stats:
 def verdict_scene(scene: NarratedScene, rows: list):
     """Verdict table. Failures have the same size and position as passes."""
     scene.until(0)
-    xs = [-5.6, -4.4, 1.4, 4.2]
+    xs = [-6.2, -5.2, 0.2, 2.6]
     lines = VGroup()
     for i, (rid, name, value, verdict) in enumerate(rows):
         y = 2.3 - 0.52 * i
-        cells = [label(rid, 26, DIM), label(name, 26), label(str(value), 26),
-                 label(verdict, 26, VERDICT_COLOUR.get(verdict.upper(), FG))]
+        cells = [label(rid, 24, DIM), label(name, 24), label(str(value), 24),
+                 label(verdict, 24, VERDICT_COLOUR.get(verdict.upper(), FG))]
         for c, x in zip(cells, xs):
             c.move_to([x, y, 0], aligned_edge=LEFT)
         lines.add(VGroup(*cells))
