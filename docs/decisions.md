@@ -3,3 +3,4 @@
 - 01:15 `docs/prereg.md` section 7 adds operational definitions (L2 grid, flip, primary variant V3-post + d_grad). They were written before any model code. No threshold changed.
 - 01:15 Integrated Gradients and vanilla gradient are written by hand in torch. No `captum` dependency.
 - 01:15 STATE.md and decisions.md updates by the orchestrator go through `chore/state` and a `--no-ff` merge.
+- 01:20 feat/models: planted patch is 6x6 at (row 24, col 40), +0.5, seed 1234 + split index; position chosen inside the left lung field before any training.
