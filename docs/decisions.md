@@ -1,0 +1,5 @@
+- 01:15 Start time T = 2026-12-19 01:08 +08. Experiments stop at 07:08 +08.
+- 01:15 Python pinned to 3.12 through uv (system python is 3.14; torch wheels are safer on 3.12).
+- 01:15 `docs/prereg.md` section 7 adds operational definitions (L2 grid, flip, primary variant V3-post + d_grad). They were written before any model code. No threshold changed.
+- 01:15 Integrated Gradients and vanilla gradient are written by hand in torch. No `captum` dependency.
+- 01:15 STATE.md and decisions.md updates by the orchestrator go through `chore/state` and a `--no-ff` merge.
