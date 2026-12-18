@@ -167,7 +167,7 @@
      },
      "wilcoxon_vs_d_rand": {
       "statistic": 33.0,
-      "p": 0.0
+      "p": 2.6077765502983866e-69
      }
     },
     "d_centroid": {
@@ -207,7 +207,7 @@
      },
      "wilcoxon_vs_d_rand": {
       "statistic": 8797.0,
-      "p": 0.0
+      "p": 1.714578445831316e-50
      }
     },
     "d_rand": {

@@ -163,7 +163,7 @@ def run_variant(vname, f, f_rand, model, x, y, xtr, ytr, seed, dataset, dev):
         if np.all(diff == 0):
             w = {"statistic": None, "p": 1.0, "note": "all paired differences are 0"}
         else:
-            res = wilcoxon(dp[d], dp["d_rand"], alternative="two-sided")
+            res = metrics.wilcoxon64(dp[d], dp["d_rand"])
             w = {"statistic": float(res.statistic), "p": float(res.pvalue)}
         out["H1"][d]["wilcoxon_vs_d_rand"] = w
     out["H1"]["d_rand"]["note"] = "d_rand: both signs; a flip with either sign counts; delta-p is the larger of the two signs."
@@ -326,7 +326,8 @@ def main():
     res["meta"]["seconds_total"] = round(time.time() - t_start, 1)
     path = Path(a.out) if a.out else ROOT / f"results/exp_{a.dataset}_seed{a.seed}.json"
     path.write_text(json.dumps(res, indent=1))
-    (ROOT / "results/data.json").write_text(json.dumps({"git": git_hash(), "class_balance": data_balance()}, indent=1))
+    if not a.n_images:  # full run only
+        (ROOT / "results/data.json").write_text(json.dumps({"git": git_hash(), "class_balance": data_balance()}, indent=1))
     print("wrote", path, res["meta"]["seconds_total"], "s")
 
 

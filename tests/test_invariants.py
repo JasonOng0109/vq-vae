@@ -236,15 +236,18 @@ def test_h3_d_rand_direction_does_not_depend_on_f():
     assert torch.allclose(u1["d_centroid"].abs(), u2["d_centroid"].abs())
 
 
-@pytest.mark.xfail(strict=True, reason="BROKEN: run_experiments passes float32 delta-p to scipy.stats.wilcoxon; "
-                                       "a p below ~1e-45 underflows to 0.0 (H1 AE real data: true p about 5e-74)")
-def test_wilcoxon_p_is_not_rounded_to_zero():
-    from scipy.stats import wilcoxon
-
-    rng = np.random.default_rng(0)
-    a = rng.normal(0.25, 0.1, 442).astype(np.float32)  # same dtype as dp[d] in run_experiments.py
-    b = (a - np.abs(rng.normal(0.15, 0.05, 442))).astype(np.float32)
-    assert wilcoxon(a, b).pvalue > 0
+@settings(max_examples=20, deadline=None)
+@given(st.integers(300, 600), st.integers(0, 10_000))
+def test_wilcoxon_p_is_not_rounded_to_zero(n, seed):
+    # Bug (docs/buglog.md 03:10): float32 delta-p made scipy return a float32 p that underflowed to 0.0.
+    rng = np.random.default_rng(seed)
+    a = rng.normal(0.25, 0.1, n).astype(np.float32)  # same dtype as dp[d] in run_experiments.py
+    b = (a - np.abs(rng.normal(0.15, 0.05, n))).astype(np.float32)
+    rx = _rx()
+    assert rx.metrics.wilcoxon64 is metrics.wilcoxon64
+    p = metrics.wilcoxon64(a, b).pvalue
+    assert p > 0 and np.asarray(p).dtype == np.float64
+    assert "metrics.wilcoxon64(dp[d]" in (ROOT / "scripts/run_experiments.py").read_text()
 
 
 def test_monotone_rejects_u_shaped_path_and_accepts_flat_steps():

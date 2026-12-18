@@ -1,24 +1,19 @@
 # STATE
 start_time: 2026-12-19 01:08 +08 (T). Hard stop for experiments: 07:08 +08 (T+6h00).
-updated: 02:41
-phase: 4 (review) + D1 speed task in parallel
+updated: 03:45
+phase: 5 (report + video) while fix/audit finishes the supplement
 
 ## Done (all merged into overnight and pushed)
-- Phase 0: prereg (3bc37eb), uv project.
-- Phase 1: docs/sources.md.
-- Phase 2: models, 3 seeds, results/gates.json (db89fb8). G2 FAILS for real-data vqvae in all 3 seeds. Other gates pass.
-- Phase 3: H1-H5 (8a451ad). results/exp_*.json, results/verdicts.json, docs/tables.md, figures/. Real data: AE only. Planted: V1, V2, V3, AE. Headline (V3-post + d_grad, real) INCONCLUSIVE. H2 NOT SUPPORTED for all. H3 SUPPORTED for d_grad, d_centroid fails as predicted. All ran on CPU.
-- Video: video/ scaffold + gate scene + fill.py (bddca0c). Kokoro TTS works on CPU.
+- Phases 0-3 (see git log). G2 FAILS for real-data vqvae, 3 of 3 seeds. Headline INCONCLUSIVE. H2 NOT SUPPORTED everywhere.
+- Phase 4: docs/review.md, docs/invariants.md, tests/test_invariants.py. No blocker, 3 majors (reading of results). Decisions at 02:5x in docs/decisions.md.
+- D1: chore/100x merged (6f70934). Real factor 2.02x on CPU, max result difference 0 (docs/bench.md). reproduce.sh was only partly run (2 of 6 jobs, equal).
 
-## Incident
-`isolation: worktree` does not work. Every brief gives an explicit `git worktree add` under ~/projects/vq-vae-worktrees/. Shared checkout stays on overnight, merges only. Orchestrator state commits: worktree `orch` (branch chore/state).
-
-## In progress (started 02:41)
-- skeptic-audit, branch test/audit, worktree test-audit: docs/review.md, docs/invariants.md, tests/test_invariants.py (40 min box).
-- builder-speed, branch chore/100x, worktree chore-100x: D1, scripts/bench_eval.py, docs/bench.md (75 min box).
+## In progress
+- builder-fix, branch fix/audit, worktree fix-audit: Wilcoxon float64 fix, results/supp_*.json (not pre-registered), supplementary tables + figures. Box extended to 04:25. Must merge origin/overnight before its final report.
+- scout-report, branch docs/report, worktree docs-report: docs/report.template.md, scripts/make_report.py, docs/report.md (70 min from 03:45). Waits for my message "fix/audit is merged" for the supplementary section and p values.
+- builder-video, branch video/final, worktree video-scaffold: final mp4 with Kokoro voice (hard stop 05:10). Waits for the same message for the snap-back scene (fallback at 04:40).
 
 ## Next
-1. Skeptic report: check docs/review.md. For each blocker or major in product code: builder fix on fix/<topic> with buglog line + property test, rerun affected results, rerun make_verdicts/make_tables/make_figures. Then merge test/audit.
-2. Phase 5 (after fixes): scout writes docs/report.md (branch docs/report) from docs/tables.md + docs/sources.md + docs/review.md; builder-video (branch video/final) exports frames, runs video/fill.py, renders video/01-latent-nudges-explained.mp4 with Kokoro voice.
-3. Merge chore/100x only if bench check passes (results equal within 1e-5).
-4. Phase 6 at or before 07:08: D2 (chore/halve) if time, skeptic D3 count, MORNING_BRIEF.md, git worktree prune, `gh pr create` overnight -> main.
+1. builder-fix reports -> check that only p values changed in results/exp_*.json, pytest, merge fix/audit, then SendMessage scout-report and builder-video: "fix/audit is merged".
+2. Merge docs/report and video/final after checks (read report.md; view video frames).
+3. Phase 6 (start by 06:00 at the latest; experiments must stop at 07:08): D2 chore/halve only if time; MORNING_BRIEF.md (guide section 9); `git worktree prune`; list worktrees; disk use (du -sh ~/projects/vq-vae-artifacts); `gh pr create --base main --head overnight`.

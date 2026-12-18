@@ -1,7 +1,7 @@
 """Statistics and verdict rules (docs/prereg.md sections 5 and 7)."""
 import numpy as np
 import torch
-from scipy.stats import rankdata
+from scipy.stats import rankdata, wilcoxon
 
 N_BOOT = 2000
 BOOT_SEED = 0
@@ -19,6 +19,11 @@ def summary(v, stat=np.mean) -> dict:
     boots = stat(v[_boot_idx(len(v))], axis=1)
     return {"value": float(stat(v)), "ci": [float(np.percentile(boots, 2.5)), float(np.percentile(boots, 97.5))],
             "n": int(len(v))}
+
+
+def wilcoxon64(a, b):
+    """Paired two-sided Wilcoxon test in float64. float32 input made scipy return a float32 p that underflows to 0."""
+    return wilcoxon(np.asarray(a, dtype=np.float64), np.asarray(b, dtype=np.float64), alternative="two-sided")
 
 
 def ratio_of_medians(num, den) -> dict:
