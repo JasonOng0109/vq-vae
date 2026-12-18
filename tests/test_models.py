@@ -94,3 +94,38 @@ def test_save_and_load_roundtrip(tmp_path, monkeypatch):
         for (k, v), (_, w) in zip(m.state_dict().items(), g.state_dict().items()):
             assert torch.equal(v, w), (name, k)
     assert models.load_meta("f", 0)["splits"] == ["train", "val"]
+
+
+def _gates():
+    import importlib.util
+    from pathlib import Path
+
+    p = Path(__file__).resolve().parents[1] / "scripts" / "check_gates.py"
+    spec = importlib.util.spec_from_file_location("check_gates", p)
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+def test_perplexity_bounds():
+    g = _gates()
+    assert abs(g.perplexity(torch.arange(256)) - 256) < 1e-9
+    assert abs(g.perplexity(torch.zeros(100, dtype=torch.long)) - 1) < 1e-9
+
+
+def test_training_code_has_no_test_split_literal():
+    assert _gates().static_split_check()["pass"]
+
+
+@settings(max_examples=200, deadline=None)
+@given(st.lists(st.tuples(st.sampled_from([0.9, 0.99, 1.0]), st.floats(0.0, 5.0)), min_size=1, max_size=30))
+def test_classifier_selection_breaks_auc_ties_by_val_loss(history):
+    # buglog 1: ties in val AUC used to keep the first epoch, whatever its val loss
+    from vqx.train import better
+
+    best = None
+    for i, (auc, loss) in enumerate(history):
+        if better((auc, loss), best):
+            best, chosen = (auc, loss), i
+    key = [(a, -l) for a, l in history]
+    assert key[chosen] == max(key)

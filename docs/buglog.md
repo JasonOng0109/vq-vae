@@ -1,0 +1,1 @@
+- 01:36 feat/models: f selection used max val AUC with the first epoch on ties; f_syn reached val AUC 1.0 at epoch 3 and kept that epoch, whose decisions at 0.5 put all planted test images in one class (test acc 0.50). Fix: ties broken by min val BCE (`vqx.train.better`). Test: `test_classifier_selection_breaks_auc_ties_by_val_loss`.
