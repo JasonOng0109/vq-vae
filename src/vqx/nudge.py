@@ -134,6 +134,73 @@ def find_steps(render, z0, u, levels=LEVELS, grid=GRID, iters=ITERS):
 
 
 @torch.no_grad()
+def search(render, z0, u, levels=LEVELS, grid=GRID, iters=ITERS, block=4):
+    """Fast form of find_steps with the same result. Returns (t, l2, x) at the found steps:
+    t (n, L), l2 (n, L), images (n, L, C, H, W).
+
+    The result is bit-identical to find_steps + render_at when `render` gives the same bits
+    for an image whatever the batch around it (true for these models on CPU; see
+    tests/test_fast_search.py). Savings, all exact:
+    - the grid stops for an image once one grid step reaches the highest level;
+    - per bisection step, levels of one image that share a midpoint share one render;
+    - a level that no grid step reaches (lo = hi = grid max) is not rendered again;
+    - the images at the found steps are kept, so the caller need not render them again.
+    """
+    dev = z0.device
+    n, lv, g = len(z0), torch.tensor(levels, device=dev), grid.to(dev)
+    nl, ng = len(lv), len(g)
+    x0 = batched(render, z0)
+
+    def render_pts(idx, t):  # one point per entry: image idx at step t -> images, l2
+        xs = []
+        for i in range(0, len(idx), BS):
+            j, tj = idx[i:i + BS], t[i:i + BS]
+            xs.append(render(z0[j] + tj[:, None, None, None] * u[j]))
+        x = torch.cat(xs)
+        return x, (x - x0[idx]).flatten(1).norm(dim=1)
+
+    first = torch.full((n, nl), -1, dtype=torch.long, device=dev)
+    hi_x = torch.empty(n, nl, *x0.shape[1:], device=dev, dtype=x0.dtype)
+    hi_l2 = torch.empty(n, nl, device=dev, dtype=x0.dtype)
+    active = torch.arange(n, device=dev)
+    for j0 in range(0, ng, block):
+        if not len(active):
+            break
+        js = torch.arange(j0, min(j0 + block, ng), device=dev)
+        x, l2 = render_pts(active.repeat_interleave(len(js)), g[js].repeat(len(active)))
+        x, l2 = x.view(len(active), len(js), *x.shape[1:]), l2.view(len(active), len(js))
+        for c, j in enumerate(js.tolist()):
+            new = (l2[:, c, None] >= lv) & (first[active] < 0)
+            if j == ng - 1:  # unreached levels keep t = grid max and its image
+                new = first[active] < 0
+            a, lvl = new.nonzero(as_tuple=True)
+            first[active[a], lvl] = j
+            hi_x[active[a], lvl] = x[a, c]
+            hi_l2[active[a], lvl] = l2[a, c]
+        active = active[(first[active] < 0).any(1)]
+    # `first` is ng - 1 also for unreached levels; tell them apart by l2 < level at grid max
+    has = hi_l2 >= lv
+    hi = g[first]
+    lo = torch.where(first > 0, g[(first - 1).clamp(min=0)], torch.zeros_like(hi))
+    lo = torch.where(has, lo, g[-1])
+    for _ in range(iters):
+        mid = (lo + hi) / 2
+        ii, ll = has.nonzero(as_tuple=True)
+        m = mid[ii, ll]
+        key = (ii.long() << 32) | m.contiguous().view(torch.int32).long()
+        uk, inv = torch.unique(key, return_inverse=True)
+        ut = (uk & 0xFFFFFFFF).to(torch.int32).view(torch.float32)
+        x, l2 = render_pts(uk >> 32, ut)
+        l2e = l2[inv]
+        ok = l2e >= lv[ll]
+        hi[ii[ok], ll[ok]] = m[ok]
+        hi_x[ii[ok], ll[ok]] = x[inv[ok]]
+        hi_l2[ii[ok], ll[ok]] = l2e[ok]
+        lo[ii[~ok], ll[~ok]] = m[~ok]
+    return hi, hi_l2, hi_x
+
+
+@torch.no_grad()
 def render_at(render, z0, u, t):
     """Images at steps t (n, k) along u: (n, k, 1, H, W)."""
     if len(z0) > CHUNK:
