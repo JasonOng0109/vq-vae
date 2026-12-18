@@ -789,14 +789,15 @@ Pixel attributions of f on x (234 images). IG completeness: mean absolute error 
 
 Source: `results/supp_<data>_seed<k>.json` from `scripts/run_supplement.py`. This section was added after the Phase 4 review (`docs/review.md`). It has no threshold and no verdict. It does not change any pre-registered result above.
 
-### planted, seed 0 (git d0392649, device cpu, 1260.3 s)
-
-- V1-requant: MISSING, the run did not finish in the time box
+### planted, seed 0 (git d0392649, device cpu, 1939.4 s)
 
 **S1. H1 flip rate per true class** (same flip rule as H1; 95% bootstrap interval; n images).
 
 | variant | direction | label 0 (patch absent) | label 1 (patch present) | all (check) |
 |---|---|---|---|---|
+| V1-requant | d_grad | 0.009 [0.000, 0.026] (n 117) | 1.000 [1.000, 1.000] (n 117) | 0.504 |
+| V1-requant | d_centroid | 1.000 [1.000, 1.000] (n 117) | 1.000 [1.000, 1.000] (n 117) | 1.000 |
+| V1-requant | d_rand | 0.000 [0.000, 0.000] (n 117) | 0.051 [0.017, 0.094] (n 117) | 0.026 |
 | V2-bypass | d_grad | 0.427 [0.333, 0.521] (n 117) | 1.000 [1.000, 1.000] (n 116) | 0.712 |
 | V2-bypass | d_centroid | 1.000 [1.000, 1.000] (n 117) | 1.000 [1.000, 1.000] (n 116) | 1.000 |
 | V2-bypass | d_rand | 0.026 [0.000, 0.060] (n 117) | 0.069 [0.026, 0.112] (n 116) | 0.047 |
@@ -807,10 +808,24 @@ Source: `results/supp_<data>_seed<k>.json` from `scripts/run_supplement.py`. Thi
 | AE | d_centroid | 1.000 [1.000, 1.000] (n 117) | 1.000 [1.000, 1.000] (n 117) | 1.000 |
 | AE | d_rand | 0.581 [0.496, 0.667] (n 117) | 0.009 [0.000, 0.026] (n 117) | 0.295 |
 
+**S2. V1 on a fine grid** (201 equal steps from 0 to the step that gives L2 = 0.4 or 6.4 for the V2 render, target side; consecutive V1 decodes).
+
+| direction | range | images | consecutive identical (mean) | first change step (median) | no change | distinct images (median) |
+|---|---|---|---|---|---|---|
+| d_grad | 0 to L2 0.4 | 234 | 0.889 [0.882, 0.896] | 7.000 | 0 | 22.000 |
+| d_grad | 0 to L2 6.4 | 234 | 0.148 [0.139, 0.157] | 1.000 | 0 | 175.000 |
+| d_centroid | 0 to L2 0.4 | 234 | 0.904 [0.900, 0.907] | 8.000 | 0 | 19.000 |
+| d_centroid | 0 to L2 6.4 | 234 | 0.113 [0.106, 0.121] | 1.000 | 0 | 180.000 |
+| d_rand | 0 to L2 0.4 | 234 | 0.740 [0.735, 0.744] | 3.000 | 0 | 53.000 |
+| d_rand | 0 to L2 6.4 | 234 | 0.033 [0.031, 0.035] | 1.000 | 0 | 195.000 |
+
 **S3. H3 split by sign agreement** (median Spearman at L2 = 3.2; same sign = the target side under the trained f equals the target side under the never-trained f).
 
 | variant | direction | same sign | different sign | all (check) |
 |---|---|---|---|---|
+| V1-requant | d_grad | 0.106 [0.094, 0.126] (n 117) | 0.031 [0.015, 0.052] (n 117) | 0.074 |
+| V1-requant | d_centroid | 1.000 [1.000, 1.000] (n 117) | 0.158 [0.145, 0.170] (n 117) | 0.686 |
+| V1-requant | d_rand | 1.000 [1.000, 1.000] (n 117) | 1.000 [1.000, 1.000] (n 117) | 1.000 |
 | V2-bypass | d_grad | 0.166 [0.142, 0.200] (n 117) | 0.074 [0.055, 0.103] (n 116) | 0.126 |
 | V2-bypass | d_centroid | 1.000 [1.000, 1.000] (n 117) | 0.839 [0.836, 0.842] (n 116) | 1.000 |
 | V2-bypass | d_rand | 1.000 [1.000, 1.000] (n 117) | 1.000 [1.000, 1.000] (n 116) | 1.000 |
@@ -821,12 +836,15 @@ Source: `results/supp_<data>_seed<k>.json` from `scripts/run_supplement.py`. Thi
 | AE | d_centroid | 1.000 [1.000, 1.000] (n 117) | 0.859 [0.857, 0.861] (n 117) | 0.947 |
 | AE | d_rand | 1.000 [1.000, 1.000] (n 117) | 1.000 [1.000, 1.000] (n 117) | 1.000 |
 
-Never-trained f, probability range over the test images (x_0): V2-bypass [0.4969, 0.4982]; V3-post [0.4969, 0.4982]; AE [0.4969, 0.4982].
+Never-trained f, probability range over the test images (x_0): V1-requant [0.4969, 0.4982]; V2-bypass [0.4969, 0.4982]; V3-post [0.4969, 0.4982]; AE [0.4969, 0.4982].
 
 **S4. H4 on the target side only** (21 equal steps from 0 to the step for L2 = 6.4) and the median f at L2 = 6.4 for images that flipped on the target side.
 
 | variant | direction | paths | fraction monotone | mean abs Spearman | f at 6.4, flipped (median) | same, label 0 (patch absent) | same, label 1 (patch present) |
 |---|---|---|---|---|---|---|---|
+| V1-requant | d_grad | 234 | 0.051 | 0.665 | 0.005 | 0.998 (n 1) | 0.005 (n 117) |
+| V1-requant | d_centroid | 234 | 0.000 | 0.234 | 0.924 | 0.995 (n 117) | 0.002 (n 117) |
+| V1-requant | d_rand | 234 | 0.000 | 0.760 | 0.131 | - (n 0) | 0.131 (n 4) |
 | V2-bypass | d_grad | 233 | 0.502 | 0.734 | 0.779 | 0.963 (n 50) | 0.667 (n 116) |
 | V2-bypass | d_centroid | 233 | 0.000 | 0.244 | 0.994 | 0.999 (n 117) | 0.026 (n 116) |
 | V2-bypass | d_rand | 233 | 0.240 | 0.908 | 0.387 | 0.998 (n 1) | 0.365 (n 4) |

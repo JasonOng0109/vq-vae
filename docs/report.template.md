@@ -166,7 +166,7 @@ The first p values of the Wilcoxon test were wrong for small p. The test ran in 
 
 On real data, the AE gives these p values for `d_grad` against `d_rand`: {{exp.pneumonia.*.variants.AE.H1.d_grad.wilcoxon_vs_d_rand.p}}. For `d_centroid` against `d_rand` they are {{exp.pneumonia.*.variants.AE.H1.d_centroid.wilcoxon_vs_d_rand.p}}. Each value is below 0.01, as the float32 value 0 was. Thus no verdict changes. The basis strings in `results/verdicts.json` still show the old value 0.
 
-The p values of planted seed 0 `V1-requant` and of planted seeds 1 and 2 were not rerun. They were above 0 in float32, so they did not underflow to 0. Their precision is low near the float32 limit.
+The p values of planted seeds 1 and 2 were not rerun. They were above 0 in float32, so they did not underflow to 0. Their precision is low near the float32 limit.
 
 ### Supplementary analysis (not pre-registered, descriptive, no verdict)
 
@@ -204,7 +204,7 @@ Not finished. The supplementary runs (`results/supp_*.json`) were not on `origin
 
 **H3 for `d_centroid` and `d_rand` holds by construction.** These two directions do not use `f`. Only the sign of `d_centroid` uses the decision of `f`. The never-trained `f` gives about the same probability for every image, so its decision is always the same. Thus both models use the same direction for `d_rand`, and for `d_centroid` on images that both models call negative. A high rho for these directions is an identity, not a measurement. Thus the prediction "`d_centroid` fails H3" held because of the design. The recorded result is: {{verdicts.predictions.d_centroid_fails_H3.result}}.
 
-**The `V1-requant` prediction and the 21-step rule.** The pre-registered rule was: the prediction holds if the median number of distinct images on a 21-step H4 path is below 21. The median was {{verdicts.predictions.V1_piecewise_constant.paths.0.distinct_images_median}} for each seed and direction. Thus the recorded result is "{{verdicts.predictions.V1_piecewise_constant.result}}". The review checked a subset of planted seed 0 images on a fine grid (`docs/review.md`). That check indicates that `V1-requant` snaps back at small nudges. The 21 steps over the full range are larger than the snap-back. The recorded result stays. The rule was too coarse.
+**The `V1-requant` prediction and the 21-step rule.** The pre-registered rule was: the prediction holds if the median number of distinct images on a 21-step H4 path is below 21. The median was {{verdicts.predictions.V1_piecewise_constant.paths.0.distinct_images_median}} for each seed and direction. Thus the recorded result is "{{verdicts.predictions.V1_piecewise_constant.result}}". The review checked a subset of planted seed 0 images on a fine grid (`docs/review.md`). That check indicates that `V1-requant` snaps back at small nudges.<!-- if:supp.planted.0.variants.V1-requant.V1_fine_grid --> The supplementary analysis measured the same effect on all {{supp.planted.0.variants.V1-requant.V1_fine_grid.d_grad.to_L2_0.4.n_images}} planted seed 0 images (Results).<!-- else --><!-- end --> The 21 steps over the full range are larger than the snap-back. The recorded result stays. The rule was too coarse.
 
 **Invariants.** `docs/invariants.md` lists the checked invariants. Examples: `lambda` = 0 returns `x_0` exactly, the quantizer always gives a codebook row, and the difference maps use `x_0`. Also, no test image is in a training set, and `f` does not change during an explanation. A full rerun of real-data seed 0 gave the same results.
 
