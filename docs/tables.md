@@ -258,7 +258,7 @@ All verdicts, one column per seed (the basis of each verdict is in `results/verd
 | V1-requant | d_centroid | 1.000 [1.000, 1.000] | 0.987 [0.976, 0.994] | 4.06e-40 |
 | V1-requant | d_rand | 0.026 [0.009, 0.047] | 0.031 [0.016, 0.049] | - |
 | V2-bypass | d_grad | 0.712 [0.652, 0.773] | 0.454 [0.406, 0.500] | 3.12e-31 |
-| V2-bypass | d_centroid | 1.000 [1.000, 1.000] | 0.964 [0.951, 0.975] | 7.1e-40 |
+| V2-bypass | d_centroid | 1.000 [1.000, 1.000] | 0.964 [0.951, 0.975] | 7.10e-40 |
 | V2-bypass | d_rand | 0.047 [0.021, 0.077] | 0.090 [0.069, 0.112] | - |
 | V3-post | d_grad | 0.671 [0.607, 0.731] | 0.412 [0.368, 0.456] | 1.61e-27 |
 | V3-post | d_centroid | 1.000 [1.000, 1.000] | 0.963 [0.948, 0.975] | 1.18e-39 |
@@ -389,9 +389,9 @@ Pixel attributions of f on x (234 images). IG completeness: mean absolute error 
 | V2-bypass | d_centroid | 1.000 [1.000, 1.000] | 0.887 [0.858, 0.912] | 7.92e-40 |
 | V2-bypass | d_rand | 0.081 [0.047, 0.115] | 0.113 [0.088, 0.139] | - |
 | V3-post | d_grad | 0.620 [0.556, 0.679] | 0.292 [0.244, 0.339] | 8.27e-11 |
-| V3-post | d_centroid | 1.000 [1.000, 1.000] | 0.879 [0.850, 0.905] | 1.6e-39 |
+| V3-post | d_centroid | 1.000 [1.000, 1.000] | 0.879 [0.850, 0.905] | 1.60e-39 |
 | V3-post | d_rand | 0.085 [0.051, 0.124] | 0.113 [0.088, 0.139] | - |
-| AE | d_grad | 0.996 [0.987, 1.000] | 0.494 [0.431, 0.554] | 5.7e-30 |
+| AE | d_grad | 0.996 [0.987, 1.000] | 0.494 [0.431, 0.554] | 5.70e-30 |
 | AE | d_centroid | 1.000 [1.000, 1.000] | 0.885 [0.859, 0.909] | 3.86e-40 |
 | AE | d_rand | 0.321 [0.261, 0.380] | 0.309 [0.262, 0.354] | - |
 
@@ -639,8 +639,8 @@ Pixel attributions of f on x (234 images). IG completeness: mean absolute error 
 
 | variant | direction | flip rate | delta-p at 6.4 | Wilcoxon p |
 |---|---|---|---|---|
-| AE | d_grad | 0.627 [0.581, 0.672] | 0.244 [0.212, 0.278] | 0 |
-| AE | d_centroid | 0.143 [0.111, 0.176] | 0.149 [0.124, 0.176] | 0 |
+| AE | d_grad | 0.627 [0.581, 0.672] | 0.244 [0.212, 0.278] | 2.61e-69 |
+| AE | d_centroid | 0.143 [0.111, 0.176] | 0.149 [0.124, 0.176] | 1.71e-50 |
 | AE | d_rand | 0.118 [0.088, 0.149] | 0.098 [0.073, 0.125] | - |
 
 **H1 flip-rate curve** (cumulative flip rate at each L2 level).
@@ -693,8 +693,8 @@ Pixel attributions of f on x (234 images). IG completeness: mean absolute error 
 
 | variant | direction | flip rate | delta-p at 6.4 | Wilcoxon p |
 |---|---|---|---|---|
-| AE | d_grad | 0.948 [0.928, 0.966] | 0.845 [0.819, 0.870] | 0 |
-| AE | d_centroid | 0.265 [0.225, 0.305] | 0.277 [0.245, 0.310] | 9.81e-43 |
+| AE | d_grad | 0.948 [0.928, 0.966] | 0.845 [0.819, 0.870] | 8.34e-76 |
+| AE | d_centroid | 0.265 [0.225, 0.305] | 0.277 [0.245, 0.310] | 9.82e-43 |
 | AE | d_rand | 0.217 [0.181, 0.255] | 0.198 [0.164, 0.232] | - |
 
 **H1 flip-rate curve** (cumulative flip rate at each L2 level).
@@ -747,7 +747,7 @@ Pixel attributions of f on x (234 images). IG completeness: mean absolute error 
 
 | variant | direction | flip rate | delta-p at 6.4 | Wilcoxon p |
 |---|---|---|---|---|
-| AE | d_grad | 0.697 [0.658, 0.737] | 0.323 [0.290, 0.358] | 0 |
+| AE | d_grad | 0.697 [0.658, 0.737] | 0.323 [0.290, 0.358] | 2.16e-80 |
 | AE | d_centroid | 0.210 [0.174, 0.247] | 0.216 [0.190, 0.242] | 1.47e-33 |
 | AE | d_rand | 0.191 [0.156, 0.226] | 0.159 [0.129, 0.190] | - |
 
@@ -784,3 +784,156 @@ Pixel attributions of f on x (234 images). IG completeness: mean absolute error 
 | AE | d_grad | 0.449 [0.425, 0.469] | 336 | 0.335 | 0.746 |
 | AE | d_centroid | 0.499 [0.468, 0.539] | 101 | 0.373 | 0.746 |
 | AE | d_rand | 0.963 [0.843, 1.060] | 92 | 0.719 | 0.746 |
+
+## Supplementary analysis (not pre-registered, descriptive, no verdict)
+
+Source: `results/supp_<data>_seed<k>.json` from `scripts/run_supplement.py`. This section was added after the Phase 4 review (`docs/review.md`). It has no threshold and no verdict. It does not change any pre-registered result above.
+
+### planted, seed 0 (git d0392649, device cpu, 1260.3 s)
+
+- V1-requant: MISSING, the run did not finish in the time box
+
+**S1. H1 flip rate per true class** (same flip rule as H1; 95% bootstrap interval; n images).
+
+| variant | direction | label 0 (patch absent) | label 1 (patch present) | all (check) |
+|---|---|---|---|---|
+| V2-bypass | d_grad | 0.427 [0.333, 0.521] (n 117) | 1.000 [1.000, 1.000] (n 116) | 0.712 |
+| V2-bypass | d_centroid | 1.000 [1.000, 1.000] (n 117) | 1.000 [1.000, 1.000] (n 116) | 1.000 |
+| V2-bypass | d_rand | 0.026 [0.000, 0.060] (n 117) | 0.069 [0.026, 0.112] (n 116) | 0.047 |
+| V3-post | d_grad | 0.342 [0.256, 0.427] (n 117) | 1.000 [1.000, 1.000] (n 117) | 0.671 |
+| V3-post | d_centroid | 1.000 [1.000, 1.000] (n 117) | 1.000 [1.000, 1.000] (n 117) | 1.000 |
+| V3-post | d_rand | 0.026 [0.000, 0.060] (n 117) | 0.137 [0.077, 0.205] (n 117) | 0.081 |
+| AE | d_grad | 0.974 [0.949, 1.000] (n 117) | 1.000 [1.000, 1.000] (n 117) | 0.987 |
+| AE | d_centroid | 1.000 [1.000, 1.000] (n 117) | 1.000 [1.000, 1.000] (n 117) | 1.000 |
+| AE | d_rand | 0.581 [0.496, 0.667] (n 117) | 0.009 [0.000, 0.026] (n 117) | 0.295 |
+
+**S3. H3 split by sign agreement** (median Spearman at L2 = 3.2; same sign = the target side under the trained f equals the target side under the never-trained f).
+
+| variant | direction | same sign | different sign | all (check) |
+|---|---|---|---|---|
+| V2-bypass | d_grad | 0.166 [0.142, 0.200] (n 117) | 0.074 [0.055, 0.103] (n 116) | 0.126 |
+| V2-bypass | d_centroid | 1.000 [1.000, 1.000] (n 117) | 0.839 [0.836, 0.842] (n 116) | 1.000 |
+| V2-bypass | d_rand | 1.000 [1.000, 1.000] (n 117) | 1.000 [1.000, 1.000] (n 116) | 1.000 |
+| V3-post | d_grad | 0.153 [0.131, 0.188] (n 117) | 0.066 [0.052, 0.097] (n 117) | 0.118 |
+| V3-post | d_centroid | 1.000 [1.000, 1.000] (n 117) | 0.839 [0.837, 0.841] (n 117) | 0.935 |
+| V3-post | d_rand | 1.000 [1.000, 1.000] (n 117) | 1.000 [1.000, 1.000] (n 117) | 1.000 |
+| AE | d_grad | 0.119 [0.106, 0.137] (n 117) | 0.111 [0.097, 0.124] (n 117) | 0.117 |
+| AE | d_centroid | 1.000 [1.000, 1.000] (n 117) | 0.859 [0.857, 0.861] (n 117) | 0.947 |
+| AE | d_rand | 1.000 [1.000, 1.000] (n 117) | 1.000 [1.000, 1.000] (n 117) | 1.000 |
+
+Never-trained f, probability range over the test images (x_0): V2-bypass [0.4969, 0.4982]; V3-post [0.4969, 0.4982]; AE [0.4969, 0.4982].
+
+**S4. H4 on the target side only** (21 equal steps from 0 to the step for L2 = 6.4) and the median f at L2 = 6.4 for images that flipped on the target side.
+
+| variant | direction | paths | fraction monotone | mean abs Spearman | f at 6.4, flipped (median) | same, label 0 (patch absent) | same, label 1 (patch present) |
+|---|---|---|---|---|---|---|---|
+| V2-bypass | d_grad | 233 | 0.502 | 0.734 | 0.779 | 0.963 (n 50) | 0.667 (n 116) |
+| V2-bypass | d_centroid | 233 | 0.000 | 0.244 | 0.994 | 0.999 (n 117) | 0.026 (n 116) |
+| V2-bypass | d_rand | 233 | 0.240 | 0.908 | 0.387 | 0.998 (n 1) | 0.365 (n 4) |
+| V3-post | d_grad | 234 | 0.496 | 0.746 | 0.681 | 0.935 (n 40) | 0.587 (n 117) |
+| V3-post | d_centroid | 234 | 0.000 | 0.242 | 0.973 | 0.999 (n 117) | 0.022 (n 117) |
+| V3-post | d_rand | 234 | 0.226 | 0.898 | 0.366 | 0.992 (n 1) | 0.361 (n 7) |
+| AE | d_grad | 234 | 0.496 | 0.813 | 0.997 | 0.999 (n 114) | 0.993 (n 117) |
+| AE | d_centroid | 234 | 0.000 | 0.492 | 0.997 | 1.000 (n 117) | 0.284 (n 117) |
+| AE | d_rand | 234 | 0.197 | 0.737 | 0.712 | 0.712 (n 57) | - (n 0) |
+
+### pneumonia, seed 0 (git 6f02826b, device cpu, 3881.0 s)
+
+- V1-requant: skipped, gate G2 failed
+- V2-bypass: skipped, gate G2 failed
+- V3-post: skipped, gate G2 failed
+
+**S1. H1 flip rate per true class** (same flip rule as H1; 95% bootstrap interval; n images).
+
+| variant | direction | label 0 | label 1 | all (check) |
+|---|---|---|---|---|
+| AE | d_grad | 1.000 [1.000, 1.000] (n 52) | 0.577 [0.528, 0.623] (n 390) | 0.627 |
+| AE | d_centroid | 1.000 [1.000, 1.000] (n 52) | 0.028 [0.013, 0.046] (n 390) | 0.143 |
+| AE | d_rand | 1.000 [1.000, 1.000] (n 52) | 0.000 [0.000, 0.000] (n 390) | 0.118 |
+
+**S3. H3 split by sign agreement** (median Spearman at L2 = 3.2; same sign = the target side under the trained f equals the target side under the never-trained f).
+
+| variant | direction | same sign | different sign | all (check) |
+|---|---|---|---|---|
+| AE | d_grad | 0.233 [0.208, 0.279] (n 52) | 0.123 [0.118, 0.131] (n 390) | 0.131 |
+| AE | d_centroid | 1.000 [1.000, 1.000] (n 52) | 0.994 [0.993, 0.994] (n 390) | 0.994 |
+| AE | d_rand | 1.000 [1.000, 1.000] (n 52) | 1.000 [1.000, 1.000] (n 390) | 1.000 |
+
+Never-trained f, probability range over the test images (x_0): AE [0.4958, 0.4982].
+
+**S4. H4 on the target side only** (21 equal steps from 0 to the step for L2 = 6.4) and the median f at L2 = 6.4 for images that flipped on the target side.
+
+| variant | direction | paths | fraction monotone | mean abs Spearman | f at 6.4, flipped (median) | same, label 0 | same, label 1 |
+|---|---|---|---|---|---|---|---|
+| AE | d_grad | 442 | 0.113 | 0.438 | 0.973 | 1.000 (n 52) | 0.933 (n 225) |
+| AE | d_centroid | 442 | 0.991 | 1.000 | 0.991 | 0.995 (n 52) | 0.263 (n 11) |
+| AE | d_rand | 442 | 0.781 | 0.966 | 1.000 | 1.000 (n 52) | - (n 0) |
+
+### pneumonia, seed 1 (git 6f02826b, device cpu, 4122.4 s)
+
+- V1-requant: skipped, gate G2 failed
+- V2-bypass: skipped, gate G2 failed
+- V3-post: skipped, gate G2 failed
+
+**S1. H1 flip rate per true class** (same flip rule as H1; 95% bootstrap interval; n images).
+
+| variant | direction | label 0 | label 1 | all (check) |
+|---|---|---|---|---|
+| AE | d_grad | 1.000 [1.000, 1.000] (n 108) | 0.933 [0.908, 0.956] (n 390) | 0.948 |
+| AE | d_centroid | 0.935 [0.889, 0.981] (n 108) | 0.079 [0.054, 0.105] (n 390) | 0.265 |
+| AE | d_rand | 1.000 [1.000, 1.000] (n 108) | 0.000 [0.000, 0.000] (n 390) | 0.217 |
+
+**S3. H3 split by sign agreement** (median Spearman at L2 = 3.2; same sign = the target side under the trained f equals the target side under the never-trained f).
+
+| variant | direction | same sign | different sign | all (check) |
+|---|---|---|---|---|
+| AE | d_grad | 0.173 [0.154, 0.187] (n 108) | 0.113 [0.107, 0.119] (n 389) | 0.124 |
+| AE | d_centroid | 1.000 [1.000, 1.000] (n 108) | 0.993 [0.993, 0.994] (n 390) | 0.994 |
+| AE | d_rand | 1.000 [1.000, 1.000] (n 108) | 1.000 [1.000, 1.000] (n 389) | 1.000 |
+
+Never-trained f, probability range over the test images (x_0): AE [0.4958, 0.4982].
+
+**S4. H4 on the target side only** (21 equal steps from 0 to the step for L2 = 6.4) and the median f at L2 = 6.4 for images that flipped on the target side.
+
+| variant | direction | paths | fraction monotone | mean abs Spearman | f at 6.4, flipped (median) | same, label 0 | same, label 1 |
+|---|---|---|---|---|---|---|---|
+| AE | d_grad | 497 | 0.157 | 0.421 | 0.020 | 1.000 (n 108) | 0.002 (n 364) |
+| AE | d_centroid | 498 | 0.944 | 0.996 | 0.995 | 0.998 (n 101) | 0.203 (n 31) |
+| AE | d_rand | 497 | 0.477 | 0.903 | 1.000 | 1.000 (n 108) | - (n 0) |
+
+### pneumonia, seed 2 (git 6f02826b, device cpu, 4078.8 s)
+
+- V1-requant: skipped, gate G2 failed
+- V2-bypass: skipped, gate G2 failed
+- V3-post: skipped, gate G2 failed
+
+**S1. H1 flip rate per true class** (same flip rule as H1; 95% bootstrap interval; n images).
+
+| variant | direction | label 0 | label 1 | all (check) |
+|---|---|---|---|---|
+| AE | d_grad | 1.000 [1.000, 1.000] (n 92) | 0.626 [0.577, 0.672] (n 390) | 0.697 |
+| AE | d_centroid | 0.902 [0.837, 0.957] (n 92) | 0.046 [0.026, 0.069] (n 390) | 0.210 |
+| AE | d_rand | 1.000 [1.000, 1.000] (n 92) | 0.000 [0.000, 0.000] (n 390) | 0.191 |
+
+**S3. H3 split by sign agreement** (median Spearman at L2 = 3.2; same sign = the target side under the trained f equals the target side under the never-trained f).
+
+| variant | direction | same sign | different sign | all (check) |
+|---|---|---|---|---|
+| AE | d_grad | 0.199 [0.173, 0.239] (n 92) | 0.115 [0.110, 0.124] (n 390) | 0.128 |
+| AE | d_centroid | 1.000 [1.000, 1.000] (n 92) | 0.996 [0.996, 0.996] (n 390) | 0.996 |
+| AE | d_rand | 1.000 [1.000, 1.000] (n 92) | 1.000 [1.000, 1.000] (n 390) | 1.000 |
+
+Never-trained f, probability range over the test images (x_0): AE [0.4958, 0.4982].
+
+**S4. H4 on the target side only** (21 equal steps from 0 to the step for L2 = 6.4) and the median f at L2 = 6.4 for images that flipped on the target side.
+
+| variant | direction | paths | fraction monotone | mean abs Spearman | f at 6.4, flipped (median) | same, label 0 | same, label 1 |
+|---|---|---|---|---|---|---|---|
+| AE | d_grad | 482 | 0.077 | 0.441 | 0.953 | 1.000 (n 92) | 0.863 (n 244) |
+| AE | d_centroid | 482 | 0.981 | 1.000 | 0.952 | 0.972 (n 83) | 0.337 (n 18) |
+| AE | d_rand | 482 | 0.477 | 0.940 | 1.000 | 1.000 (n 92) | - (n 0) |
+
+### Missing supplementary runs
+
+- planted, seed 1: MISSING, the run did not finish in the time box
+- planted, seed 2: MISSING, the run did not finish in the time box
