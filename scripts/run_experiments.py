@@ -283,7 +283,8 @@ def main():
     res["meta"]["seconds_total"] = round(time.time() - t_start, 1)
     path = Path(a.out) if a.out else ROOT / f"results/exp_{a.dataset}_seed{a.seed}.json"
     path.write_text(json.dumps(res, indent=1))
-    (ROOT / "results/data.json").write_text(json.dumps({"git": git_hash(), "class_balance": data_balance()}, indent=1))
+    if not a.n_images:  # full run only
+        (ROOT / "results/data.json").write_text(json.dumps({"git": git_hash(), "class_balance": data_balance()}, indent=1))
     print("wrote", path, res["meta"]["seconds_total"], "s")
 
 
