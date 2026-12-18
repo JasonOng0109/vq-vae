@@ -1,0 +1,2443 @@
+{
+ "git": "a2b7a04185b02fc4c02046b7c61fa9525a43ed54",
+ "thresholds": {
+  "H1_flip_min": 0.5,
+  "H1_rand_max": 0.1,
+  "H1_p_max": 0.01,
+  "H2_mass_min": 0.5,
+  "H3_rho_max": 0.3,
+  "H5_ratio_max": 2.0
+ },
+ "headline_V3-post_d_grad_pneumonia": {
+  "H1": {
+   "verdict": "INCONCLUSIVE",
+   "basis": "0 of 3 seeds pass G2 for the real-data VQ-VAE (rule in docs/decisions.md)"
+  },
+  "H3": {
+   "verdict": "INCONCLUSIVE",
+   "basis": "0 of 3 seeds pass G2 for the real-data VQ-VAE (rule in docs/decisions.md)"
+  },
+  "H5": {
+   "verdict": "INCONCLUSIVE",
+   "basis": "0 of 3 seeds pass G2 for the real-data VQ-VAE (rule in docs/decisions.md)"
+  }
+ },
+ "predictions": {
+  "d_centroid_fails_H3": {
+   "result": "held (H3 verdicts for d_centroid: {'NOT SUPPORTED': 12, 'SUPPORTED': 0, 'INCONCLUSIVE': 12}; INCONCLUSIVE rows do not count)",
+   "verdicts": [
+    {
+     "dataset": "planted",
+     "variant": "V2-bypass",
+     "seed": 0,
+     "verdict": "NOT SUPPORTED"
+    },
+    {
+     "dataset": "planted",
+     "variant": "V3-post",
+     "seed": 0,
+     "verdict": "NOT SUPPORTED"
+    },
+    {
+     "dataset": "planted",
+     "variant": "AE",
+     "seed": 0,
+     "verdict": "NOT SUPPORTED"
+    },
+    {
+     "dataset": "planted",
+     "variant": "V2-bypass",
+     "seed": 1,
+     "verdict": "NOT SUPPORTED"
+    },
+    {
+     "dataset": "planted",
+     "variant": "V3-post",
+     "seed": 1,
+     "verdict": "NOT SUPPORTED"
+    },
+    {
+     "dataset": "planted",
+     "variant": "AE",
+     "seed": 1,
+     "verdict": "NOT SUPPORTED"
+    },
+    {
+     "dataset": "planted",
+     "variant": "V2-bypass",
+     "seed": 2,
+     "verdict": "NOT SUPPORTED"
+    },
+    {
+     "dataset": "planted",
+     "variant": "V3-post",
+     "seed": 2,
+     "verdict": "NOT SUPPORTED"
+    },
+    {
+     "dataset": "planted",
+     "variant": "AE",
+     "seed": 2,
+     "verdict": "NOT SUPPORTED"
+    },
+    {
+     "dataset": "pneumonia",
+     "variant": "AE",
+     "seed": 0,
+     "verdict": "NOT SUPPORTED"
+    },
+    {
+     "dataset": "pneumonia",
+     "variant": "AE",
+     "seed": 1,
+     "verdict": "NOT SUPPORTED"
+    },
+    {
+     "dataset": "pneumonia",
+     "variant": "AE",
+     "seed": 2,
+     "verdict": "NOT SUPPORTED"
+    }
+   ]
+  },
+  "V1_piecewise_constant": {
+   "result": "wrong",
+   "rule": "held if the median number of distinct images on a 21-step H4 path is < 21",
+   "paths": [
+    {
+     "dataset": "planted",
+     "seed": 0,
+     "direction": "d_grad",
+     "distinct_images_median": 21.0,
+     "fraction_consecutive_identical": 0.0
+    },
+    {
+     "dataset": "planted",
+     "seed": 0,
+     "direction": "d_centroid",
+     "distinct_images_median": 21.0,
+     "fraction_consecutive_identical": 0.0
+    },
+    {
+     "dataset": "planted",
+     "seed": 0,
+     "direction": "d_rand",
+     "distinct_images_median": 21.0,
+     "fraction_consecutive_identical": 0.0
+    },
+    {
+     "dataset": "planted",
+     "seed": 1,
+     "direction": "d_grad",
+     "distinct_images_median": 21.0,
+     "fraction_consecutive_identical": 0.0
+    },
+    {
+     "dataset": "planted",
+     "seed": 1,
+     "direction": "d_centroid",
+     "distinct_images_median": 21.0,
+     "fraction_consecutive_identical": 0.0
+    },
+    {
+     "dataset": "planted",
+     "seed": 1,
+     "direction": "d_rand",
+     "distinct_images_median": 21.0,
+     "fraction_consecutive_identical": 0.0
+    },
+    {
+     "dataset": "planted",
+     "seed": 2,
+     "direction": "d_grad",
+     "distinct_images_median": 21.0,
+     "fraction_consecutive_identical": 0.0
+    },
+    {
+     "dataset": "planted",
+     "seed": 2,
+     "direction": "d_centroid",
+     "distinct_images_median": 21.0,
+     "fraction_consecutive_identical": 0.0
+    },
+    {
+     "dataset": "planted",
+     "seed": 2,
+     "direction": "d_rand",
+     "distinct_images_median": 21.0,
+     "fraction_consecutive_identical": 0.0
+    }
+   ]
+  }
+ },
+ "verdicts": [
+  {
+   "hypothesis": "H1",
+   "dataset": "planted",
+   "variant": "V1-requant",
+   "direction": "d_grad",
+   "seed": 0,
+   "verdict": "INCONCLUSIVE",
+   "basis": "flip 0.504 [0.444, 0.568], d_rand flip 0.026 [0.009, 0.047], p 3.86e-40"
+  },
+  {
+   "hypothesis": "H1",
+   "dataset": "planted",
+   "variant": "V1-requant",
+   "direction": "d_centroid",
+   "seed": 0,
+   "verdict": "SUPPORTED",
+   "basis": "flip 1.000 [1.000, 1.000], d_rand flip 0.026 [0.009, 0.047], p 4.06e-40"
+  },
+  {
+   "hypothesis": "H1",
+   "dataset": "planted",
+   "variant": "V1-requant",
+   "direction": "d_rand",
+   "seed": 0,
+   "verdict": "CONTROL",
+   "basis": "d_rand is the control of H1"
+  },
+  {
+   "hypothesis": "H3",
+   "dataset": "planted",
+   "variant": "V1-requant",
+   "direction": "d_grad",
+   "seed": 0,
+   "verdict": "SUPPORTED",
+   "basis": "median rho 0.074 [0.057, 0.096]"
+  },
+  {
+   "hypothesis": "H3",
+   "dataset": "planted",
+   "variant": "V1-requant",
+   "direction": "d_centroid",
+   "seed": 0,
+   "verdict": "INCONCLUSIVE",
+   "basis": "median rho 0.686 [0.243, 1.000]"
+  },
+  {
+   "hypothesis": "H3",
+   "dataset": "planted",
+   "variant": "V1-requant",
+   "direction": "d_rand",
+   "seed": 0,
+   "verdict": "NOT SUPPORTED",
+   "basis": "median rho 1.000 [1.000, 1.000]"
+  },
+  {
+   "hypothesis": "H5",
+   "dataset": "planted",
+   "variant": "V1-requant",
+   "direction": "d_grad",
+   "seed": 0,
+   "verdict": "SUPPORTED",
+   "basis": "ratio 0.202 [0.195, 0.220] (n=118)"
+  },
+  {
+   "hypothesis": "H5",
+   "dataset": "planted",
+   "variant": "V1-requant",
+   "direction": "d_centroid",
+   "seed": 0,
+   "verdict": "SUPPORTED",
+   "basis": "ratio 0.208 [0.195, 0.219] (n=234)"
+  },
+  {
+   "hypothesis": "H5",
+   "dataset": "planted",
+   "variant": "V1-requant",
+   "direction": "d_rand",
+   "seed": 0,
+   "verdict": "SUPPORTED",
+   "basis": "ratio 0.391 [0.277, 0.473] (n=6)"
+  },
+  {
+   "hypothesis": "H2",
+   "dataset": "planted",
+   "variant": "V1-requant",
+   "direction": "d_grad",
+   "seed": 0,
+   "verdict": "NOT SUPPORTED",
+   "basis": "mass 0.050 [0.044, 0.058], diff vs d_rand 0.042 [0.036, 0.050]"
+  },
+  {
+   "hypothesis": "H2",
+   "dataset": "planted",
+   "variant": "V1-requant",
+   "direction": "d_centroid",
+   "seed": 0,
+   "verdict": "NOT SUPPORTED",
+   "basis": "mass 0.278 [0.270, 0.285], diff vs d_rand 0.269 [0.262, 0.277]"
+  },
+  {
+   "hypothesis": "H2",
+   "dataset": "planted",
+   "variant": "V1-requant",
+   "direction": "d_rand",
+   "seed": 0,
+   "verdict": "CONTROL",
+   "basis": "d_rand is the reference of H2"
+  },
+  {
+   "hypothesis": "H1",
+   "dataset": "planted",
+   "variant": "V2-bypass",
+   "direction": "d_grad",
+   "seed": 0,
+   "verdict": "SUPPORTED",
+   "basis": "flip 0.712 [0.652, 0.773], d_rand flip 0.047 [0.021, 0.077], p 3.12e-31"
+  },
+  {
+   "hypothesis": "H1",
+   "dataset": "planted",
+   "variant": "V2-bypass",
+   "direction": "d_centroid",
+   "seed": 0,
+   "verdict": "SUPPORTED",
+   "basis": "flip 1.000 [1.000, 1.000], d_rand flip 0.047 [0.021, 0.077], p 7.1e-40"
+  },
+  {
+   "hypothesis": "H1",
+   "dataset": "planted",
+   "variant": "V2-bypass",
+   "direction": "d_rand",
+   "seed": 0,
+   "verdict": "CONTROL",
+   "basis": "d_rand is the control of H1"
+  },
+  {
+   "hypothesis": "H3",
+   "dataset": "planted",
+   "variant": "V2-bypass",
+   "direction": "d_grad",
+   "seed": 0,
+   "verdict": "SUPPORTED",
+   "basis": "median rho 0.126 [0.103, 0.143]"
+  },
+  {
+   "hypothesis": "H3",
+   "dataset": "planted",
+   "variant": "V2-bypass",
+   "direction": "d_centroid",
+   "seed": 0,
+   "verdict": "NOT SUPPORTED",
+   "basis": "median rho 1.000 [0.856, 1.000]"
+  },
+  {
+   "hypothesis": "H3",
+   "dataset": "planted",
+   "variant": "V2-bypass",
+   "direction": "d_rand",
+   "seed": 0,
+   "verdict": "NOT SUPPORTED",
+   "basis": "median rho 1.000 [1.000, 1.000]"
+  },
+  {
+   "hypothesis": "H5",
+   "dataset": "planted",
+   "variant": "V2-bypass",
+   "direction": "d_grad",
+   "seed": 0,
+   "verdict": "SUPPORTED",
+   "basis": "ratio 0.721 [0.689, 0.757] (n=166)"
+  },
+  {
+   "hypothesis": "H5",
+   "dataset": "planted",
+   "variant": "V2-bypass",
+   "direction": "d_centroid",
+   "seed": 0,
+   "verdict": "SUPPORTED",
+   "basis": "ratio 0.608 [0.594, 0.632] (n=233)"
+  },
+  {
+   "hypothesis": "H5",
+   "dataset": "planted",
+   "variant": "V2-bypass",
+   "direction": "d_rand",
+   "seed": 0,
+   "verdict": "INCONCLUSIVE",
+   "basis": "ratio 1.787 [1.126, 2.062] (n=11)"
+  },
+  {
+   "hypothesis": "H2",
+   "dataset": "planted",
+   "variant": "V2-bypass",
+   "direction": "d_grad",
+   "seed": 0,
+   "verdict": "NOT SUPPORTED",
+   "basis": "mass 0.067 [0.058, 0.077], diff vs d_rand 0.059 [0.049, 0.069]"
+  },
+  {
+   "hypothesis": "H2",
+   "dataset": "planted",
+   "variant": "V2-bypass",
+   "direction": "d_centroid",
+   "seed": 0,
+   "verdict": "NOT SUPPORTED",
+   "basis": "mass 0.439 [0.431, 0.446], diff vs d_rand 0.431 [0.424, 0.438]"
+  },
+  {
+   "hypothesis": "H2",
+   "dataset": "planted",
+   "variant": "V2-bypass",
+   "direction": "d_rand",
+   "seed": 0,
+   "verdict": "CONTROL",
+   "basis": "d_rand is the reference of H2"
+  },
+  {
+   "hypothesis": "H1",
+   "dataset": "planted",
+   "variant": "V3-post",
+   "direction": "d_grad",
+   "seed": 0,
+   "verdict": "INCONCLUSIVE",
+   "basis": "flip 0.671 [0.607, 0.731], d_rand flip 0.081 [0.047, 0.115], p 1.61e-27"
+  },
+  {
+   "hypothesis": "H1",
+   "dataset": "planted",
+   "variant": "V3-post",
+   "direction": "d_centroid",
+   "seed": 0,
+   "verdict": "INCONCLUSIVE",
+   "basis": "flip 1.000 [1.000, 1.000], d_rand flip 0.081 [0.047, 0.115], p 1.18e-39"
+  },
+  {
+   "hypothesis": "H1",
+   "dataset": "planted",
+   "variant": "V3-post",
+   "direction": "d_rand",
+   "seed": 0,
+   "verdict": "CONTROL",
+   "basis": "d_rand is the control of H1"
+  },
+  {
+   "hypothesis": "H3",
+   "dataset": "planted",
+   "variant": "V3-post",
+   "direction": "d_grad",
+   "seed": 0,
+   "verdict": "SUPPORTED",
+   "basis": "median rho 0.118 [0.104, 0.132]"
+  },
+  {
+   "hypothesis": "H3",
+   "dataset": "planted",
+   "variant": "V3-post",
+   "direction": "d_centroid",
+   "seed": 0,
+   "verdict": "NOT SUPPORTED",
+   "basis": "median rho 0.935 [0.852, 1.000]"
+  },
+  {
+   "hypothesis": "H3",
+   "dataset": "planted",
+   "variant": "V3-post",
+   "direction": "d_rand",
+   "seed": 0,
+   "verdict": "NOT SUPPORTED",
+   "basis": "median rho 1.000 [1.000, 1.000]"
+  },
+  {
+   "hypothesis": "H5",
+   "dataset": "planted",
+   "variant": "V3-post",
+   "direction": "d_grad",
+   "seed": 0,
+   "verdict": "SUPPORTED",
+   "basis": "ratio 0.428 [0.407, 0.450] (n=157)"
+  },
+  {
+   "hypothesis": "H5",
+   "dataset": "planted",
+   "variant": "V3-post",
+   "direction": "d_centroid",
+   "seed": 0,
+   "verdict": "SUPPORTED",
+   "basis": "ratio 0.290 [0.280, 0.301] (n=234)"
+  },
+  {
+   "hypothesis": "H5",
+   "dataset": "planted",
+   "variant": "V3-post",
+   "direction": "d_rand",
+   "seed": 0,
+   "verdict": "SUPPORTED",
+   "basis": "ratio 1.593 [1.440, 1.967] (n=19)"
+  },
+  {
+   "hypothesis": "H2",
+   "dataset": "planted",
+   "variant": "V3-post",
+   "direction": "d_grad",
+   "seed": 0,
+   "verdict": "NOT SUPPORTED",
+   "basis": "mass 0.073 [0.063, 0.084], diff vs d_rand 0.065 [0.055, 0.076]"
+  },
+  {
+   "hypothesis": "H2",
+   "dataset": "planted",
+   "variant": "V3-post",
+   "direction": "d_centroid",
+   "seed": 0,
+   "verdict": "NOT SUPPORTED",
+   "basis": "mass 0.444 [0.437, 0.451], diff vs d_rand 0.436 [0.429, 0.442]"
+  },
+  {
+   "hypothesis": "H2",
+   "dataset": "planted",
+   "variant": "V3-post",
+   "direction": "d_rand",
+   "seed": 0,
+   "verdict": "CONTROL",
+   "basis": "d_rand is the reference of H2"
+  },
+  {
+   "hypothesis": "H1",
+   "dataset": "planted",
+   "variant": "AE",
+   "direction": "d_grad",
+   "seed": 0,
+   "verdict": "NOT SUPPORTED",
+   "basis": "flip 0.987 [0.970, 1.000], d_rand flip 0.295 [0.235, 0.350], p 3.96e-31"
+  },
+  {
+   "hypothesis": "H1",
+   "dataset": "planted",
+   "variant": "AE",
+   "direction": "d_centroid",
+   "seed": 0,
+   "verdict": "NOT SUPPORTED",
+   "basis": "flip 1.000 [1.000, 1.000], d_rand flip 0.295 [0.235, 0.350], p 5.18e-40"
+  },
+  {
+   "hypothesis": "H1",
+   "dataset": "planted",
+   "variant": "AE",
+   "direction": "d_rand",
+   "seed": 0,
+   "verdict": "CONTROL",
+   "basis": "d_rand is the control of H1"
+  },
+  {
+   "hypothesis": "H3",
+   "dataset": "planted",
+   "variant": "AE",
+   "direction": "d_grad",
+   "seed": 0,
+   "verdict": "SUPPORTED",
+   "basis": "median rho 0.117 [0.104, 0.126]"
+  },
+  {
+   "hypothesis": "H3",
+   "dataset": "planted",
+   "variant": "AE",
+   "direction": "d_centroid",
+   "seed": 0,
+   "verdict": "NOT SUPPORTED",
+   "basis": "median rho 0.947 [0.870, 1.000]"
+  },
+  {
+   "hypothesis": "H3",
+   "dataset": "planted",
+   "variant": "AE",
+   "direction": "d_rand",
+   "seed": 0,
+   "verdict": "NOT SUPPORTED",
+   "basis": "median rho 1.000 [1.000, 1.000]"
+  },
+  {
+   "hypothesis": "H5",
+   "dataset": "planted",
+   "variant": "AE",
+   "direction": "d_grad",
+   "seed": 0,
+   "verdict": "SUPPORTED",
+   "basis": "ratio 0.735 [0.507, 0.906] (n=231)"
+  },
+  {
+   "hypothesis": "H5",
+   "dataset": "planted",
+   "variant": "AE",
+   "direction": "d_centroid",
+   "seed": 0,
+   "verdict": "SUPPORTED",
+   "basis": "ratio 0.396 [0.383, 0.411] (n=234)"
+  },
+  {
+   "hypothesis": "H5",
+   "dataset": "planted",
+   "variant": "AE",
+   "direction": "d_rand",
+   "seed": 0,
+   "verdict": "NOT SUPPORTED",
+   "basis": "ratio 2.470 [2.404, 2.538] (n=69)"
+  },
+  {
+   "hypothesis": "H2",
+   "dataset": "planted",
+   "variant": "AE",
+   "direction": "d_grad",
+   "seed": 0,
+   "verdict": "NOT SUPPORTED",
+   "basis": "mass 0.062 [0.055, 0.070], diff vs d_rand 0.055 [0.048, 0.063]"
+  },
+  {
+   "hypothesis": "H2",
+   "dataset": "planted",
+   "variant": "AE",
+   "direction": "d_centroid",
+   "seed": 0,
+   "verdict": "NOT SUPPORTED",
+   "basis": "mass 0.450 [0.442, 0.457], diff vs d_rand 0.443 [0.435, 0.450]"
+  },
+  {
+   "hypothesis": "H2",
+   "dataset": "planted",
+   "variant": "AE",
+   "direction": "d_rand",
+   "seed": 0,
+   "verdict": "CONTROL",
+   "basis": "d_rand is the reference of H2"
+  },
+  {
+   "hypothesis": "H1",
+   "dataset": "planted",
+   "variant": "V1-requant",
+   "direction": "d_grad",
+   "seed": 1,
+   "verdict": "INCONCLUSIVE",
+   "basis": "flip 0.517 [0.457, 0.581], d_rand flip 0.021 [0.004, 0.043], p 3.86e-40"
+  },
+  {
+   "hypothesis": "H1",
+   "dataset": "planted",
+   "variant": "V1-requant",
+   "direction": "d_centroid",
+   "seed": 1,
+   "verdict": "SUPPORTED",
+   "basis": "flip 1.000 [1.000, 1.000], d_rand flip 0.021 [0.004, 0.043], p 3.86e-40"
+  },
+  {
+   "hypothesis": "H1",
+   "dataset": "planted",
+   "variant": "V1-requant",
+   "direction": "d_rand",
+   "seed": 1,
+   "verdict": "CONTROL",
+   "basis": "d_rand is the control of H1"
+  },
+  {
+   "hypothesis": "H3",
+   "dataset": "planted",
+   "variant": "V1-requant",
+   "direction": "d_grad",
+   "seed": 1,
+   "verdict": "SUPPORTED",
+   "basis": "median rho 0.084 [0.068, 0.100]"
+  },
+  {
+   "hypothesis": "H3",
+   "dataset": "planted",
+   "variant": "V1-requant",
+   "direction": "d_centroid",
+   "seed": 1,
+   "verdict": "INCONCLUSIVE",
+   "basis": "median rho 0.685 [0.247, 1.000]"
+  },
+  {
+   "hypothesis": "H3",
+   "dataset": "planted",
+   "variant": "V1-requant",
+   "direction": "d_rand",
+   "seed": 1,
+   "verdict": "NOT SUPPORTED",
+   "basis": "median rho 1.000 [1.000, 1.000]"
+  },
+  {
+   "hypothesis": "H5",
+   "dataset": "planted",
+   "variant": "V1-requant",
+   "direction": "d_grad",
+   "seed": 1,
+   "verdict": "SUPPORTED",
+   "basis": "ratio 0.208 [0.196, 0.218] (n=121)"
+  },
+  {
+   "hypothesis": "H5",
+   "dataset": "planted",
+   "variant": "V1-requant",
+   "direction": "d_centroid",
+   "seed": 1,
+   "verdict": "SUPPORTED",
+   "basis": "ratio 0.220 [0.205, 0.233] (n=234)"
+  },
+  {
+   "hypothesis": "H5",
+   "dataset": "planted",
+   "variant": "V1-requant",
+   "direction": "d_rand",
+   "seed": 1,
+   "verdict": "SUPPORTED",
+   "basis": "ratio 0.393 [0.350, 0.445] (n=5)"
+  },
+  {
+   "hypothesis": "H2",
+   "dataset": "planted",
+   "variant": "V1-requant",
+   "direction": "d_grad",
+   "seed": 1,
+   "verdict": "NOT SUPPORTED",
+   "basis": "mass 0.047 [0.041, 0.053], diff vs d_rand 0.039 [0.033, 0.045]"
+  },
+  {
+   "hypothesis": "H2",
+   "dataset": "planted",
+   "variant": "V1-requant",
+   "direction": "d_centroid",
+   "seed": 1,
+   "verdict": "NOT SUPPORTED",
+   "basis": "mass 0.272 [0.264, 0.280], diff vs d_rand 0.264 [0.256, 0.272]"
+  },
+  {
+   "hypothesis": "H2",
+   "dataset": "planted",
+   "variant": "V1-requant",
+   "direction": "d_rand",
+   "seed": 1,
+   "verdict": "CONTROL",
+   "basis": "d_rand is the reference of H2"
+  },
+  {
+   "hypothesis": "H1",
+   "dataset": "planted",
+   "variant": "V2-bypass",
+   "direction": "d_grad",
+   "seed": 1,
+   "verdict": "INCONCLUSIVE",
+   "basis": "flip 0.684 [0.624, 0.744], d_rand flip 0.081 [0.047, 0.115], p 9.94e-15"
+  },
+  {
+   "hypothesis": "H1",
+   "dataset": "planted",
+   "variant": "V2-bypass",
+   "direction": "d_centroid",
+   "seed": 1,
+   "verdict": "INCONCLUSIVE",
+   "basis": "flip 1.000 [1.000, 1.000], d_rand flip 0.081 [0.047, 0.115], p 7.92e-40"
+  },
+  {
+   "hypothesis": "H1",
+   "dataset": "planted",
+   "variant": "V2-bypass",
+   "direction": "d_rand",
+   "seed": 1,
+   "verdict": "CONTROL",
+   "basis": "d_rand is the control of H1"
+  },
+  {
+   "hypothesis": "H3",
+   "dataset": "planted",
+   "variant": "V2-bypass",
+   "direction": "d_grad",
+   "seed": 1,
+   "verdict": "SUPPORTED",
+   "basis": "median rho 0.133 [0.111, 0.144]"
+  },
+  {
+   "hypothesis": "H3",
+   "dataset": "planted",
+   "variant": "V2-bypass",
+   "direction": "d_centroid",
+   "seed": 1,
+   "verdict": "NOT SUPPORTED",
+   "basis": "median rho 0.936 [0.852, 1.000]"
+  },
+  {
+   "hypothesis": "H3",
+   "dataset": "planted",
+   "variant": "V2-bypass",
+   "direction": "d_rand",
+   "seed": 1,
+   "verdict": "NOT SUPPORTED",
+   "basis": "median rho 1.000 [1.000, 1.000]"
+  },
+  {
+   "hypothesis": "H5",
+   "dataset": "planted",
+   "variant": "V2-bypass",
+   "direction": "d_grad",
+   "seed": 1,
+   "verdict": "SUPPORTED",
+   "basis": "ratio 0.698 [0.666, 0.724] (n=160)"
+  },
+  {
+   "hypothesis": "H5",
+   "dataset": "planted",
+   "variant": "V2-bypass",
+   "direction": "d_centroid",
+   "seed": 1,
+   "verdict": "SUPPORTED",
+   "basis": "ratio 0.609 [0.588, 0.631] (n=234)"
+  },
+  {
+   "hypothesis": "H5",
+   "dataset": "planted",
+   "variant": "V2-bypass",
+   "direction": "d_rand",
+   "seed": 1,
+   "verdict": "INCONCLUSIVE",
+   "basis": "ratio 2.010 [1.909, 2.144] (n=19)"
+  },
+  {
+   "hypothesis": "H2",
+   "dataset": "planted",
+   "variant": "V2-bypass",
+   "direction": "d_grad",
+   "seed": 1,
+   "verdict": "NOT SUPPORTED",
+   "basis": "mass 0.060 [0.052, 0.069], diff vs d_rand 0.052 [0.044, 0.061]"
+  },
+  {
+   "hypothesis": "H2",
+   "dataset": "planted",
+   "variant": "V2-bypass",
+   "direction": "d_centroid",
+   "seed": 1,
+   "verdict": "NOT SUPPORTED",
+   "basis": "mass 0.433 [0.424, 0.441], diff vs d_rand 0.425 [0.416, 0.433]"
+  },
+  {
+   "hypothesis": "H2",
+   "dataset": "planted",
+   "variant": "V2-bypass",
+   "direction": "d_rand",
+   "seed": 1,
+   "verdict": "CONTROL",
+   "basis": "d_rand is the reference of H2"
+  },
+  {
+   "hypothesis": "H1",
+   "dataset": "planted",
+   "variant": "V3-post",
+   "direction": "d_grad",
+   "seed": 1,
+   "verdict": "INCONCLUSIVE",
+   "basis": "flip 0.620 [0.556, 0.679], d_rand flip 0.085 [0.051, 0.124], p 8.27e-11"
+  },
+  {
+   "hypothesis": "H1",
+   "dataset": "planted",
+   "variant": "V3-post",
+   "direction": "d_centroid",
+   "seed": 1,
+   "verdict": "INCONCLUSIVE",
+   "basis": "flip 1.000 [1.000, 1.000], d_rand flip 0.085 [0.051, 0.124], p 1.6e-39"
+  },
+  {
+   "hypothesis": "H1",
+   "dataset": "planted",
+   "variant": "V3-post",
+   "direction": "d_rand",
+   "seed": 1,
+   "verdict": "CONTROL",
+   "basis": "d_rand is the control of H1"
+  },
+  {
+   "hypothesis": "H3",
+   "dataset": "planted",
+   "variant": "V3-post",
+   "direction": "d_grad",
+   "seed": 1,
+   "verdict": "SUPPORTED",
+   "basis": "median rho 0.124 [0.100, 0.153]"
+  },
+  {
+   "hypothesis": "H3",
+   "dataset": "planted",
+   "variant": "V3-post",
+   "direction": "d_centroid",
+   "seed": 1,
+   "verdict": "NOT SUPPORTED",
+   "basis": "median rho 0.935 [0.850, 1.000]"
+  },
+  {
+   "hypothesis": "H3",
+   "dataset": "planted",
+   "variant": "V3-post",
+   "direction": "d_rand",
+   "seed": 1,
+   "verdict": "NOT SUPPORTED",
+   "basis": "median rho 1.000 [1.000, 1.000]"
+  },
+  {
+   "hypothesis": "H5",
+   "dataset": "planted",
+   "variant": "V3-post",
+   "direction": "d_grad",
+   "seed": 1,
+   "verdict": "SUPPORTED",
+   "basis": "ratio 0.403 [0.380, 0.423] (n=145)"
+  },
+  {
+   "hypothesis": "H5",
+   "dataset": "planted",
+   "variant": "V3-post",
+   "direction": "d_centroid",
+   "seed": 1,
+   "verdict": "SUPPORTED",
+   "basis": "ratio 0.302 [0.292, 0.314] (n=234)"
+  },
+  {
+   "hypothesis": "H5",
+   "dataset": "planted",
+   "variant": "V3-post",
+   "direction": "d_rand",
+   "seed": 1,
+   "verdict": "INCONCLUSIVE",
+   "basis": "ratio 2.005 [1.590, 2.122] (n=20)"
+  },
+  {
+   "hypothesis": "H2",
+   "dataset": "planted",
+   "variant": "V3-post",
+   "direction": "d_grad",
+   "seed": 1,
+   "verdict": "NOT SUPPORTED",
+   "basis": "mass 0.066 [0.057, 0.076], diff vs d_rand 0.058 [0.048, 0.067]"
+  },
+  {
+   "hypothesis": "H2",
+   "dataset": "planted",
+   "variant": "V3-post",
+   "direction": "d_centroid",
+   "seed": 1,
+   "verdict": "NOT SUPPORTED",
+   "basis": "mass 0.433 [0.425, 0.442], diff vs d_rand 0.425 [0.417, 0.433]"
+  },
+  {
+   "hypothesis": "H2",
+   "dataset": "planted",
+   "variant": "V3-post",
+   "direction": "d_rand",
+   "seed": 1,
+   "verdict": "CONTROL",
+   "basis": "d_rand is the reference of H2"
+  },
+  {
+   "hypothesis": "H1",
+   "dataset": "planted",
+   "variant": "AE",
+   "direction": "d_grad",
+   "seed": 1,
+   "verdict": "NOT SUPPORTED",
+   "basis": "flip 0.996 [0.987, 1.000], d_rand flip 0.321 [0.261, 0.380], p 5.7e-30"
+  },
+  {
+   "hypothesis": "H1",
+   "dataset": "planted",
+   "variant": "AE",
+   "direction": "d_centroid",
+   "seed": 1,
+   "verdict": "NOT SUPPORTED",
+   "basis": "flip 1.000 [1.000, 1.000], d_rand flip 0.321 [0.261, 0.380], p 3.86e-40"
+  },
+  {
+   "hypothesis": "H1",
+   "dataset": "planted",
+   "variant": "AE",
+   "direction": "d_rand",
+   "seed": 1,
+   "verdict": "CONTROL",
+   "basis": "d_rand is the control of H1"
+  },
+  {
+   "hypothesis": "H3",
+   "dataset": "planted",
+   "variant": "AE",
+   "direction": "d_grad",
+   "seed": 1,
+   "verdict": "SUPPORTED",
+   "basis": "median rho 0.111 [0.103, 0.127]"
+  },
+  {
+   "hypothesis": "H3",
+   "dataset": "planted",
+   "variant": "AE",
+   "direction": "d_centroid",
+   "seed": 1,
+   "verdict": "NOT SUPPORTED",
+   "basis": "median rho 0.947 [0.877, 1.000]"
+  },
+  {
+   "hypothesis": "H3",
+   "dataset": "planted",
+   "variant": "AE",
+   "direction": "d_rand",
+   "seed": 1,
+   "verdict": "NOT SUPPORTED",
+   "basis": "median rho 1.000 [1.000, 1.000]"
+  },
+  {
+   "hypothesis": "H5",
+   "dataset": "planted",
+   "variant": "AE",
+   "direction": "d_grad",
+   "seed": 1,
+   "verdict": "SUPPORTED",
+   "basis": "ratio 0.738 [0.517, 0.934] (n=233)"
+  },
+  {
+   "hypothesis": "H5",
+   "dataset": "planted",
+   "variant": "AE",
+   "direction": "d_centroid",
+   "seed": 1,
+   "verdict": "SUPPORTED",
+   "basis": "ratio 0.387 [0.375, 0.405] (n=234)"
+  },
+  {
+   "hypothesis": "H5",
+   "dataset": "planted",
+   "variant": "AE",
+   "direction": "d_rand",
+   "seed": 1,
+   "verdict": "NOT SUPPORTED",
+   "basis": "ratio 2.187 [2.124, 2.251] (n=75)"
+  },
+  {
+   "hypothesis": "H2",
+   "dataset": "planted",
+   "variant": "AE",
+   "direction": "d_grad",
+   "seed": 1,
+   "verdict": "NOT SUPPORTED",
+   "basis": "mass 0.034 [0.031, 0.038], diff vs d_rand 0.028 [0.024, 0.032]"
+  },
+  {
+   "hypothesis": "H2",
+   "dataset": "planted",
+   "variant": "AE",
+   "direction": "d_centroid",
+   "seed": 1,
+   "verdict": "NOT SUPPORTED",
+   "basis": "mass 0.446 [0.436, 0.456], diff vs d_rand 0.440 [0.430, 0.449]"
+  },
+  {
+   "hypothesis": "H2",
+   "dataset": "planted",
+   "variant": "AE",
+   "direction": "d_rand",
+   "seed": 1,
+   "verdict": "CONTROL",
+   "basis": "d_rand is the reference of H2"
+  },
+  {
+   "hypothesis": "H1",
+   "dataset": "planted",
+   "variant": "V1-requant",
+   "direction": "d_grad",
+   "seed": 2,
+   "verdict": "INCONCLUSIVE",
+   "basis": "flip 0.509 [0.444, 0.573], d_rand flip 0.043 [0.021, 0.068], p 1.37e-39"
+  },
+  {
+   "hypothesis": "H1",
+   "dataset": "planted",
+   "variant": "V1-requant",
+   "direction": "d_centroid",
+   "seed": 2,
+   "verdict": "SUPPORTED",
+   "basis": "flip 1.000 [1.000, 1.000], d_rand flip 0.043 [0.021, 0.068], p 1.02e-39"
+  },
+  {
+   "hypothesis": "H1",
+   "dataset": "planted",
+   "variant": "V1-requant",
+   "direction": "d_rand",
+   "seed": 2,
+   "verdict": "CONTROL",
+   "basis": "d_rand is the control of H1"
+  },
+  {
+   "hypothesis": "H3",
+   "dataset": "planted",
+   "variant": "V1-requant",
+   "direction": "d_grad",
+   "seed": 2,
+   "verdict": "SUPPORTED",
+   "basis": "median rho 0.079 [0.062, 0.094]"
+  },
+  {
+   "hypothesis": "H3",
+   "dataset": "planted",
+   "variant": "V1-requant",
+   "direction": "d_centroid",
+   "seed": 2,
+   "verdict": "INCONCLUSIVE",
+   "basis": "median rho 0.677 [0.226, 1.000]"
+  },
+  {
+   "hypothesis": "H3",
+   "dataset": "planted",
+   "variant": "V1-requant",
+   "direction": "d_rand",
+   "seed": 2,
+   "verdict": "NOT SUPPORTED",
+   "basis": "median rho 1.000 [1.000, 1.000]"
+  },
+  {
+   "hypothesis": "H5",
+   "dataset": "planted",
+   "variant": "V1-requant",
+   "direction": "d_grad",
+   "seed": 2,
+   "verdict": "SUPPORTED",
+   "basis": "ratio 0.187 [0.175, 0.202] (n=119)"
+  },
+  {
+   "hypothesis": "H5",
+   "dataset": "planted",
+   "variant": "V1-requant",
+   "direction": "d_centroid",
+   "seed": 2,
+   "verdict": "SUPPORTED",
+   "basis": "ratio 0.210 [0.196, 0.223] (n=234)"
+  },
+  {
+   "hypothesis": "H5",
+   "dataset": "planted",
+   "variant": "V1-requant",
+   "direction": "d_rand",
+   "seed": 2,
+   "verdict": "SUPPORTED",
+   "basis": "ratio 0.407 [0.373, 0.484] (n=10)"
+  },
+  {
+   "hypothesis": "H2",
+   "dataset": "planted",
+   "variant": "V1-requant",
+   "direction": "d_grad",
+   "seed": 2,
+   "verdict": "NOT SUPPORTED",
+   "basis": "mass 0.062 [0.055, 0.071], diff vs d_rand 0.054 [0.047, 0.062]"
+  },
+  {
+   "hypothesis": "H2",
+   "dataset": "planted",
+   "variant": "V1-requant",
+   "direction": "d_centroid",
+   "seed": 2,
+   "verdict": "NOT SUPPORTED",
+   "basis": "mass 0.278 [0.271, 0.286], diff vs d_rand 0.270 [0.263, 0.277]"
+  },
+  {
+   "hypothesis": "H2",
+   "dataset": "planted",
+   "variant": "V1-requant",
+   "direction": "d_rand",
+   "seed": 2,
+   "verdict": "CONTROL",
+   "basis": "d_rand is the reference of H2"
+  },
+  {
+   "hypothesis": "H1",
+   "dataset": "planted",
+   "variant": "V2-bypass",
+   "direction": "d_grad",
+   "seed": 2,
+   "verdict": "NOT SUPPORTED",
+   "basis": "flip 0.765 [0.709, 0.816], d_rand flip 0.167 [0.124, 0.214], p 7.68e-28"
+  },
+  {
+   "hypothesis": "H1",
+   "dataset": "planted",
+   "variant": "V2-bypass",
+   "direction": "d_centroid",
+   "seed": 2,
+   "verdict": "NOT SUPPORTED",
+   "basis": "flip 1.000 [1.000, 1.000], d_rand flip 0.167 [0.124, 0.214], p 3.35e-39"
+  },
+  {
+   "hypothesis": "H1",
+   "dataset": "planted",
+   "variant": "V2-bypass",
+   "direction": "d_rand",
+   "seed": 2,
+   "verdict": "CONTROL",
+   "basis": "d_rand is the control of H1"
+  },
+  {
+   "hypothesis": "H3",
+   "dataset": "planted",
+   "variant": "V2-bypass",
+   "direction": "d_grad",
+   "seed": 2,
+   "verdict": "SUPPORTED",
+   "basis": "median rho 0.097 [0.083, 0.110]"
+  },
+  {
+   "hypothesis": "H3",
+   "dataset": "planted",
+   "variant": "V2-bypass",
+   "direction": "d_centroid",
+   "seed": 2,
+   "verdict": "NOT SUPPORTED",
+   "basis": "median rho 0.934 [0.857, 1.000]"
+  },
+  {
+   "hypothesis": "H3",
+   "dataset": "planted",
+   "variant": "V2-bypass",
+   "direction": "d_rand",
+   "seed": 2,
+   "verdict": "NOT SUPPORTED",
+   "basis": "median rho 1.000 [1.000, 1.000]"
+  },
+  {
+   "hypothesis": "H5",
+   "dataset": "planted",
+   "variant": "V2-bypass",
+   "direction": "d_grad",
+   "seed": 2,
+   "verdict": "SUPPORTED",
+   "basis": "ratio 0.726 [0.698, 0.768] (n=179)"
+  },
+  {
+   "hypothesis": "H5",
+   "dataset": "planted",
+   "variant": "V2-bypass",
+   "direction": "d_centroid",
+   "seed": 2,
+   "verdict": "SUPPORTED",
+   "basis": "ratio 0.646 [0.626, 0.667] (n=234)"
+  },
+  {
+   "hypothesis": "H5",
+   "dataset": "planted",
+   "variant": "V2-bypass",
+   "direction": "d_rand",
+   "seed": 2,
+   "verdict": "SUPPORTED",
+   "basis": "ratio 1.737 [1.565, 1.869] (n=39)"
+  },
+  {
+   "hypothesis": "H2",
+   "dataset": "planted",
+   "variant": "V2-bypass",
+   "direction": "d_grad",
+   "seed": 2,
+   "verdict": "NOT SUPPORTED",
+   "basis": "mass 0.086 [0.074, 0.098], diff vs d_rand 0.077 [0.065, 0.089]"
+  },
+  {
+   "hypothesis": "H2",
+   "dataset": "planted",
+   "variant": "V2-bypass",
+   "direction": "d_centroid",
+   "seed": 2,
+   "verdict": "NOT SUPPORTED",
+   "basis": "mass 0.444 [0.436, 0.452], diff vs d_rand 0.435 [0.428, 0.443]"
+  },
+  {
+   "hypothesis": "H2",
+   "dataset": "planted",
+   "variant": "V2-bypass",
+   "direction": "d_rand",
+   "seed": 2,
+   "verdict": "CONTROL",
+   "basis": "d_rand is the reference of H2"
+  },
+  {
+   "hypothesis": "H1",
+   "dataset": "planted",
+   "variant": "V3-post",
+   "direction": "d_grad",
+   "seed": 2,
+   "verdict": "NOT SUPPORTED",
+   "basis": "flip 0.731 [0.671, 0.786], d_rand flip 0.274 [0.218, 0.329], p 3.37e-22"
+  },
+  {
+   "hypothesis": "H1",
+   "dataset": "planted",
+   "variant": "V3-post",
+   "direction": "d_centroid",
+   "seed": 2,
+   "verdict": "NOT SUPPORTED",
+   "basis": "flip 1.000 [1.000, 1.000], d_rand flip 0.274 [0.218, 0.329], p 1.05e-37"
+  },
+  {
+   "hypothesis": "H1",
+   "dataset": "planted",
+   "variant": "V3-post",
+   "direction": "d_rand",
+   "seed": 2,
+   "verdict": "CONTROL",
+   "basis": "d_rand is the control of H1"
+  },
+  {
+   "hypothesis": "H3",
+   "dataset": "planted",
+   "variant": "V3-post",
+   "direction": "d_grad",
+   "seed": 2,
+   "verdict": "SUPPORTED",
+   "basis": "median rho 0.101 [0.087, 0.115]"
+  },
+  {
+   "hypothesis": "H3",
+   "dataset": "planted",
+   "variant": "V3-post",
+   "direction": "d_centroid",
+   "seed": 2,
+   "verdict": "NOT SUPPORTED",
+   "basis": "median rho 0.938 [0.863, 1.000]"
+  },
+  {
+   "hypothesis": "H3",
+   "dataset": "planted",
+   "variant": "V3-post",
+   "direction": "d_rand",
+   "seed": 2,
+   "verdict": "NOT SUPPORTED",
+   "basis": "median rho 1.000 [1.000, 1.000]"
+  },
+  {
+   "hypothesis": "H5",
+   "dataset": "planted",
+   "variant": "V3-post",
+   "direction": "d_grad",
+   "seed": 2,
+   "verdict": "SUPPORTED",
+   "basis": "ratio 0.416 [0.392, 0.454] (n=171)"
+  },
+  {
+   "hypothesis": "H5",
+   "dataset": "planted",
+   "variant": "V3-post",
+   "direction": "d_centroid",
+   "seed": 2,
+   "verdict": "SUPPORTED",
+   "basis": "ratio 0.294 [0.281, 0.308] (n=234)"
+  },
+  {
+   "hypothesis": "H5",
+   "dataset": "planted",
+   "variant": "V3-post",
+   "direction": "d_rand",
+   "seed": 2,
+   "verdict": "SUPPORTED",
+   "basis": "ratio 1.748 [1.636, 1.830] (n=64)"
+  },
+  {
+   "hypothesis": "H2",
+   "dataset": "planted",
+   "variant": "V3-post",
+   "direction": "d_grad",
+   "seed": 2,
+   "verdict": "NOT SUPPORTED",
+   "basis": "mass 0.102 [0.089, 0.117], diff vs d_rand 0.093 [0.080, 0.107]"
+  },
+  {
+   "hypothesis": "H2",
+   "dataset": "planted",
+   "variant": "V3-post",
+   "direction": "d_centroid",
+   "seed": 2,
+   "verdict": "NOT SUPPORTED",
+   "basis": "mass 0.449 [0.442, 0.456], diff vs d_rand 0.439 [0.432, 0.446]"
+  },
+  {
+   "hypothesis": "H2",
+   "dataset": "planted",
+   "variant": "V3-post",
+   "direction": "d_rand",
+   "seed": 2,
+   "verdict": "CONTROL",
+   "basis": "d_rand is the reference of H2"
+  },
+  {
+   "hypothesis": "H1",
+   "dataset": "planted",
+   "variant": "AE",
+   "direction": "d_grad",
+   "seed": 2,
+   "verdict": "SUPPORTED",
+   "basis": "flip 0.991 [0.979, 1.000], d_rand flip 0.021 [0.004, 0.043], p 1.16e-16"
+  },
+  {
+   "hypothesis": "H1",
+   "dataset": "planted",
+   "variant": "AE",
+   "direction": "d_centroid",
+   "seed": 2,
+   "verdict": "SUPPORTED",
+   "basis": "flip 1.000 [1.000, 1.000], d_rand flip 0.021 [0.004, 0.043], p 1.39e-39"
+  },
+  {
+   "hypothesis": "H1",
+   "dataset": "planted",
+   "variant": "AE",
+   "direction": "d_rand",
+   "seed": 2,
+   "verdict": "CONTROL",
+   "basis": "d_rand is the control of H1"
+  },
+  {
+   "hypothesis": "H3",
+   "dataset": "planted",
+   "variant": "AE",
+   "direction": "d_grad",
+   "seed": 2,
+   "verdict": "SUPPORTED",
+   "basis": "median rho 0.144 [0.127, 0.156]"
+  },
+  {
+   "hypothesis": "H3",
+   "dataset": "planted",
+   "variant": "AE",
+   "direction": "d_centroid",
+   "seed": 2,
+   "verdict": "NOT SUPPORTED",
+   "basis": "median rho 0.942 [0.874, 1.000]"
+  },
+  {
+   "hypothesis": "H3",
+   "dataset": "planted",
+   "variant": "AE",
+   "direction": "d_rand",
+   "seed": 2,
+   "verdict": "NOT SUPPORTED",
+   "basis": "median rho 1.000 [1.000, 1.000]"
+  },
+  {
+   "hypothesis": "H5",
+   "dataset": "planted",
+   "variant": "AE",
+   "direction": "d_grad",
+   "seed": 2,
+   "verdict": "SUPPORTED",
+   "basis": "ratio 0.796 [0.564, 1.058] (n=232)"
+  },
+  {
+   "hypothesis": "H5",
+   "dataset": "planted",
+   "variant": "AE",
+   "direction": "d_centroid",
+   "seed": 2,
+   "verdict": "SUPPORTED",
+   "basis": "ratio 0.453 [0.440, 0.472] (n=234)"
+  },
+  {
+   "hypothesis": "H5",
+   "dataset": "planted",
+   "variant": "AE",
+   "direction": "d_rand",
+   "seed": 2,
+   "verdict": "INCONCLUSIVE",
+   "basis": "ratio 2.560 [1.070, 2.639] (n=5)"
+  },
+  {
+   "hypothesis": "H2",
+   "dataset": "planted",
+   "variant": "AE",
+   "direction": "d_grad",
+   "seed": 2,
+   "verdict": "NOT SUPPORTED",
+   "basis": "mass 0.061 [0.054, 0.069], diff vs d_rand 0.054 [0.047, 0.062]"
+  },
+  {
+   "hypothesis": "H2",
+   "dataset": "planted",
+   "variant": "AE",
+   "direction": "d_centroid",
+   "seed": 2,
+   "verdict": "NOT SUPPORTED",
+   "basis": "mass 0.451 [0.442, 0.460], diff vs d_rand 0.444 [0.436, 0.452]"
+  },
+  {
+   "hypothesis": "H2",
+   "dataset": "planted",
+   "variant": "AE",
+   "direction": "d_rand",
+   "seed": 2,
+   "verdict": "CONTROL",
+   "basis": "d_rand is the reference of H2"
+  },
+  {
+   "hypothesis": "H1",
+   "dataset": "pneumonia",
+   "variant": "V1-requant",
+   "direction": "d_grad",
+   "seed": 0,
+   "verdict": "INCONCLUSIVE",
+   "basis": "gate G2 failed"
+  },
+  {
+   "hypothesis": "H1",
+   "dataset": "pneumonia",
+   "variant": "V1-requant",
+   "direction": "d_centroid",
+   "seed": 0,
+   "verdict": "INCONCLUSIVE",
+   "basis": "gate G2 failed"
+  },
+  {
+   "hypothesis": "H1",
+   "dataset": "pneumonia",
+   "variant": "V1-requant",
+   "direction": "d_rand",
+   "seed": 0,
+   "verdict": "INCONCLUSIVE",
+   "basis": "gate G2 failed"
+  },
+  {
+   "hypothesis": "H3",
+   "dataset": "pneumonia",
+   "variant": "V1-requant",
+   "direction": "d_grad",
+   "seed": 0,
+   "verdict": "INCONCLUSIVE",
+   "basis": "gate G2 failed"
+  },
+  {
+   "hypothesis": "H3",
+   "dataset": "pneumonia",
+   "variant": "V1-requant",
+   "direction": "d_centroid",
+   "seed": 0,
+   "verdict": "INCONCLUSIVE",
+   "basis": "gate G2 failed"
+  },
+  {
+   "hypothesis": "H3",
+   "dataset": "pneumonia",
+   "variant": "V1-requant",
+   "direction": "d_rand",
+   "seed": 0,
+   "verdict": "INCONCLUSIVE",
+   "basis": "gate G2 failed"
+  },
+  {
+   "hypothesis": "H5",
+   "dataset": "pneumonia",
+   "variant": "V1-requant",
+   "direction": "d_grad",
+   "seed": 0,
+   "verdict": "INCONCLUSIVE",
+   "basis": "gate G2 failed"
+  },
+  {
+   "hypothesis": "H5",
+   "dataset": "pneumonia",
+   "variant": "V1-requant",
+   "direction": "d_centroid",
+   "seed": 0,
+   "verdict": "INCONCLUSIVE",
+   "basis": "gate G2 failed"
+  },
+  {
+   "hypothesis": "H5",
+   "dataset": "pneumonia",
+   "variant": "V1-requant",
+   "direction": "d_rand",
+   "seed": 0,
+   "verdict": "INCONCLUSIVE",
+   "basis": "gate G2 failed"
+  },
+  {
+   "hypothesis": "H1",
+   "dataset": "pneumonia",
+   "variant": "V2-bypass",
+   "direction": "d_grad",
+   "seed": 0,
+   "verdict": "INCONCLUSIVE",
+   "basis": "gate G2 failed"
+  },
+  {
+   "hypothesis": "H1",
+   "dataset": "pneumonia",
+   "variant": "V2-bypass",
+   "direction": "d_centroid",
+   "seed": 0,
+   "verdict": "INCONCLUSIVE",
+   "basis": "gate G2 failed"
+  },
+  {
+   "hypothesis": "H1",
+   "dataset": "pneumonia",
+   "variant": "V2-bypass",
+   "direction": "d_rand",
+   "seed": 0,
+   "verdict": "INCONCLUSIVE",
+   "basis": "gate G2 failed"
+  },
+  {
+   "hypothesis": "H3",
+   "dataset": "pneumonia",
+   "variant": "V2-bypass",
+   "direction": "d_grad",
+   "seed": 0,
+   "verdict": "INCONCLUSIVE",
+   "basis": "gate G2 failed"
+  },
+  {
+   "hypothesis": "H3",
+   "dataset": "pneumonia",
+   "variant": "V2-bypass",
+   "direction": "d_centroid",
+   "seed": 0,
+   "verdict": "INCONCLUSIVE",
+   "basis": "gate G2 failed"
+  },
+  {
+   "hypothesis": "H3",
+   "dataset": "pneumonia",
+   "variant": "V2-bypass",
+   "direction": "d_rand",
+   "seed": 0,
+   "verdict": "INCONCLUSIVE",
+   "basis": "gate G2 failed"
+  },
+  {
+   "hypothesis": "H5",
+   "dataset": "pneumonia",
+   "variant": "V2-bypass",
+   "direction": "d_grad",
+   "seed": 0,
+   "verdict": "INCONCLUSIVE",
+   "basis": "gate G2 failed"
+  },
+  {
+   "hypothesis": "H5",
+   "dataset": "pneumonia",
+   "variant": "V2-bypass",
+   "direction": "d_centroid",
+   "seed": 0,
+   "verdict": "INCONCLUSIVE",
+   "basis": "gate G2 failed"
+  },
+  {
+   "hypothesis": "H5",
+   "dataset": "pneumonia",
+   "variant": "V2-bypass",
+   "direction": "d_rand",
+   "seed": 0,
+   "verdict": "INCONCLUSIVE",
+   "basis": "gate G2 failed"
+  },
+  {
+   "hypothesis": "H1",
+   "dataset": "pneumonia",
+   "variant": "V3-post",
+   "direction": "d_grad",
+   "seed": 0,
+   "verdict": "INCONCLUSIVE",
+   "basis": "gate G2 failed"
+  },
+  {
+   "hypothesis": "H1",
+   "dataset": "pneumonia",
+   "variant": "V3-post",
+   "direction": "d_centroid",
+   "seed": 0,
+   "verdict": "INCONCLUSIVE",
+   "basis": "gate G2 failed"
+  },
+  {
+   "hypothesis": "H1",
+   "dataset": "pneumonia",
+   "variant": "V3-post",
+   "direction": "d_rand",
+   "seed": 0,
+   "verdict": "INCONCLUSIVE",
+   "basis": "gate G2 failed"
+  },
+  {
+   "hypothesis": "H3",
+   "dataset": "pneumonia",
+   "variant": "V3-post",
+   "direction": "d_grad",
+   "seed": 0,
+   "verdict": "INCONCLUSIVE",
+   "basis": "gate G2 failed"
+  },
+  {
+   "hypothesis": "H3",
+   "dataset": "pneumonia",
+   "variant": "V3-post",
+   "direction": "d_centroid",
+   "seed": 0,
+   "verdict": "INCONCLUSIVE",
+   "basis": "gate G2 failed"
+  },
+  {
+   "hypothesis": "H3",
+   "dataset": "pneumonia",
+   "variant": "V3-post",
+   "direction": "d_rand",
+   "seed": 0,
+   "verdict": "INCONCLUSIVE",
+   "basis": "gate G2 failed"
+  },
+  {
+   "hypothesis": "H5",
+   "dataset": "pneumonia",
+   "variant": "V3-post",
+   "direction": "d_grad",
+   "seed": 0,
+   "verdict": "INCONCLUSIVE",
+   "basis": "gate G2 failed"
+  },
+  {
+   "hypothesis": "H5",
+   "dataset": "pneumonia",
+   "variant": "V3-post",
+   "direction": "d_centroid",
+   "seed": 0,
+   "verdict": "INCONCLUSIVE",
+   "basis": "gate G2 failed"
+  },
+  {
+   "hypothesis": "H5",
+   "dataset": "pneumonia",
+   "variant": "V3-post",
+   "direction": "d_rand",
+   "seed": 0,
+   "verdict": "INCONCLUSIVE",
+   "basis": "gate G2 failed"
+  },
+  {
+   "hypothesis": "H1",
+   "dataset": "pneumonia",
+   "variant": "AE",
+   "direction": "d_grad",
+   "seed": 0,
+   "verdict": "INCONCLUSIVE",
+   "basis": "flip 0.627 [0.581, 0.672], d_rand flip 0.118 [0.088, 0.149], p 0"
+  },
+  {
+   "hypothesis": "H1",
+   "dataset": "pneumonia",
+   "variant": "AE",
+   "direction": "d_centroid",
+   "seed": 0,
+   "verdict": "NOT SUPPORTED",
+   "basis": "flip 0.143 [0.111, 0.176], d_rand flip 0.118 [0.088, 0.149], p 0"
+  },
+  {
+   "hypothesis": "H1",
+   "dataset": "pneumonia",
+   "variant": "AE",
+   "direction": "d_rand",
+   "seed": 0,
+   "verdict": "CONTROL",
+   "basis": "d_rand is the control of H1"
+  },
+  {
+   "hypothesis": "H3",
+   "dataset": "pneumonia",
+   "variant": "AE",
+   "direction": "d_grad",
+   "seed": 0,
+   "verdict": "SUPPORTED",
+   "basis": "median rho 0.131 [0.123, 0.138]"
+  },
+  {
+   "hypothesis": "H3",
+   "dataset": "pneumonia",
+   "variant": "AE",
+   "direction": "d_centroid",
+   "seed": 0,
+   "verdict": "NOT SUPPORTED",
+   "basis": "median rho 0.994 [0.994, 0.994]"
+  },
+  {
+   "hypothesis": "H3",
+   "dataset": "pneumonia",
+   "variant": "AE",
+   "direction": "d_rand",
+   "seed": 0,
+   "verdict": "NOT SUPPORTED",
+   "basis": "median rho 1.000 [1.000, 1.000]"
+  },
+  {
+   "hypothesis": "H5",
+   "dataset": "pneumonia",
+   "variant": "AE",
+   "direction": "d_grad",
+   "seed": 0,
+   "verdict": "SUPPORTED",
+   "basis": "ratio 0.484 [0.464, 0.507] (n=277)"
+  },
+  {
+   "hypothesis": "H5",
+   "dataset": "pneumonia",
+   "variant": "AE",
+   "direction": "d_centroid",
+   "seed": 0,
+   "verdict": "SUPPORTED",
+   "basis": "ratio 0.517 [0.486, 0.547] (n=63)"
+  },
+  {
+   "hypothesis": "H5",
+   "dataset": "pneumonia",
+   "variant": "AE",
+   "direction": "d_rand",
+   "seed": 0,
+   "verdict": "SUPPORTED",
+   "basis": "ratio 0.771 [0.732, 0.858] (n=52)"
+  },
+  {
+   "hypothesis": "H1",
+   "dataset": "pneumonia",
+   "variant": "V1-requant",
+   "direction": "d_grad",
+   "seed": 1,
+   "verdict": "INCONCLUSIVE",
+   "basis": "gate G2 failed"
+  },
+  {
+   "hypothesis": "H1",
+   "dataset": "pneumonia",
+   "variant": "V1-requant",
+   "direction": "d_centroid",
+   "seed": 1,
+   "verdict": "INCONCLUSIVE",
+   "basis": "gate G2 failed"
+  },
+  {
+   "hypothesis": "H1",
+   "dataset": "pneumonia",
+   "variant": "V1-requant",
+   "direction": "d_rand",
+   "seed": 1,
+   "verdict": "INCONCLUSIVE",
+   "basis": "gate G2 failed"
+  },
+  {
+   "hypothesis": "H3",
+   "dataset": "pneumonia",
+   "variant": "V1-requant",
+   "direction": "d_grad",
+   "seed": 1,
+   "verdict": "INCONCLUSIVE",
+   "basis": "gate G2 failed"
+  },
+  {
+   "hypothesis": "H3",
+   "dataset": "pneumonia",
+   "variant": "V1-requant",
+   "direction": "d_centroid",
+   "seed": 1,
+   "verdict": "INCONCLUSIVE",
+   "basis": "gate G2 failed"
+  },
+  {
+   "hypothesis": "H3",
+   "dataset": "pneumonia",
+   "variant": "V1-requant",
+   "direction": "d_rand",
+   "seed": 1,
+   "verdict": "INCONCLUSIVE",
+   "basis": "gate G2 failed"
+  },
+  {
+   "hypothesis": "H5",
+   "dataset": "pneumonia",
+   "variant": "V1-requant",
+   "direction": "d_grad",
+   "seed": 1,
+   "verdict": "INCONCLUSIVE",
+   "basis": "gate G2 failed"
+  },
+  {
+   "hypothesis": "H5",
+   "dataset": "pneumonia",
+   "variant": "V1-requant",
+   "direction": "d_centroid",
+   "seed": 1,
+   "verdict": "INCONCLUSIVE",
+   "basis": "gate G2 failed"
+  },
+  {
+   "hypothesis": "H5",
+   "dataset": "pneumonia",
+   "variant": "V1-requant",
+   "direction": "d_rand",
+   "seed": 1,
+   "verdict": "INCONCLUSIVE",
+   "basis": "gate G2 failed"
+  },
+  {
+   "hypothesis": "H1",
+   "dataset": "pneumonia",
+   "variant": "V2-bypass",
+   "direction": "d_grad",
+   "seed": 1,
+   "verdict": "INCONCLUSIVE",
+   "basis": "gate G2 failed"
+  },
+  {
+   "hypothesis": "H1",
+   "dataset": "pneumonia",
+   "variant": "V2-bypass",
+   "direction": "d_centroid",
+   "seed": 1,
+   "verdict": "INCONCLUSIVE",
+   "basis": "gate G2 failed"
+  },
+  {
+   "hypothesis": "H1",
+   "dataset": "pneumonia",
+   "variant": "V2-bypass",
+   "direction": "d_rand",
+   "seed": 1,
+   "verdict": "INCONCLUSIVE",
+   "basis": "gate G2 failed"
+  },
+  {
+   "hypothesis": "H3",
+   "dataset": "pneumonia",
+   "variant": "V2-bypass",
+   "direction": "d_grad",
+   "seed": 1,
+   "verdict": "INCONCLUSIVE",
+   "basis": "gate G2 failed"
+  },
+  {
+   "hypothesis": "H3",
+   "dataset": "pneumonia",
+   "variant": "V2-bypass",
+   "direction": "d_centroid",
+   "seed": 1,
+   "verdict": "INCONCLUSIVE",
+   "basis": "gate G2 failed"
+  },
+  {
+   "hypothesis": "H3",
+   "dataset": "pneumonia",
+   "variant": "V2-bypass",
+   "direction": "d_rand",
+   "seed": 1,
+   "verdict": "INCONCLUSIVE",
+   "basis": "gate G2 failed"
+  },
+  {
+   "hypothesis": "H5",
+   "dataset": "pneumonia",
+   "variant": "V2-bypass",
+   "direction": "d_grad",
+   "seed": 1,
+   "verdict": "INCONCLUSIVE",
+   "basis": "gate G2 failed"
+  },
+  {
+   "hypothesis": "H5",
+   "dataset": "pneumonia",
+   "variant": "V2-bypass",
+   "direction": "d_centroid",
+   "seed": 1,
+   "verdict": "INCONCLUSIVE",
+   "basis": "gate G2 failed"
+  },
+  {
+   "hypothesis": "H5",
+   "dataset": "pneumonia",
+   "variant": "V2-bypass",
+   "direction": "d_rand",
+   "seed": 1,
+   "verdict": "INCONCLUSIVE",
+   "basis": "gate G2 failed"
+  },
+  {
+   "hypothesis": "H1",
+   "dataset": "pneumonia",
+   "variant": "V3-post",
+   "direction": "d_grad",
+   "seed": 1,
+   "verdict": "INCONCLUSIVE",
+   "basis": "gate G2 failed"
+  },
+  {
+   "hypothesis": "H1",
+   "dataset": "pneumonia",
+   "variant": "V3-post",
+   "direction": "d_centroid",
+   "seed": 1,
+   "verdict": "INCONCLUSIVE",
+   "basis": "gate G2 failed"
+  },
+  {
+   "hypothesis": "H1",
+   "dataset": "pneumonia",
+   "variant": "V3-post",
+   "direction": "d_rand",
+   "seed": 1,
+   "verdict": "INCONCLUSIVE",
+   "basis": "gate G2 failed"
+  },
+  {
+   "hypothesis": "H3",
+   "dataset": "pneumonia",
+   "variant": "V3-post",
+   "direction": "d_grad",
+   "seed": 1,
+   "verdict": "INCONCLUSIVE",
+   "basis": "gate G2 failed"
+  },
+  {
+   "hypothesis": "H3",
+   "dataset": "pneumonia",
+   "variant": "V3-post",
+   "direction": "d_centroid",
+   "seed": 1,
+   "verdict": "INCONCLUSIVE",
+   "basis": "gate G2 failed"
+  },
+  {
+   "hypothesis": "H3",
+   "dataset": "pneumonia",
+   "variant": "V3-post",
+   "direction": "d_rand",
+   "seed": 1,
+   "verdict": "INCONCLUSIVE",
+   "basis": "gate G2 failed"
+  },
+  {
+   "hypothesis": "H5",
+   "dataset": "pneumonia",
+   "variant": "V3-post",
+   "direction": "d_grad",
+   "seed": 1,
+   "verdict": "INCONCLUSIVE",
+   "basis": "gate G2 failed"
+  },
+  {
+   "hypothesis": "H5",
+   "dataset": "pneumonia",
+   "variant": "V3-post",
+   "direction": "d_centroid",
+   "seed": 1,
+   "verdict": "INCONCLUSIVE",
+   "basis": "gate G2 failed"
+  },
+  {
+   "hypothesis": "H5",
+   "dataset": "pneumonia",
+   "variant": "V3-post",
+   "direction": "d_rand",
+   "seed": 1,
+   "verdict": "INCONCLUSIVE",
+   "basis": "gate G2 failed"
+  },
+  {
+   "hypothesis": "H1",
+   "dataset": "pneumonia",
+   "variant": "AE",
+   "direction": "d_grad",
+   "seed": 1,
+   "verdict": "NOT SUPPORTED",
+   "basis": "flip 0.948 [0.928, 0.966], d_rand flip 0.217 [0.181, 0.255], p 0"
+  },
+  {
+   "hypothesis": "H1",
+   "dataset": "pneumonia",
+   "variant": "AE",
+   "direction": "d_centroid",
+   "seed": 1,
+   "verdict": "NOT SUPPORTED",
+   "basis": "flip 0.265 [0.225, 0.305], d_rand flip 0.217 [0.181, 0.255], p 9.81e-43"
+  },
+  {
+   "hypothesis": "H1",
+   "dataset": "pneumonia",
+   "variant": "AE",
+   "direction": "d_rand",
+   "seed": 1,
+   "verdict": "CONTROL",
+   "basis": "d_rand is the control of H1"
+  },
+  {
+   "hypothesis": "H3",
+   "dataset": "pneumonia",
+   "variant": "AE",
+   "direction": "d_grad",
+   "seed": 1,
+   "verdict": "SUPPORTED",
+   "basis": "median rho 0.124 [0.117, 0.131]"
+  },
+  {
+   "hypothesis": "H3",
+   "dataset": "pneumonia",
+   "variant": "AE",
+   "direction": "d_centroid",
+   "seed": 1,
+   "verdict": "NOT SUPPORTED",
+   "basis": "median rho 0.994 [0.994, 0.994]"
+  },
+  {
+   "hypothesis": "H3",
+   "dataset": "pneumonia",
+   "variant": "AE",
+   "direction": "d_rand",
+   "seed": 1,
+   "verdict": "NOT SUPPORTED",
+   "basis": "median rho 1.000 [1.000, 1.000]"
+  },
+  {
+   "hypothesis": "H5",
+   "dataset": "pneumonia",
+   "variant": "AE",
+   "direction": "d_grad",
+   "seed": 1,
+   "verdict": "SUPPORTED",
+   "basis": "ratio 0.420 [0.402, 0.439] (n=472)"
+  },
+  {
+   "hypothesis": "H5",
+   "dataset": "pneumonia",
+   "variant": "AE",
+   "direction": "d_centroid",
+   "seed": 1,
+   "verdict": "SUPPORTED",
+   "basis": "ratio 0.457 [0.432, 0.490] (n=132)"
+  },
+  {
+   "hypothesis": "H5",
+   "dataset": "pneumonia",
+   "variant": "AE",
+   "direction": "d_rand",
+   "seed": 1,
+   "verdict": "SUPPORTED",
+   "basis": "ratio 0.966 [0.847, 1.032] (n=108)"
+  },
+  {
+   "hypothesis": "H1",
+   "dataset": "pneumonia",
+   "variant": "V1-requant",
+   "direction": "d_grad",
+   "seed": 2,
+   "verdict": "INCONCLUSIVE",
+   "basis": "gate G2 failed"
+  },
+  {
+   "hypothesis": "H1",
+   "dataset": "pneumonia",
+   "variant": "V1-requant",
+   "direction": "d_centroid",
+   "seed": 2,
+   "verdict": "INCONCLUSIVE",
+   "basis": "gate G2 failed"
+  },
+  {
+   "hypothesis": "H1",
+   "dataset": "pneumonia",
+   "variant": "V1-requant",
+   "direction": "d_rand",
+   "seed": 2,
+   "verdict": "INCONCLUSIVE",
+   "basis": "gate G2 failed"
+  },
+  {
+   "hypothesis": "H3",
+   "dataset": "pneumonia",
+   "variant": "V1-requant",
+   "direction": "d_grad",
+   "seed": 2,
+   "verdict": "INCONCLUSIVE",
+   "basis": "gate G2 failed"
+  },
+  {
+   "hypothesis": "H3",
+   "dataset": "pneumonia",
+   "variant": "V1-requant",
+   "direction": "d_centroid",
+   "seed": 2,
+   "verdict": "INCONCLUSIVE",
+   "basis": "gate G2 failed"
+  },
+  {
+   "hypothesis": "H3",
+   "dataset": "pneumonia",
+   "variant": "V1-requant",
+   "direction": "d_rand",
+   "seed": 2,
+   "verdict": "INCONCLUSIVE",
+   "basis": "gate G2 failed"
+  },
+  {
+   "hypothesis": "H5",
+   "dataset": "pneumonia",
+   "variant": "V1-requant",
+   "direction": "d_grad",
+   "seed": 2,
+   "verdict": "INCONCLUSIVE",
+   "basis": "gate G2 failed"
+  },
+  {
+   "hypothesis": "H5",
+   "dataset": "pneumonia",
+   "variant": "V1-requant",
+   "direction": "d_centroid",
+   "seed": 2,
+   "verdict": "INCONCLUSIVE",
+   "basis": "gate G2 failed"
+  },
+  {
+   "hypothesis": "H5",
+   "dataset": "pneumonia",
+   "variant": "V1-requant",
+   "direction": "d_rand",
+   "seed": 2,
+   "verdict": "INCONCLUSIVE",
+   "basis": "gate G2 failed"
+  },
+  {
+   "hypothesis": "H1",
+   "dataset": "pneumonia",
+   "variant": "V2-bypass",
+   "direction": "d_grad",
+   "seed": 2,
+   "verdict": "INCONCLUSIVE",
+   "basis": "gate G2 failed"
+  },
+  {
+   "hypothesis": "H1",
+   "dataset": "pneumonia",
+   "variant": "V2-bypass",
+   "direction": "d_centroid",
+   "seed": 2,
+   "verdict": "INCONCLUSIVE",
+   "basis": "gate G2 failed"
+  },
+  {
+   "hypothesis": "H1",
+   "dataset": "pneumonia",
+   "variant": "V2-bypass",
+   "direction": "d_rand",
+   "seed": 2,
+   "verdict": "INCONCLUSIVE",
+   "basis": "gate G2 failed"
+  },
+  {
+   "hypothesis": "H3",
+   "dataset": "pneumonia",
+   "variant": "V2-bypass",
+   "direction": "d_grad",
+   "seed": 2,
+   "verdict": "INCONCLUSIVE",
+   "basis": "gate G2 failed"
+  },
+  {
+   "hypothesis": "H3",
+   "dataset": "pneumonia",
+   "variant": "V2-bypass",
+   "direction": "d_centroid",
+   "seed": 2,
+   "verdict": "INCONCLUSIVE",
+   "basis": "gate G2 failed"
+  },
+  {
+   "hypothesis": "H3",
+   "dataset": "pneumonia",
+   "variant": "V2-bypass",
+   "direction": "d_rand",
+   "seed": 2,
+   "verdict": "INCONCLUSIVE",
+   "basis": "gate G2 failed"
+  },
+  {
+   "hypothesis": "H5",
+   "dataset": "pneumonia",
+   "variant": "V2-bypass",
+   "direction": "d_grad",
+   "seed": 2,
+   "verdict": "INCONCLUSIVE",
+   "basis": "gate G2 failed"
+  },
+  {
+   "hypothesis": "H5",
+   "dataset": "pneumonia",
+   "variant": "V2-bypass",
+   "direction": "d_centroid",
+   "seed": 2,
+   "verdict": "INCONCLUSIVE",
+   "basis": "gate G2 failed"
+  },
+  {
+   "hypothesis": "H5",
+   "dataset": "pneumonia",
+   "variant": "V2-bypass",
+   "direction": "d_rand",
+   "seed": 2,
+   "verdict": "INCONCLUSIVE",
+   "basis": "gate G2 failed"
+  },
+  {
+   "hypothesis": "H1",
+   "dataset": "pneumonia",
+   "variant": "V3-post",
+   "direction": "d_grad",
+   "seed": 2,
+   "verdict": "INCONCLUSIVE",
+   "basis": "gate G2 failed"
+  },
+  {
+   "hypothesis": "H1",
+   "dataset": "pneumonia",
+   "variant": "V3-post",
+   "direction": "d_centroid",
+   "seed": 2,
+   "verdict": "INCONCLUSIVE",
+   "basis": "gate G2 failed"
+  },
+  {
+   "hypothesis": "H1",
+   "dataset": "pneumonia",
+   "variant": "V3-post",
+   "direction": "d_rand",
+   "seed": 2,
+   "verdict": "INCONCLUSIVE",
+   "basis": "gate G2 failed"
+  },
+  {
+   "hypothesis": "H3",
+   "dataset": "pneumonia",
+   "variant": "V3-post",
+   "direction": "d_grad",
+   "seed": 2,
+   "verdict": "INCONCLUSIVE",
+   "basis": "gate G2 failed"
+  },
+  {
+   "hypothesis": "H3",
+   "dataset": "pneumonia",
+   "variant": "V3-post",
+   "direction": "d_centroid",
+   "seed": 2,
+   "verdict": "INCONCLUSIVE",
+   "basis": "gate G2 failed"
+  },
+  {
+   "hypothesis": "H3",
+   "dataset": "pneumonia",
+   "variant": "V3-post",
+   "direction": "d_rand",
+   "seed": 2,
+   "verdict": "INCONCLUSIVE",
+   "basis": "gate G2 failed"
+  },
+  {
+   "hypothesis": "H5",
+   "dataset": "pneumonia",
+   "variant": "V3-post",
+   "direction": "d_grad",
+   "seed": 2,
+   "verdict": "INCONCLUSIVE",
+   "basis": "gate G2 failed"
+  },
+  {
+   "hypothesis": "H5",
+   "dataset": "pneumonia",
+   "variant": "V3-post",
+   "direction": "d_centroid",
+   "seed": 2,
+   "verdict": "INCONCLUSIVE",
+   "basis": "gate G2 failed"
+  },
+  {
+   "hypothesis": "H5",
+   "dataset": "pneumonia",
+   "variant": "V3-post",
+   "direction": "d_rand",
+   "seed": 2,
+   "verdict": "INCONCLUSIVE",
+   "basis": "gate G2 failed"
+  },
+  {
+   "hypothesis": "H1",
+   "dataset": "pneumonia",
+   "variant": "AE",
+   "direction": "d_grad",
+   "seed": 2,
+   "verdict": "NOT SUPPORTED",
+   "basis": "flip 0.697 [0.658, 0.737], d_rand flip 0.191 [0.156, 0.226], p 0"
+  },
+  {
+   "hypothesis": "H1",
+   "dataset": "pneumonia",
+   "variant": "AE",
+   "direction": "d_centroid",
+   "seed": 2,
+   "verdict": "NOT SUPPORTED",
+   "basis": "flip 0.210 [0.174, 0.247], d_rand flip 0.191 [0.156, 0.226], p 1.47e-33"
+  },
+  {
+   "hypothesis": "H1",
+   "dataset": "pneumonia",
+   "variant": "AE",
+   "direction": "d_rand",
+   "seed": 2,
+   "verdict": "CONTROL",
+   "basis": "d_rand is the control of H1"
+  },
+  {
+   "hypothesis": "H3",
+   "dataset": "pneumonia",
+   "variant": "AE",
+   "direction": "d_grad",
+   "seed": 2,
+   "verdict": "SUPPORTED",
+   "basis": "median rho 0.128 [0.122, 0.134]"
+  },
+  {
+   "hypothesis": "H3",
+   "dataset": "pneumonia",
+   "variant": "AE",
+   "direction": "d_centroid",
+   "seed": 2,
+   "verdict": "NOT SUPPORTED",
+   "basis": "median rho 0.996 [0.996, 0.996]"
+  },
+  {
+   "hypothesis": "H3",
+   "dataset": "pneumonia",
+   "variant": "AE",
+   "direction": "d_rand",
+   "seed": 2,
+   "verdict": "NOT SUPPORTED",
+   "basis": "median rho 1.000 [1.000, 1.000]"
+  },
+  {
+   "hypothesis": "H5",
+   "dataset": "pneumonia",
+   "variant": "AE",
+   "direction": "d_grad",
+   "seed": 2,
+   "verdict": "SUPPORTED",
+   "basis": "ratio 0.449 [0.425, 0.469] (n=336)"
+  },
+  {
+   "hypothesis": "H5",
+   "dataset": "pneumonia",
+   "variant": "AE",
+   "direction": "d_centroid",
+   "seed": 2,
+   "verdict": "SUPPORTED",
+   "basis": "ratio 0.499 [0.468, 0.539] (n=101)"
+  },
+  {
+   "hypothesis": "H5",
+   "dataset": "pneumonia",
+   "variant": "AE",
+   "direction": "d_rand",
+   "seed": 2,
+   "verdict": "SUPPORTED",
+   "basis": "ratio 0.963 [0.843, 1.060] (n=92)"
+  }
+ ]
+}
