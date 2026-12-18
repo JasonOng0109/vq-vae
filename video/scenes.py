@@ -3,9 +3,9 @@
 Render one scene (low quality check):
   uv run --with manim manim -ql --disable_caching video/scenes.py QuestionScene
 
-Scenes 1-4 do not depend on results. Scenes 5-8 read their inputs from
-video/build/inputs.json (written by the results task, see INPUTS below) and are
-not rendered until those inputs exist.
+Scenes 1-4 do not depend on results. Scenes 5-9 read video/build/values.json
+(video/fill.py) and video/build/inputs.json (see the notes above GatesScene) and
+are not rendered until those files exist.
 
 Layout: 1920x1080, dark background. The bottom band (y < -2.7) is kept free
 for the burned-in subtitles. Each scene waits for the start of its narration
@@ -43,8 +43,6 @@ GREEN = "#56D364"
 RED = "#F85149"
 YELLOW = "#E3B341"
 GREY = "#6E7681"
-VERDICT_COLOUR = {"SUPPORTED": GREEN, "PASS": GREEN, "NOT SUPPORTED": RED, "FAIL": RED,
-                  "INCONCLUSIVE": YELLOW}
 
 
 def scene_timing(name: str) -> tuple[list[tuple[float, float]], float]:
@@ -364,12 +362,11 @@ class SnapScene(NarratedScene):
                               [ox + w * lams[i + 1] / lams[-1], oy + h * ys[i + 1], 0], color=GREEN, stroke_width=4)
                          for i in range(len(lams) - 1)])
 
-        self.until(1)
         cap = self.caption(None, "small nudge -> same code -> same image", y=-2.35)
         small = 0.3
         self.play(zdot.animate.move_to(z + small * u), run_time=1.2)
         self.play(zdot.animate.move_to(z), run_time=0.6)
-        self.until(3)
+        self.until(1)
         cap = self.caption(cap, "large nudge -> new code -> the image changes in steps", y=-2.35)
         self.play(FadeIn(axes), FadeIn(ax_lbl), run_time=0.5)
         lam = ValueTracker(0.0)
@@ -377,65 +374,120 @@ class SnapScene(NarratedScene):
         self.play(lam.animate.set_value(lams[-1]), Create(stair), run_time=3.0)
         zdot.clear_updaters()
 
-        self.until(4)
+        self.until(2)
         self.play(*[FadeOut(m) for m in (cells, codes, codes_lbl, zdot, z_lbl, ring, axes, ax_lbl, stair, cap, tag)],
                   run_time=0.6)
-        head = label("Four variants", 40).move_to([0, 2.0, 0])
-        self.play(FadeIn(head), run_time=0.5)
+        head = label("Four variants", 40).move_to([0, 2.2, 0])
+        note = label("results for V1, V2, V3: measured on planted data only (gate G2)", 24, YELLOW).next_to(head, DOWN, buff=0.2)
+        self.play(FadeIn(head), FadeIn(note), run_time=0.5)
         rows = [("V1 requant", "nudge z_e  ->  Q  ->  D"),
                 ("V2 bypass", "nudge z_e  ->  D  (no Q)"),
                 ("V3 post", "Q  ->  nudge z_q  ->  D"),
                 ("AE", "no codebook: nudge z  ->  D")]
-        shown = VGroup()
         for i, (name, path) in enumerate(rows):
-            self.until(5 + i)
+            self.until(3 + i)
             row = VGroup(label(name, 32, YELLOW), label(path, 32)).arrange(RIGHT, buff=0.6)
-            row[0].set_width(row[0].width)
-            row.move_to([0, 1.0 - 0.85 * i, 0])
+            row.move_to([0, 0.6 - 0.8 * i, 0])
             row.shift((-4.8 - row[0].get_left()[0]) * RIGHT)
             row[1].shift((-1.4 - row[1].get_left()[0]) * RIGHT)
             self.play(FadeIn(row, shift=0.2 * RIGHT), run_time=0.5)
-            shown.add(row)
         self.finish()
 
 
-# ---------- Scenes 5-8: result-dependent ----------
+# ---------- Scenes 5-9: result-dependent ----------
 #
-# INPUTS (video/build/inputs.json), written by the results task from figures/ and results/*.json:
-#   "frames":  {"frames": [png, ...], "diffs": [png, ...], "scores": [float, ...], "caption": str,
-#               "stats": [[name, value_str], ...]}          # one row per narration line 4-9
-#   "planted": {"normal": png, "planted": png, "mask": png, "diff": png, "stats": [[name, value_str], ...]}
-#   "sanity":  {"map_trained": png, "map_random": png, "stats": [[name, value_str], ...]}
-#   "verdict": {"rows": [[id, name, value_str, verdict], ...]}  # G1-G4, H1-H5
-# Values come from results/*.json only. Verdicts are SUPPORTED, NOT SUPPORTED, INCONCLUSIVE, PASS or FAIL.
+# VALUES (video/build/values.json) is written by video/fill.py from results/*.json.
+# INPUTS (video/build/inputs.json) holds image paths from figures/; it is written by the results task:
+#   "frames":  {"model": "AE", "data": "real", "frames": [png, ...], "diffs": [png, ...],
+#               "scores": [float, ...], "stats": [[name, value_str], ...]}   # one row per narration line from 2
+#   "planted": {"model": "VQ-VAE", "data": "planted", "normal": png, "planted": png, "mask": png, "diff": png,
+#               "stats": [[name, value_str], ...]}                            # one row per narration line from 4
+#   "sanity":  {"map_trained": png, "map_random": png, "stats": [[name, value_str], ...]}  # rows from line 3
+# narration.frame_label() refuses a VQ-VAE nudge on real X-rays (gate G2 failed).
+
+VALUES = Path(os.environ.get("VQX_VIDEO_VALUES", BUILD / "values.json"))
+
+
+def load_json(path: Path, what: str) -> dict:
+    if not path.exists():
+        raise FileNotFoundError(f"{path} is missing: scene '{what}' needs results (see the notes in scenes.py)")
+    return json.loads(path.read_text())
+
 
 def load_inputs(name: str) -> dict:
-    if not INPUTS.exists():
-        raise FileNotFoundError(f"{INPUTS} is missing: scene '{name}' needs results (see INPUTS in scenes.py)")
-    return json.loads(INPUTS.read_text())[name]
+    return load_json(INPUTS, name)[name]
+
+
+def colour_for(text: str) -> str:
+    t = str(text).upper()
+    for prefix, colour in (("NOT SUPPORTED", RED), ("FAIL", RED), ("SUPPORTED", GREEN), ("PASS", GREEN),
+                           ("INCONCLUSIVE", YELLOW), ("MIXED", YELLOW), ("ALL THREE INCONCLUSIVE", YELLOW)):
+        if t.startswith(prefix):
+            return colour
+    return FG
 
 
 def stat_rows(scene: NarratedScene, stats: list, first_line: int, y0: float = 1.6):
     """Show one stat row per narration line, from `first_line` on."""
     for i, (name, value) in enumerate(stats):
         scene.until(min(first_line + i, len(scene.spans) - 1))
-        colour = VERDICT_COLOUR.get(str(value).upper(), FG)
         y = y0 - 0.7 * i
         row = VGroup(label(name, 32, DIM).move_to([-0.3, y, 0], aligned_edge=RIGHT),
-                     label(str(value), 36, colour).move_to([0.3, y, 0], aligned_edge=LEFT))
+                     label(str(value), 36, colour_for(value)).move_to([0.3, y, 0], aligned_edge=LEFT))
         scene.play(FadeIn(row, shift=0.2 * UP), run_time=0.5)
 
 
-def frames_scene(scene: NarratedScene, frames: list, diffs: list, scores: list, caption: str, stats: list):
+def model_tag(model: str, data: str) -> Text:
+    return label(nr.frame_label(model, data), 26, YELLOW).to_corner(UP + RIGHT, buff=0.4)
+
+
+def gates_scene(scene: NarratedScene, v: dict):
+    """G2 fidelity per model, the pass mark, and what the failed gate stopped."""
+    scene.until(0)
+    four = VGroup(*[label(t, 30) for t in ("G1 classifier", "G2 fidelity", "G3 codebook", "G4 leakage")])
+    four.arrange(RIGHT, buff=0.8).move_to([0, 1.8, 0])
+    auc = label(f"AUC {v['G1.auc']}", 22, DIM).next_to(four[0], DOWN, buff=0.15)
+    scene.play(FadeIn(four, lag_ratio=0.2), FadeIn(auc), run_time=0.8)
+    scene.until(1)
+    q = label("f(x)  vs  f(D(E(x))): same decision?", 36).move_to([0, 0.6, 0])
+    scene.play(four.animate.set_opacity(0.35), four[1].animate.set_opacity(1).set_color(YELLOW), FadeOut(auc), FadeIn(q),
+               run_time=0.6)
+    scene.until(2)
+    mark = label(f"pass mark: agreement on {v['G2.threshold']} of test images", 28, DIM).next_to(q, DOWN, buff=0.4)
+    scene.play(FadeIn(mark), run_time=0.5)
+    scene.play(FadeOut(q), mark.animate.move_to([0, 0.9, 0]), run_time=0.5)
+    rows = VGroup()
+    names = dict(nr.GATE_MODELS)
+    for k, (m, line) in enumerate([("ae", 3), ("vqvae", 4), ("vqvae_syn", 5), ("ae_syn", 5)]):
+        scene.until(line)
+        y, name = 0.1 - 0.6 * k, names[m]
+        res = v[f"G2.{m}_result"]
+        row = VGroup(label(name, 28, DIM).move_to([-1.0, y, 0], aligned_edge=RIGHT),
+                     label(v[f"G2.{m}_agreement"], 28).move_to([-0.6, y, 0], aligned_edge=LEFT),
+                     label(res, 28, colour_for(res)).move_to([3.6, y, 0], aligned_edge=LEFT))
+        rows.add(row)
+        scene.play(FadeIn(row, shift=0.2 * UP), run_time=0.5)
+    scene.until(6)
+    scene.play(FadeOut(VGroup(four, mark, rows)), run_time=0.5)
+    out = [(6, "Real X-ray test of V1, V2, V3: not run", RED),
+           (7, "A result, not an excuse. No threshold changed.", FG),
+           (8, "Continue: AE on real X-rays, all models on planted data", FG)]
+    for k, (line, text, colour) in enumerate(out):
+        scene.until(line)
+        scene.play(FadeIn(label(text, 32, colour).move_to([0, 1.0 - 0.9 * k, 0]), shift=0.2 * UP), run_time=0.5)
+    scene.finish()
+
+
+def frames_scene(scene: NarratedScene, model: str, data: str, frames: list, diffs: list, scores: list, stats: list):
     """Real x_lambda frames (left), difference maps (right), f score as a moving bar."""
+    tag = model_tag(model, data)
     p = ValueTracker(scores[0])
     bar = score_bar(p, 3.0, "f(x_lambda)").move_to([5.3, 0.2, 0])
-    cap = label(caption, 22, DIM).move_to([-1.0, -2.3, 0])
     heads = VGroup(label("x_lambda", 26, DIM).move_to([-3.4, 2.4, 0]), label("|x_lambda - x0|", 26, DIM).move_to([1.4, 2.4, 0]))
     scene.until(0)
     cur = [image(frames[0], 4.0).move_to([-3.4, 0.2, 0]), image(diffs[0], 4.0).move_to([1.4, 0.2, 0])]
-    scene.play(FadeIn(cur[0]), FadeIn(cur[1]), FadeIn(bar), FadeIn(heads), FadeIn(cap), run_time=0.6)
-    loop_end = scene.spans[min(2, len(scene.spans) - 1)][1]
+    scene.play(FadeIn(cur[0]), FadeIn(cur[1]), FadeIn(bar), FadeIn(heads), FadeIn(tag), run_time=0.6)
+    loop_end = scene.spans[min(1, len(scene.spans) - 1)][1]
     dt = max((loop_end - scene.renderer.time) / max(len(frames), 1), 1 / 15)
     for fr, df, s in zip(frames, diffs, scores):
         new = [image(fr, 4.0).move_to(cur[0]), image(df, 4.0).move_to(cur[1])]
@@ -443,25 +495,27 @@ def frames_scene(scene: NarratedScene, frames: list, diffs: list, scores: list, 
         scene.add(*new)
         cur = new
         scene.play(p.animate.set_value(s), run_time=dt)
-    scene.until(min(3, len(scene.spans) - 1))
-    scene.play(FadeOut(VGroup(bar, heads, cap)), *[FadeOut(c) for c in cur], run_time=0.5)
-    stat_rows(scene, stats, 3)
+    scene.until(min(2, len(scene.spans) - 1))
+    scene.play(FadeOut(VGroup(bar, heads)), *[FadeOut(c) for c in cur], run_time=0.5)
+    stat_rows(scene, stats, 2)
     scene.finish()
 
 
-def planted_scene(scene: NarratedScene, normal: str, planted: str, mask: str, diff: str, stats: list):
+def planted_scene(scene: NarratedScene, model: str, data: str, normal: str, planted: str, mask: str, diff: str,
+                  stats: list):
+    tag = model_tag(model, data)
     panels = [(normal, "normal"), (planted, "planted square"), (mask, "mask (truth)"), (diff, "difference map")]
     xs = [-4.8, -1.6, 1.6, 4.8]
     shown = []
-    for k, (path, name), x in zip((0, 1, 2, 4), panels, xs):
+    for k, (path, name), x in zip((0, 1, 1, 2), panels, xs):
         scene.until(min(k, len(scene.spans) - 1))
         img = image(path, 2.6).move_to([x, 0.6, 0])
         txt = label(name, 24, DIM).next_to(img, DOWN, buff=0.15)
-        scene.play(FadeIn(img), FadeIn(txt), run_time=0.5)
+        scene.play(FadeIn(img), FadeIn(txt), *([FadeIn(tag)] if k == 2 else []), run_time=0.5)
         shown += [img, txt]
-    scene.until(min(5, len(scene.spans) - 1))
+    scene.until(min(4, len(scene.spans) - 1))
     scene.play(*[FadeOut(m) for m in shown], run_time=0.5)
-    stat_rows(scene, stats, 5)
+    stat_rows(scene, stats, 4)
     scene.finish()
 
 
@@ -474,26 +528,35 @@ def sanity_scene(scene: NarratedScene, map_trained: str, map_random: str, stats:
     scene.play(FadeIn(a), FadeIn(la), run_time=0.5)
     scene.until(1)
     scene.play(FadeIn(b), FadeIn(lb), run_time=0.5)
-    scene.until(min(4, len(scene.spans) - 1))
+    scene.until(min(3, len(scene.spans) - 1))
     scene.play(*[FadeOut(m) for m in (a, b, la, lb)], run_time=0.5)
-    stat_rows(scene, stats, 4)
+    stat_rows(scene, stats, 3)
     scene.finish()
 
 
-def verdict_scene(scene: NarratedScene, rows: list):
-    """Verdict table. Failures have the same size and position as passes."""
+def verdict_scene(scene: NarratedScene, v: dict):
+    """Verdict table from values.json. Failures have the same size and position as passes."""
     scene.until(0)
-    xs = [-6.2, -5.2, 0.2, 2.6]
-    lines = VGroup()
-    for i, (rid, name, value, verdict) in enumerate(rows):
-        y = 2.3 - 0.52 * i
-        cells = [label(rid, 24, DIM), label(name, 24), label(str(value), 24),
-                 label(verdict, 24, VERDICT_COLOUR.get(verdict.upper(), FG))]
+    xs = [-6.6, -5.9, -3.4, 0.4, 3.6]
+    head = VGroup(*[label(name, 22, DIM).move_to([x, 2.5, 0], aligned_edge=LEFT)
+                    for (_, name), x in zip(nr.TABLE_COLS, xs[2:])])
+    lines = VGroup(head)
+    for i, (rid, name) in enumerate(nr.TABLE_ROWS):
+        y = 2.0 - 0.5 * i
+        cells = [label(rid, 22, DIM), label(name, 22)] + [label(v[f"{rid}.{c}"], 22, colour_for(v[f"{rid}.{c}"]))
+                                                          for c, _ in nr.TABLE_COLS]
         for c, x in zip(cells, xs):
             c.move_to([x, y, 0], aligned_edge=LEFT)
         lines.add(VGroup(*cells))
     scene.play(FadeIn(lines, lag_ratio=0.1), run_time=2.0)
     scene.finish()
+
+
+class GatesScene(NarratedScene):
+    key = "gates"
+
+    def construct(self):
+        gates_scene(self, load_json(VALUES, self.key))
 
 
 class FramesScene(NarratedScene):
@@ -521,9 +584,4 @@ class VerdictScene(NarratedScene):
     key = "verdict"
 
     def construct(self):
-        verdict_scene(self, **load_inputs(self.key))
-
-
-SCAFFOLD = ["QuestionScene", "PartsScene", "ToyScene", "SnapScene"]
-RESULTS = ["FramesScene", "PlantedScene", "SanityScene", "VerdictScene"]
-ALL = SCAFFOLD + RESULTS
+        verdict_scene(self, load_json(VALUES, self.key))
