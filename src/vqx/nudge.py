@@ -6,7 +6,7 @@ DIRECTIONS = ("d_grad", "d_centroid", "d_rand")
 LEVELS = tuple(round(0.4 * (i + 1), 1) for i in range(16))  # 0.4 ... 6.4
 TOL = 0.01  # relative tolerance on the achieved L2
 GRID = 2.0 ** torch.arange(-8.0, 10.5, 0.5)  # latent step lengths that bracket each level
-ITERS = 14
+ITERS = 10
 BS = 1024
 
 

@@ -134,3 +134,23 @@ def test_unit_has_norm_one_or_zero(seed):
     n = nudge.unit(d).flatten(1).norm(dim=1)
     assert torch.allclose(n, torch.tensor([1.0, 0.0, 1.0]), atol=1e-6)
     assert torch.isfinite(nudge.unit(d)).all()
+
+
+def _run_experiments_module():
+    import importlib.util
+    from pathlib import Path
+
+    p = Path(__file__).resolve().parents[1] / "scripts/run_experiments.py"
+    spec = importlib.util.spec_from_file_location("run_experiments", p)
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+def test_gate_status_skips_failed_g2_and_unknown_seed():
+    mod = _run_experiments_module()
+    g = mod.gate_status("pneumonia", 0)
+    assert g["AE"] is None
+    assert all(g[v] == "gate G2 failed" for v in ("V1-requant", "V2-bypass", "V3-post"))
+    assert all(r is None for r in mod.gate_status("planted", 0).values())
+    assert all(r == "no gate record for this seed" for r in mod.gate_status("planted", 99).values())
