@@ -31,6 +31,9 @@ def patch(old: dict, new: dict):
         if "skipped" in ov:
             assert vname not in new["variants"] or "skipped" in new["variants"][vname], vname
             continue
+        if vname not in new["variants"]:
+            changed.append((vname, "not rerun, p not changed", None, None))
+            continue
         a = {p: x for p, x in leaves(ov) if p[-1] not in IGNORE}
         b = {p: x for p, x in leaves(new["variants"][vname]) if p[-1] not in IGNORE}
         assert a.keys() == b.keys(), (vname, a.keys() ^ b.keys())
