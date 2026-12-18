@@ -298,7 +298,7 @@ class ToyScene(NarratedScene):
         mover.add_updater(lambda m: m.move_to(TOY_START + lam.get_value() * (end - TOY_START)))
         p.add_updater(lambda t: t.set_value(toy_f(TOY_START + lam.get_value() * (end - TOY_START))))
         self.add(p)
-        self.play(lam.animate.set_value(1.0), run_time=3.0)
+        self.play(lam.animate.set_value(1.0), run_time=max(1.0, min(3.0, self.total - self.renderer.time - 0.1)))
         p.clear_updaters()
         mover.clear_updaters()
         self.finish()
@@ -362,12 +362,12 @@ class SnapScene(NarratedScene):
                               [ox + w * lams[i + 1] / lams[-1], oy + h * ys[i + 1], 0], color=GREEN, stroke_width=4)
                          for i in range(len(lams) - 1)])
 
-        cap = self.caption(None, "small nudge -> same code -> same image", y=-2.75)
+        cap = self.caption(None, "small nudge -> same code -> same image", y=-2.5)
         small = 0.3
         self.play(zdot.animate.move_to(z + small * u), run_time=1.2)
         self.play(zdot.animate.move_to(z), run_time=0.6)
         self.until(1)
-        cap = self.caption(cap, "large nudge -> new code -> the image changes in steps", y=-2.75)
+        cap = self.caption(cap, "large nudge -> new code -> the image changes in steps", y=-2.5)
         self.play(FadeIn(axes), FadeIn(ax_lbl), run_time=0.5)
         lam = ValueTracker(0.0)
         zdot.add_updater(lambda m: m.move_to(z + lam.get_value() * u))
