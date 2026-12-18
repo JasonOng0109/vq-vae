@@ -6,7 +6,9 @@ Sources (keys confirmed against scripts/run_experiments.py and scripts/make_verd
 on origin/exp/hypotheses at d2adcff):
   results/gates.json                 thresholds, seeds.<k>.{pneumonia,planted}.G1..G4
   results/verdicts.json              headline_V3-post_d_grad_pneumonia, predictions, verdicts[]
-  results/exp_<data>_seed<k>.json    variants.<V>.H1..H5 (dev subsets with meta.n_images_arg are ignored)
+  results/exp_<data>_seed<k>.json    variants.<V>.H1..H5, attribution (dev subsets are refused)
+  results/supp_planted_seed<k>.json  variants.V1-requant.V1_fine_grid.d_grad.to_L2_0.4 (not pre-registered;
+                                     keys from scripts/run_supplement.py on origin/fix/audit at f7c9386)
 
 A missing file, key or placeholder stops the script with an error. No value is typed by hand.
 """
@@ -49,12 +51,19 @@ def passes(flags: list[bool]) -> str:
     return f"{head}, {k} of {n} seeds"
 
 
-def agree(verdicts: list[str]) -> str:
+def agree(verdicts: list[str], short: bool = False) -> str:
+    """One verdict if all seeds agree. Else each verdict with its seeds (short: majority and its count)."""
     if not verdicts:
         raise KeyError("no verdict rows")
     if len(set(verdicts)) == 1:
         return verdicts[0]
-    return "MIXED: " + ", ".join(verdicts)
+    seeds = {}
+    for s, x in enumerate(verdicts):
+        seeds.setdefault(x, []).append(str(s))
+    if short:
+        top = max(seeds, key=lambda x: len(seeds[x]))
+        return f"{top}, {len(seeds[top])} of {len(verdicts)}"
+    return "; ".join(f"{x} in seed{'s' if len(ss) > 1 else ''} {' and '.join(ss)}" for x, ss in seeds.items())
 
 
 def gate_values(gates: dict) -> dict:
@@ -76,36 +85,27 @@ def gate_values(gates: dict) -> dict:
     return v
 
 
-PREDICTION_PHRASE = {"held": "held", "wrong": "was wrong", "mixed or untested": "gave mixed or no results",
-                     "mixed": "gave mixed results", "untested": "was not tested"}
-
-
 def verdict_values(ver: dict) -> dict:
-    rows = ver["verdicts"]
+    rows = sorted(ver["verdicts"], key=lambda r: r["seed"])
 
-    def pick(h, data, variant):
-        return agree([r["verdict"] for r in sorted(rows, key=lambda r: r["seed"]) if r["hypothesis"] == h
-                      and r["dataset"] == data and r["variant"] == variant and r["direction"] == "d_grad"])
+    def pick(h, data, variant, short=False):
+        return agree([r["verdict"] for r in rows if r["hypothesis"] == h and r["dataset"] == data
+                      and r["variant"] == variant and r["direction"] == "d_grad"], short)
 
     head = ver["headline_V3-post_d_grad_pneumonia"]
-    pred = ver["predictions"]
-    v1 = [p["distinct_images_median"] for p in pred["V1_piecewise_constant"]["paths"]
-          if p["dataset"] == "planted" and p["direction"] == "d_grad"]
-    if not v1:
-        raise KeyError("no V1-requant planted d_grad path in predictions.V1_piecewise_constant")
     hv = [head[h]["verdict"] for h in ("H1", "H3", "H5")]
+    h2 = [r["verdict"] for r in rows if r["hypothesis"] == "H2" and r["direction"] == "d_grad"]
     v = {"H.headlines": f"all three {hv[0]}" if len(set(hv)) == 1
-         else ", ".join(f"{h} {x}" for h, x in zip(("H1", "H3", "H5"), hv))}
-    v |= {"H1.ae_verdict": pick("H1", "pneumonia", "AE"), "H5.ae_verdict": pick("H5", "pneumonia", "AE"),
-          "H2.verdict": pick("H2", "planted", "V3-post"),
-          "H4.v1_distinct": span(v1, lambda x: f"{x:g}"),
-          "H3.centroid_prediction": PREDICTION_PHRASE[pred["d_centroid_fails_H3"]["result"]]}
+         else ", ".join(f"{h} {x}" for h, x in zip(("H1", "H3", "H5"), hv)),
+         "H1.rand_max": f"{100 * ver['thresholds']['H1_rand_max']:.0f} percent",
+         "H1.ae_verdict": pick("H1", "pneumonia", "AE"), "H5.ae_verdict": pick("H5", "pneumonia", "AE"),
+         "H2.verdict": pick("H2", "planted", "V3-post"),
+         "H2.verdict_all": f"{h2[0]}, for every variant and seed" if len(set(h2)) == 1 else agree(h2)}
     for h in ("H1", "H3", "H5"):
-        v |= {f"{h}.real": head[h]["verdict"], f"{h}.ae_real": pick(h, "pneumonia", "AE"),
-              f"{h}.vq_planted": pick(h, "planted", "V3-post")}
-    v |= {"H2.real": "planted data only", "H2.ae_real": NA, "H2.vq_planted": v["H2.verdict"],
-          "H4.real": "no pass mark", "H4.ae_real": "no pass mark",
-          "H4.vq_planted": "V1 staircase " + pred["V1_piecewise_constant"]["result"]}
+        v |= {f"{h}.real": head[h]["verdict"], f"{h}.ae_real": pick(h, "pneumonia", "AE", True),
+              f"{h}.vq_planted": pick(h, "planted", "V3-post", True)}
+    v |= {"H2.real": "planted data only", "H2.ae_real": NA, "H2.vq_planted": pick("H2", "planted", "V3-post", True),
+          "H4.real": "no pass mark", "H4.ae_real": "no pass mark", "H4.vq_planted": "no pass mark"}
     return v
 
 
@@ -127,7 +127,25 @@ def exp_values(exps: dict) -> dict:
             "H2.mass_grad": span(get("planted", "V3-post", ["H2", "d_grad", "mass_fraction", "value"]), num),
             "H2.mass_rand": span(get("planted", "V3-post", ["H2", "d_rand", "mass_fraction", "value"]), num),
             "H3.ae_median_grad": span(get("pneumonia", "AE", ["H3", "d_grad", "median_spearman", "value"]), num),
-            "H3.vq_median_grad": span(get("planted", "V3-post", ["H3", "d_grad", "median_spearman", "value"]), num)}
+            "H3.vq_median_grad": span(get("planted", "V3-post", ["H3", "d_grad", "median_spearman", "value"]), num),
+            "H2.vg_mass": span([exps[("planted", s)]["attribution"]["vanilla_gradient"]["mass_fraction"]["value"]
+                                for s in SEEDS], num),
+            "H2.ig_mass": span([exps[("planted", s)]["attribution"]["integrated_gradients"]["mass_fraction"]["value"]
+                                for s in SEEDS], num)}
+
+
+def supp_values(results: Path) -> dict:
+    """V1 fine grid (NOT pre-registered) from results/supp_planted_seed<k>.json, the seeds that exist."""
+    recs = []
+    for s in SEEDS:
+        path = results / f"supp_planted_seed{s}.json"
+        if path.exists():
+            recs.append(json.loads(path.read_text())["variants"]["V1-requant"]["V1_fine_grid"]["d_grad"]["to_L2_0.4"])
+    if not recs:
+        return {}
+    return {"S.v1_identical": span([r["fraction_consecutive_identical"]["value"] for r in recs], num),
+            "S.v1_first_change": span([r["first_change_step_median"] for r in recs], lambda x: f"{x:g}"),
+            "S.seeds": str(len(recs))}
 
 
 def load_exps(results: Path) -> dict:
@@ -152,6 +170,7 @@ def build(results: Path) -> dict:
     values = gate_values(json.loads((results / "gates.json").read_text()))
     values |= verdict_values(json.loads((results / "verdicts.json").read_text()))
     values |= exp_values(load_exps(results))
+    values |= supp_values(results)
     scenes, _ = nr.load()
     check_complete(values, nr.all_placeholders(scenes))
     return values

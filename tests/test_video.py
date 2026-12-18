@@ -29,7 +29,8 @@ def test_every_line_has_at_most_20_words():
 
 
 def test_total_length_is_3_to_4_minutes():
-    lay = nr.layout({s.name: [nr.line_seconds(x) for x in s.lines] for s in SCENES})
+    # Kokoro reads this script at about 3.0 to 3.1 words per second (video/build/timings.json); 2.9 leaves a margin.
+    lay = nr.layout({s.name: [nr.line_seconds(x, wps=2.9) for x in s.lines] for s in SCENES})
     seconds = sum(t["duration"] for t in lay.values())
     assert 180 <= seconds <= 240, seconds
 
@@ -95,15 +96,16 @@ def test_every_scene_has_a_scene_class():
     assert build.SCAFFOLD == CONTENT_ORDER[:4]
 
 
-def test_every_subtitle_line_fits_on_one_row():
+def test_every_subtitle_line_fits_its_rows():
     import build
     from PIL import ImageFont
 
     font = ImageFont.truetype(build.FONT, build.FONT_SIZE)
-    values = {p: "NOT SUPPORTED" if p.endswith("verdict") else "all three INCONCLUSIVE"
+    values = {p: "NOT SUPPORTED in seeds 1 and 2" if p.endswith("verdict") else "all three INCONCLUSIVE"
               if p.endswith("headlines") else "gave mixed or no results"
               if p.endswith("prediction") else "00.0 to 00.0 percent" for p in LISTED}
-    assert [x for x in LINES if len(build.wrap(nr.fill(x, values), font)) > 1] == []
+    # A line with a result value may take 2 rows (one subtitle, one line at a time); other lines take 1.
+    assert [x for x in LINES if len(build.wrap(nr.fill(x, values), font)) > (2 if nr.placeholders_in(x) else 1)] == []
 
 
 # ---------- gates story and fill.py ----------
@@ -135,7 +137,7 @@ def _fake_results(tmp_path, n_images_arg=None):
     rows = [{"hypothesis": h, "dataset": ds, "variant": v, "direction": "d_grad", "seed": s, "verdict": "INCONCLUSIVE"}
             for h in ("H1", "H2", "H3", "H5") for ds, v in (("pneumonia", "AE"), ("planted", "V3-post"))
             for s in (0, 1, 2)]
-    ver = {"headline_V3-post_d_grad_pneumonia": {h: {"verdict": "INCONCLUSIVE"} for h in ("H1", "H3", "H5")},
+    ver = {"thresholds": {"H1_rand_max": 0.1}, "headline_V3-post_d_grad_pneumonia": {h: {"verdict": "INCONCLUSIVE"} for h in ("H1", "H3", "H5")},
            "predictions": {"d_centroid_fails_H3": {"result": "mixed or untested"},
                            "V1_piecewise_constant": {"result": "untested", "paths": [
                                {"dataset": "planted", "seed": s, "direction": "d_grad", "distinct_images_median": 5.0}
@@ -149,8 +151,12 @@ def _fake_results(tmp_path, n_images_arg=None):
     for ds in ("pneumonia", "planted"):
         for k in range(3):
             res = {"meta": {"n_images_arg": n_images_arg},
-                   "variants": {"AE": hyp, "V3-post": hyp, "V1-requant": {"skipped": "G2"}}}
+                   "variants": {"AE": hyp, "V3-post": hyp, "V1-requant": {"skipped": "G2"}},
+                   "attribution": {m: {"mass_fraction": s} for m in ("vanilla_gradient", "integrated_gradients")}}
             (tmp_path / f"exp_{ds}_seed{k}.json").write_text(json.dumps(res))
+    fine = {"fraction_consecutive_identical": s, "first_change_step_median": 5.5}
+    supp = {"variants": {"V1-requant": {"V1_fine_grid": {"d_grad": {"to_L2_0.4": fine}}}}}
+    (tmp_path / "supp_planted_seed0.json").write_text(json.dumps(supp))
     return tmp_path
 
 
