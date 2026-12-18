@@ -202,21 +202,77 @@ def fig_h3(dataset, seed, dev, n_img=3):
     save(fig, f"h3_{dataset}_seed{seed}.png", ["checkpoints"])
 
 
+def fig_supp_paths(dataset, seed):
+    """Supplementary (not pre-registered): f(x_lambda) over both sides, 12 fixed images per variant, all directions."""
+    src = f"results/supp_{dataset}_seed{seed}.json"
+    if not (ROOT / src).exists():
+        return
+    V = {v: o for v, o in json.loads((ROOT / src).read_text())["variants"].items() if "skipped" not in o}
+    if not V:
+        return
+    fig, axes = plt.subplots(len(V), len(DIRECTIONS), figsize=(4 * len(DIRECTIONS), 2.8 * len(V)), squeeze=False)
+    for i, (v, o) in enumerate(V.items()):
+        for j, d in enumerate(DIRECTIONS):
+            ax, fp = axes[i, j], o["figure_paths"].get(d)
+            if fp:
+                n = len(fp["target_side"][0])
+                xs = np.concatenate([-np.linspace(1, 0, n), np.linspace(0, 1, n)[1:]])
+                for tgt, away, lab in zip(fp["target_side"], fp["away_side"], fp["label"]):
+                    ax.plot(xs, list(reversed(away)) + tgt[1:], lw=0.9, color="C3" if lab else "C0", alpha=0.8)
+            ax.axhline(0.5, color="grey", lw=0.6, ls="--")
+            ax.axvline(0, color="grey", lw=0.6)
+            ax.set_ylim(-0.03, 1.03)
+            ax.set_title(f"{v}, {d}", fontsize=9)
+            if i == len(V) - 1:
+                ax.set_xlabel("lambda / lambda(L2 = 6.4): away side < 0 < target side", fontsize=8)
+            if j == 0:
+                ax.set_ylabel("f(x_lambda)")
+    fig.subplots_adjust(hspace=0.4)
+    fig.suptitle(f"Supplementary, not pre-registered: f over both sides, {dataset} seed {seed} "
+                 "(12 images; red = label 1, blue = label 0; d_rand: + sign on the right)", fontsize=10)
+    save(fig, f"supp_paths_{dataset}_seed{seed}.png", [src])
+
+
+def fig_supp_stairs(seed):
+    """Supplementary (not pre-registered): V1 L2 against fine-grid step, d_grad, 6 images."""
+    src = f"results/supp_planted_seed{seed}.json"
+    if not (ROOT / src).exists():
+        return
+    o = json.loads((ROOT / src).read_text())["variants"].get("V1-requant", {})
+    st = o.get("figure_stairs_d_grad")
+    if not st:
+        return
+    fig, axes = plt.subplots(1, len(st), figsize=(5 * len(st), 3.2), squeeze=False)
+    for ax, (rng, rows) in zip(axes[0], st.items()):
+        for r in rows:
+            ax.step(np.arange(len(r)), r, where="post", lw=0.9)
+        ax.set_title(f"V1, d_grad, 0 to the V2 step for {rng.replace('to_L2_', 'L2 ')}", fontsize=9)
+        ax.set_xlabel("step (201 equal steps)")
+        ax.set_ylabel("L2(x_lambda - x_0)")
+    fig.suptitle(f"Supplementary, not pre-registered: V1 staircase, planted seed {seed}, 6 images", fontsize=10)
+    save(fig, f"supp_v1_stairs_planted_seed{seed}.png", [src])
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--device", default="cpu")
+    ap.add_argument("--supp-only", action="store_true", help="only the supplementary figures (from results/supp_*.json)")
     a = ap.parse_args()
     dev = torch.device(a.device)
     mf = FIG / "manifest.json"
     if mf.exists():
         MANIFEST.update(json.loads(mf.read_text()))
     for ds in ("pneumonia", "planted"):
+        fig_supp_paths(ds, a.seed)
+    fig_supp_stairs(a.seed)
+    for ds in ("pneumonia", "planted") if not a.supp_only else ():
         fig_curves(ds, a.seed)
         fig_strips(ds, a.seed, dev)
         fig_paths(ds, a.seed, dev)
         fig_h3(ds, a.seed, dev)
-    fig_planted(a.seed, dev)
+    if not a.supp_only:
+        fig_planted(a.seed, dev)
     mf.write_text(json.dumps(MANIFEST, indent=1, sort_keys=True))
     big = [p.name for p in FIG.glob("*.png") if p.stat().st_size > 1_000_000]
     assert not big, f"figures over 1 MB: {big}"
