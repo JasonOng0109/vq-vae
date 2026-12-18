@@ -8,3 +8,4 @@
 - 01:34 feat/models: f trains 30 epochs (f_syn 50), lr 1e-3, best val AUC; AE/VQ-VAE train 6000 steps, lr 3e-4, best val MSE every 250 steps; no augmentation. Fixed before training.
 - 01:17 feat/models: earlier feat/models lines (01:20, 01:28, 01:34) carry estimated times; real times were 01:13-01:16. check_gates.py runs on CPU and reads test only for evaluation.
 - 01:36 feat/models: after buglog 1, f_syn seed 0 is retrained. f seed 0 is kept: its max val AUC (epoch 14) is unique, so the new rule selects the same epoch. Found through test accuracy, which no gate uses; the fix follows the prereg decision rule f(x) >= 0.5.
+- 02:02 feat/models: seeds 0, 1, 2 trained for all six models. The time stamps 01:36 in the feat/models lines above were estimates; the buglog-1 fix was made at about 01:30.

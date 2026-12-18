@@ -1,5 +1,5 @@
 {
-  "git": "cb116a2b2d3b4d1f38b603a1c5c5b5f65480dc08",
+  "git": "114f9d34ab0f1f0e1c6f683377e5c942248a1fa9",
   "thresholds": {
     "G1_auc": 0.9,
     "G2_agreement": 0.9,
@@ -140,6 +140,324 @@
           "f_syn": 15.2,
           "vqvae_syn": 203.2,
           "ae_syn": 160.0
+        },
+        "n_test": 234,
+        "G4": {
+          "hash_overlap": {
+            "test_train": 0,
+            "test_val": 0,
+            "train_val_info_only": 0,
+            "pass": true
+          },
+          "static_check": {
+            "test_literals": {
+              "src/vqx/train.py": 0,
+              "scripts/train_classifier.py": 0,
+              "scripts/train_autoencoder.py": 0
+            },
+            "train_splits_constant": [
+              "train",
+              "val"
+            ],
+            "pass": true
+          },
+          "ckpt_splits_ok": true,
+          "pass": true
+        }
+      }
+    },
+    "1": {
+      "seed": 1,
+      "pneumonia": {
+        "G1": {
+          "model": "f",
+          "test_auc": 0.960733070348455,
+          "test_acc": 0.8958333134651184,
+          "pass": true
+        },
+        "G2": {
+          "vqvae": {
+            "agreement": 0.8381410241127014,
+            "auc_orig": 0.960733070348455,
+            "auc_recon": 0.9090839360070129,
+            "auc_gap": -0.05164913434144214,
+            "recon_mse": 0.0005191448726691306,
+            "pass": false
+          },
+          "ae": {
+            "agreement": 0.9022436141967773,
+            "auc_orig": 0.960733070348455,
+            "auc_recon": 0.95034516765286,
+            "auc_gap": -0.010387902695594975,
+            "recon_mse": 0.00015712565800640732,
+            "pass": true
+          }
+        },
+        "G3": {
+          "perplexity": 230.53299089102416,
+          "fraction": 0.9005194956680631,
+          "pass": true
+        },
+        "ckpt_splits": {
+          "f": [
+            "train",
+            "val"
+          ],
+          "vqvae": [
+            "train",
+            "val"
+          ],
+          "ae": [
+            "train",
+            "val"
+          ]
+        },
+        "ckpt_git": {
+          "f": "114f9d34ab0f1f0e1c6f683377e5c942248a1fa9",
+          "vqvae": "114f9d34ab0f1f0e1c6f683377e5c942248a1fa9",
+          "ae": "114f9d34ab0f1f0e1c6f683377e5c942248a1fa9"
+        },
+        "train_seconds": {
+          "f": 31.8,
+          "vqvae": 206.1,
+          "ae": 158.1
+        },
+        "n_test": 624,
+        "G4": {
+          "hash_overlap": {
+            "test_train": 0,
+            "test_val": 0,
+            "train_val_info_only": 8,
+            "pass": true
+          },
+          "static_check": {
+            "test_literals": {
+              "src/vqx/train.py": 0,
+              "scripts/train_classifier.py": 0,
+              "scripts/train_autoencoder.py": 0
+            },
+            "train_splits_constant": [
+              "train",
+              "val"
+            ],
+            "pass": true
+          },
+          "ckpt_splits_ok": true,
+          "pass": true
+        }
+      },
+      "planted": {
+        "G1": {
+          "model": "f_syn",
+          "test_auc": 1.0,
+          "test_acc": 1.0,
+          "pass": true
+        },
+        "G2": {
+          "vqvae_syn": {
+            "agreement": 1.0,
+            "auc_orig": 1.0,
+            "auc_recon": 1.0,
+            "auc_gap": 0.0,
+            "recon_mse": 0.0007206337177194655,
+            "pass": true
+          },
+          "ae_syn": {
+            "agreement": 1.0,
+            "auc_orig": 1.0,
+            "auc_recon": 1.0,
+            "auc_gap": 0.0,
+            "recon_mse": 0.00022713447106070817,
+            "pass": true
+          }
+        },
+        "G3": {
+          "perplexity": 227.34780979554802,
+          "fraction": 0.8880773820138594,
+          "pass": true
+        },
+        "ckpt_splits": {
+          "f_syn": [
+            "train",
+            "val"
+          ],
+          "vqvae_syn": [
+            "train",
+            "val"
+          ],
+          "ae_syn": [
+            "train",
+            "val"
+          ]
+        },
+        "ckpt_git": {
+          "f_syn": "114f9d34ab0f1f0e1c6f683377e5c942248a1fa9",
+          "vqvae_syn": "114f9d34ab0f1f0e1c6f683377e5c942248a1fa9",
+          "ae_syn": "114f9d34ab0f1f0e1c6f683377e5c942248a1fa9"
+        },
+        "train_seconds": {
+          "f_syn": 12.4,
+          "vqvae_syn": 183.1,
+          "ae_syn": 170.7
+        },
+        "n_test": 234,
+        "G4": {
+          "hash_overlap": {
+            "test_train": 0,
+            "test_val": 0,
+            "train_val_info_only": 0,
+            "pass": true
+          },
+          "static_check": {
+            "test_literals": {
+              "src/vqx/train.py": 0,
+              "scripts/train_classifier.py": 0,
+              "scripts/train_autoencoder.py": 0
+            },
+            "train_splits_constant": [
+              "train",
+              "val"
+            ],
+            "pass": true
+          },
+          "ckpt_splits_ok": true,
+          "pass": true
+        }
+      }
+    },
+    "2": {
+      "seed": 2,
+      "pneumonia": {
+        "G1": {
+          "model": "f",
+          "test_auc": 0.9604700854700855,
+          "test_acc": 0.8493589758872986,
+          "pass": true
+        },
+        "G2": {
+          "vqvae": {
+            "agreement": 0.8221153616905212,
+            "auc_orig": 0.9604700854700855,
+            "auc_recon": 0.8990083278544817,
+            "auc_gap": -0.061461757615603796,
+            "recon_mse": 0.0005220449529588223,
+            "pass": false
+          },
+          "ae": {
+            "agreement": 0.9230769276618958,
+            "auc_orig": 0.9604700854700855,
+            "auc_recon": 0.9470852509314047,
+            "auc_gap": -0.013384834538680779,
+            "recon_mse": 0.00016298663103953004,
+            "pass": true
+          }
+        },
+        "G3": {
+          "perplexity": 235.35831393045348,
+          "fraction": 0.9193684137908339,
+          "pass": true
+        },
+        "ckpt_splits": {
+          "f": [
+            "train",
+            "val"
+          ],
+          "vqvae": [
+            "train",
+            "val"
+          ],
+          "ae": [
+            "train",
+            "val"
+          ]
+        },
+        "ckpt_git": {
+          "f": "114f9d34ab0f1f0e1c6f683377e5c942248a1fa9",
+          "vqvae": "114f9d34ab0f1f0e1c6f683377e5c942248a1fa9",
+          "ae": "114f9d34ab0f1f0e1c6f683377e5c942248a1fa9"
+        },
+        "train_seconds": {
+          "f": 34.2,
+          "vqvae": 263.7,
+          "ae": 215.6
+        },
+        "n_test": 624,
+        "G4": {
+          "hash_overlap": {
+            "test_train": 0,
+            "test_val": 0,
+            "train_val_info_only": 8,
+            "pass": true
+          },
+          "static_check": {
+            "test_literals": {
+              "src/vqx/train.py": 0,
+              "scripts/train_classifier.py": 0,
+              "scripts/train_autoencoder.py": 0
+            },
+            "train_splits_constant": [
+              "train",
+              "val"
+            ],
+            "pass": true
+          },
+          "ckpt_splits_ok": true,
+          "pass": true
+        }
+      },
+      "planted": {
+        "G1": {
+          "model": "f_syn",
+          "test_auc": 1.0,
+          "test_acc": 1.0,
+          "pass": true
+        },
+        "G2": {
+          "vqvae_syn": {
+            "agreement": 1.0,
+            "auc_orig": 1.0,
+            "auc_recon": 1.0,
+            "auc_gap": 0.0,
+            "recon_mse": 0.0007000990444794297,
+            "pass": true
+          },
+          "ae_syn": {
+            "agreement": 1.0,
+            "auc_orig": 1.0,
+            "auc_recon": 1.0,
+            "auc_gap": 0.0,
+            "recon_mse": 0.00020760501502081752,
+            "pass": true
+          }
+        },
+        "G3": {
+          "perplexity": 220.55065200895544,
+          "fraction": 0.8615259844099822,
+          "pass": true
+        },
+        "ckpt_splits": {
+          "f_syn": [
+            "train",
+            "val"
+          ],
+          "vqvae_syn": [
+            "train",
+            "val"
+          ],
+          "ae_syn": [
+            "train",
+            "val"
+          ]
+        },
+        "ckpt_git": {
+          "f_syn": "114f9d34ab0f1f0e1c6f683377e5c942248a1fa9",
+          "vqvae_syn": "114f9d34ab0f1f0e1c6f683377e5c942248a1fa9",
+          "ae_syn": "114f9d34ab0f1f0e1c6f683377e5c942248a1fa9"
+        },
+        "train_seconds": {
+          "f_syn": 17.1,
+          "vqvae_syn": 234.1,
+          "ae_syn": 195.7
         },
         "n_test": 234,
         "G4": {
