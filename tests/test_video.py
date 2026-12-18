@@ -177,3 +177,29 @@ def test_span_is_one_value_or_low_to_high(xs):
 
     out = fill.span(xs, fill.num)
     assert out == fill.num(min(xs)) or out == f"{fill.num(min(xs))} to {fill.num(max(xs))}"
+
+
+def _inputs_contract_mismatch(src: str) -> dict:
+    """Keys documented for each result scene in the INPUTS comment against the scene function's parameters."""
+    import ast
+    import re
+
+    lines = src.splitlines()
+    i = next(n for n, line in enumerate(lines) if line.startswith("# INPUTS"))
+    doc = " ".join(line[1:] for line in lines[i + 1:] if line.startswith("#   "))
+    funcs = {n.name: [a.arg for a in n.args.args[1:]] for n in ast.parse(src).body if isinstance(n, ast.FunctionDef)}
+    out = {}
+    for key in ("frames", "planted", "sanity"):
+        body = re.search(rf'"{key}":\s*\{{(.*?)\}}', doc).group(1)
+        keys = set(re.findall(r'"(\w+)":', body))
+        params = set(funcs[f"{key}_scene"])
+        if keys != params:
+            out[key] = (sorted(keys), sorted(params))
+    return out
+
+
+def test_result_scene_parameters_match_the_inputs_contract():
+    # Bug (docs/buglog.md, commit 6960133): the contract said "label" but frames_scene took label_text,
+    # so frames_scene(**inputs["frames"]) raised TypeError on a file that followed the contract.
+    src = (Path(__file__).resolve().parents[1] / "video" / "scenes.py").read_text()
+    assert _inputs_contract_mismatch(src) == {}
